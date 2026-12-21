@@ -10,3 +10,10 @@
 | 6 | 2026-12-21 | One native reviewer each for SL, PL and RO, word lists included; a language without one by Phase 7 launches later | Odd or rude words must not reach children. Reviewer names stay out of this repo |
 | 7 | 2026-12-21 | At least one child and one person over 65 as testers, found before Phase 3 | Function can be checked by Claude; whether they understand it cannot |
 | 8 | 2026-12-21 | Test link after Phase 2: free workers.dev address, hidden from search engines | Testers need something to open. Ask the owner again before switching it on |
+
+## Open: Phase 1 (recommended by Claude, not yet confirmed by the owner)
+1. **Name:** keep "Bistra", subject to the owner's TMview check before the logo is made. No domain bought now.
+2. **Wireframes:** as in `docs/WIREFRAMES.md`.
+3. **Game order:** Memory pairs, Schulte table, Sliding puzzle, Mental maths, Sudoku, Word guess.
+4. **Daily puzzle:** the same for everyone in one age group, not across all ages (changes the brief). Other gap-filling rules in `docs/PLAN-v1.md`.
+5. **Word list sources:** as in `docs/WORD-LISTS.md`; SL, RO and the frequency list are copyleft. Can wait until after Phase 2.
