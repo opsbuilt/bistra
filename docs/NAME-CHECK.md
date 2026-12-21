@@ -1,6 +1,6 @@
 # Name and domain check (2026-12-21)
 
-A screening, not legal clearance. **Recommendation: keep "Bistra".**
+A screening, not legal clearance. **Decision: the name is "Bistra".** The owner reported nothing found in their trademark search (2026-12-21).
 
 ## Clashes found
 | Name | What it is | Risk |

@@ -61,11 +61,14 @@ input[type='radio'], input[type='checkbox'] { width: 1.3rem; height: 1.3rem; mar
 .site-header .icon-btn { flex: none; }
 .site-header .player-chip { min-width: var(--tap); }
 .site-header .container { display: flex; align-items: center; gap: 0.5rem; min-height: calc(var(--tap) + 16px); }
-.wordmark { margin-right: auto; display: inline-flex; align-items: center; min-height: var(--tap); font: 800 1.5rem/1 var(--head); text-decoration: none; }
+.wordmark__symbol { width: 2rem; height: 2rem; flex: none; }
+.wordmark { margin-right: auto; display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--tap); font: 800 1.5rem/1 var(--head); text-decoration: none; }
 #player-slot { min-width: 0; }
 .player-chip { max-width: 100%; }
 .player-chip span:last-child { max-width: 6rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .avatar { width: 2rem; height: 2rem; padding: 0.25rem; flex: none; border-radius: 50%; background: var(--face); border: 1px solid var(--line); }
+/* Very narrow phones: the shape alone shows who is playing (the name stays for screen readers). */
+@media (max-width: 22rem) { .player-chip span:last-child { display: none; } }
 .site-footer { margin-top: 2rem; padding-block: 1rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
 .site-footer ul { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .site-footer a { display: inline-flex; align-items: center; min-height: var(--tap); }

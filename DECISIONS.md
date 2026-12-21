@@ -17,6 +17,7 @@
 | 13 | 2026-12-21 | Word-list sources approved as recommended in `docs/WORD-LISTS.md`, including CC BY-SA for SL, RO and frequency data | Our edited lists are published under the same license, separate from the MIT code |
 | 14 | 2026-12-21 | Phase 2 approved and built, except logo and icons | They wait for the trademark check (#9) |
 | 15 | 2026-12-21 | Adjusted colour shades approved, as in `BRAND.md` | The original skill colours were too pale to read as text |
+| 16 | 2026-12-21 | The name is "Bistra", final. The owner did the trademark search and reported no match | Clears the way for the logo. A screening, not legal clearance |
 
 ## Working assumptions
 Phase 2 choices by Claude, open to change:

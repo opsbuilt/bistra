@@ -1,12 +1,12 @@
 # Brand: Bistra
 
-Status: colours and type are built (`src/styles/tokens.css`). Logo and icons wait for the trademark check; until then the name is plain text.
+Status: colours and type are built (`src/styles/tokens.css`). Logo and icons are built too (`src/brand/symbol.js`, files in `public/brand` and `public/icons`).
 
 ## Personality
 Bright, warm, encouraging, clear. Playful but never childish; respectful to seniors.
 
 ## Logo
-Rounded-square 3×3 grid; one cell holds a small four-point spark (the "aha" moment). Wordmark "bistra" in lowercase, Nunito 800. Deliver: SVG primary, reversed, app icon, favicon, PWA icons.
+Rounded-square 3×3 grid; one cell holds a small four-point spark (the "aha" moment). Wordmark "bistra" in lowercase, Nunito 800. Files: `bistra-logo.svg` (light backgrounds), `bistra-logo-reversed.svg` (Ink backgrounds), `bistra-symbol.svg`, favicon, app icons 192, 512, maskable 512 and Apple 180. After a change: `npm run build`, then `npm run icons`.
 
 ## Colours
 Text needs a contrast ratio of 4.5:1 (WCAG AA), or 3:1 for large text and icons. Calculated 2026-12-21:

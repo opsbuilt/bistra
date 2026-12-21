@@ -14,7 +14,7 @@ Full product brief: `docs/BRIEF.md` (read it before planning a phase). Brand: `B
 - Privacy of the user: handle `opsbuilt` only. No real name in files, commits, examples or the license.
 
 ## Goal
-**Bistra** (working name): a free web app of daily puzzles for every age, from kids to seniors, in English, Slovene, Polish and Romanian. No ads, accounts, tracking or cookies; progress stays in the browser.
+**Bistra**: a free web app of daily puzzles for every age, from kids to seniors, in English, Slovene, Polish and Romanian. No ads, accounts, tracking or cookies; progress stays in the browser.
 
 ## Hard rules
 - v1 = 6 games: Sudoku, Memory pairs, Word guess, Mental maths sprint, Schulte table, Sliding puzzle. Nothing more until live.
@@ -50,8 +50,8 @@ The result screen counts moves. A game scored differently (Mental maths) needs t
 Repo: https://github.com/opsbuilt/bistra (private until Phase 7)
 - [x] Phase 0: Setup (2026-12-21)
 - [x] Phase 1: Plan (2026-12-21; NAME-CHECK, WIREFRAMES, PLAN-v1, WORD-LISTS in `docs/`)
-- [ ] Phase 2: Skeleton and brand (+ Memory pairs) ← **built and checked 2026-12-21; open: logo and icons, waiting for the trademark check**
-- [ ] Phase 3: Remaining 5 games
+- [x] Phase 2: Skeleton and brand (+ Memory pairs) (2026-12-21)
+- [ ] Phase 3: Remaining 5 games ← **next: checklist needs owner approval**
 - [ ] Phase 4: Engagement
 - [ ] Phase 5: Quality and security
 - [ ] Phase 6: Legal
@@ -59,7 +59,6 @@ Repo: https://github.com/opsbuilt/bistra (private until Phase 7)
 - [ ] Phase 8: v2 backlog
 
 Waiting on the owner:
-- Before the Phase 2 logo: trademark check in TMview (steps in `docs/NAME-CHECK.md`)
 - Before Phase 3: at least one child and one 65+ tester
 - After Phase 2: go-ahead for the hidden test link (ask first, it is reachable by anyone with the link)
 - Before Phase 7: native reviewers for SL, PL and RO

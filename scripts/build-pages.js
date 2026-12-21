@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 import { t, languages, setLanguage, localPath } from '../src/core/i18n.js';
 import { games, readyGames, gamePath } from '../src/core/registry.js';
 import { ICONS } from '../src/core/pictures.js';
+import { symbol } from '../src/brand/symbol.js';
 import { headersFile } from '../config/security-headers.js';
 import { SITE_URL, LIVE } from '../config/site.js';
 
@@ -31,7 +32,8 @@ function page(lang, { path, title, description, script, content, body = '', inde
     ${search.join('\n    ')}
     <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1E2A5A" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <script src="/init.js"></script>
     ${font('nunito', 800)}
     ${font('atkinson-hyperlegible-next', 400)}
@@ -43,7 +45,7 @@ function page(lang, { path, title, description, script, content, body = '', inde
     <a class="skip-link" href="#main">${esc(t('site.skip'))}</a>
     <header class="site-header">
       <div class="container">
-        <a class="wordmark" href="${localPath('/')}" aria-label="${esc(t('header.home'))}">bistra</a>
+        <a class="wordmark" href="${localPath('/')}" aria-label="${esc(t('header.home'))}"><svg class="wordmark__symbol" viewBox="0 0 64 64" aria-hidden="true">${symbol()}</svg><span>bistra</span></a>
         <div id="player-slot"></div>
         <a class="icon-btn" href="${localPath('/settings/')}" aria-label="${esc(t('header.settings'))}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS.settings}"/></svg></a>
       </div>
