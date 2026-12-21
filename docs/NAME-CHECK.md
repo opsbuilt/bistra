@@ -6,8 +6,8 @@ A screening, not legal clearance. **Recommendation: keep "Bistra".**
 | Name | What it is | Risk |
 |---|---|---|
 | Bystrá hlava: Brain Training | Slovak/English iPhone app by Web 3.0 s.r.o. The name means "sharp head"; it covers logic, memory, attention, spatial, numbers and words. 1 rating in the Slovak store | **Medium.** Same field, related word, but a different name and a small app |
-| Bistra (bistra.app) | QR menus for cafés and restaurants | Low, different field. It owns the .app address |
-| Bistra App (TNT Computers) | Business app | Low |
+| Bistra (bistra.app) | QR menus for cafés and restaurants; domain registered 2026-12-10, so a new product | Low, different field. It owns the .app address |
+| Bistra App (TNT Computers) | Official app of Bistra commune, Alba county, Romania | Low, different field; will compete in Romanian searches |
 | BistraPay Inc | Publisher of a subscription tracker | Low |
 | BS Bystra | Polish bank app | Low |
 
@@ -19,6 +19,14 @@ A screening, not legal clearance. **Recommendation: keep "Bistra".**
 - "Bistra" is also a place, river or village name in Slovenia, Croatia, Romania and Bulgaria, and a Bulgarian first name. No bad meaning found; the native reviewers should confirm.
 - In Romania people will probably read it as a place name. The tagline has to do the explaining there.
 - It is one letter from "bistro", and app stores autocorrect to that. Expect some search confusion.
+
+## Backup names
+Only needed if the trademark check goes badly. Light screening only (Slovene App Store, one web search, domains); check them in TMview too before use.
+
+| Name | Meaning in Slovene | Domains | Note |
+|---|---|---|---|
+| Brihta | a bright person | .app and .games not registered; .eu looks free; .si taken; .com unclear | Short, but colloquial |
+| Domislica | a clever idea | .app and .games not registered; .eu, .com and .si look free | Long for non-Slovene speakers |
 
 ## Domains
 Prices: Porkbun's public list, USD per year, before any VAT. Registries were queried directly for .app and .games; for the rest, "looks free" means no DNS entry exists.
