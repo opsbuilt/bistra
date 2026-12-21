@@ -34,8 +34,8 @@ To be documented as 3 steps in Phase 2, once the registry exists.
 ## Status
 Repo: https://github.com/opsbuilt/bistra (private until Phase 7)
 - [x] Phase 0: Setup (2026-12-21)
-- [ ] Phase 1: Plan ← **documents done 2026-12-21, waiting for owner approval** (NAME-CHECK, WIREFRAMES, PLAN-v1, WORD-LISTS in `docs/`)
-- [ ] Phase 2: Skeleton and brand (+ Memory pairs)
+- [x] Phase 1: Plan (2026-12-21; NAME-CHECK, WIREFRAMES, PLAN-v1, WORD-LISTS in `docs/`)
+- [ ] Phase 2: Skeleton and brand (+ Memory pairs) ← **next: checklist needs owner approval**
 - [ ] Phase 3: Remaining 5 games
 - [ ] Phase 4: Engagement
 - [ ] Phase 5: Quality and security
@@ -44,7 +44,6 @@ Repo: https://github.com/opsbuilt/bistra (private until Phase 7)
 - [ ] Phase 8: v2 backlog
 
 Waiting on the owner:
-- Now: Phase 1 decisions (open list in `DECISIONS.md`)
 - Before the Phase 2 logo: trademark check in TMview (steps in `docs/NAME-CHECK.md`)
 - Before Phase 3: at least one child and one 65+ tester
 - After Phase 2: go-ahead for the hidden test link (ask first, it is reachable by anyone with the link)

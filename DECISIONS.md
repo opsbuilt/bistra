@@ -10,10 +10,11 @@
 | 6 | 2026-12-21 | One native reviewer each for SL, PL and RO, word lists included; a language without one by Phase 7 launches later | Odd or rude words must not reach children. Reviewer names stay out of this repo |
 | 7 | 2026-12-21 | At least one child and one person over 65 as testers, found before Phase 3 | Function can be checked by Claude; whether they understand it cannot |
 | 8 | 2026-12-21 | Test link after Phase 2: free workers.dev address, hidden from search engines | Testers need something to open. Ask the owner again before switching it on |
+| 9 | 2026-12-21 | Keep the name "Bistra", if the owner's TMview search is clean. No logo before that | Closest clash is a small Slovak app, "Bystrá hlava" (`docs/NAME-CHECK.md`) |
+| 10 | 2026-12-21 | No domain bought now; bistra.games is the one to aim for | Launch works on the free workers.dev address; cost is decided in Phase 7 |
+| 11 | 2026-12-21 | Wireframes approved as in `docs/WIREFRAMES.md`. Order: Memory pairs, Schulte table, Sliding puzzle, Mental maths, Sudoku, Word guess. Word guess is hidden for ages 5-8 | Simple games prove the template first; word lists get the most time |
+| 12 | 2026-12-21 | Daily puzzle is the same for everyone in one age group, not across all ages (changes the brief) | One puzzle can't suit both a 6-year-old and an adult |
+| 13 | 2026-12-21 | Word-list sources approved as recommended in `docs/WORD-LISTS.md`, including CC BY-SA for SL, RO and frequency data | Our edited lists are published under the same license, separate from the MIT code |
 
-## Open: Phase 1 (recommended by Claude, not yet confirmed by the owner)
-1. **Name:** keep "Bistra", subject to the owner's TMview check before the logo is made. No domain bought now.
-2. **Wireframes:** as in `docs/WIREFRAMES.md`.
-3. **Game order:** Memory pairs, Schulte table, Sliding puzzle, Mental maths, Sudoku, Word guess.
-4. **Daily puzzle:** the same for everyone in one age group, not across all ages (changes the brief). Other gap-filling rules in `docs/PLAN-v1.md`.
-5. **Word list sources:** as in `docs/WORD-LISTS.md`; SL, RO and the frequency list are copyleft. Can wait until after Phase 2.
+## Working assumptions
+The smaller gap-filling rules in `docs/PLAN-v1.md` (day change, streak, win and loss, kids' nudge) are Claude's proposals. The owner has not confirmed them one by one; confirm before Phase 4.

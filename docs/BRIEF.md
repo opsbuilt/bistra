@@ -34,7 +34,7 @@ Profiles: up to 4 local player profiles on one device (name + avatar from a set 
 Each game: how-to-play, restart, pause, accessible keyboard and touch controls, works at phone width.
 
 ## Engagement
-- Daily puzzle per game (the same for everyone that day, seeded by date), daily streak, personal bests, simple stats per profile. All local.
+- Daily puzzle per game (the same for everyone in the same age group that day, seeded by date), daily streak, personal bests, simple stats per profile. All local.
 - "Today" home screen: 3 suggested games for this profile + the streak.
 - No leaderboards, no notifications in v1.
 
