@@ -43,4 +43,7 @@ Repo: https://github.com/opsbuilt/bistra (private until Phase 7)
 - [ ] Phase 7: Publish
 - [ ] Phase 8: v2 backlog
 
-Open questions for the owner: see the end of `DECISIONS.md`.
+Waiting on the owner:
+- Before Phase 3: at least one child and one 65+ tester
+- After Phase 2: go-ahead for the hidden test link (ask first, it is reachable by anyone with the link)
+- Before Phase 7: native reviewers for SL, PL and RO
