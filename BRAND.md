@@ -29,7 +29,7 @@ Text needs a contrast ratio of 4.5:1 (WCAG AA), or 3:1 for large text and icons.
 - Skill colours are always paired with an icon, never colour alone.
 - Dark theme: Ink background, Paper text. Words, Logic, Success and Error are below 3:1 on Ink, so they need lighter shades there.
 
-### Adjusted shades (built, waiting for owner approval)
+### Adjusted shades (approved 2026-12-21)
 Same hues, made darker on light and lighter on dark until text is readable. Lowest contrast: 4.8:1, checked by `tests/contrast.test.js`.
 
 | Token | Spec | Light theme | Dark theme |

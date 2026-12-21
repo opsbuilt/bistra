@@ -59,7 +59,6 @@ Repo: https://github.com/opsbuilt/bistra (private until Phase 7)
 - [ ] Phase 8: v2 backlog
 
 Waiting on the owner:
-- Now: look at the app and approve the adjusted colours (`BRAND.md`)
 - Before the Phase 2 logo: trademark check in TMview (steps in `docs/NAME-CHECK.md`)
 - Before Phase 3: at least one child and one 65+ tester
 - After Phase 2: go-ahead for the hidden test link (ask first, it is reachable by anyone with the link)
