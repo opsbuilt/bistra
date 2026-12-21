@@ -25,17 +25,32 @@ Full product brief: `docs/BRIEF.md` (read it before planning a phase). Brand: `B
 - Permissive library licenses only; ask before any copyleft. No external CDNs.
 - Every string in translation files. No innerHTML with user content (profile names).
 
-## Tech (planned)
-Static site, no backend. Vite + plain JavaScript. Node 26. Tests with `node --test`. Hosting: Cloudflare Worker with static assets, same setup as the owner's Tiho project (`~\Projects\tiho`), which is also the reference for reusable patterns (registry, i18n, site check, license check, headers).
+## Tech
+Static site, no backend. Vite + plain JavaScript. Node 26. Planned hosting: Cloudflare Worker with static assets, same setup as the owner's Tiho project (`~\Projects\tiho`), which is also the reference for reusable patterns (registry, i18n, site check, license check, headers).
+
+- `npm run dev`: run locally at http://localhost:5174
+- `npm test`: rules, texts, contrast, font letters
+- `npm run check`: licenses, build, then headless Edge: privacy and headers on every page, and Memory pairs played in every language × age group on 3 screen sizes (about 2 minutes)
+
+Where things are:
+- `scripts/build-pages.js` writes one HTML page per language and game (generated, not committed). Security headers: `config/security-headers.js`.
+- `src/pages/game.js` is the shared game screen: help, pause, restart, difficulty, timer, result, difficulty suggestion.
+- `src/core/store.js` is the only place that saves anything (one localStorage entry, `bistra`).
+- Read-aloud uses only voices installed on the device; online voices would send text to another company.
+- `config/site.js`: `LIVE = false` keeps search engines away until Phase 7.
 
 ## Adding a game
-To be documented as 3 steps in Phase 2, once the registry exists.
+1. **List it:** in `src/core/registry.js`, add `load: () => import('../games/<id>/index.js')` to the game's line. That creates its page, address and home-screen link.
+2. **Build it:** copy the shape of `src/games/memory-pairs/`: `logic.js` (rules, no page elements), `index.js` (exports `howArt()` and `start()`; `start` returns `inProgress()` and `destroy()`), `style.css`.
+3. **Text and test it:** add `name`, `title`, `description`, `how` and its own texts under `games.<id>` in all 4 files in `src/i18n/`; add `tests/<id>.test.js`; add its play-through to `scripts/check-app.js`.
+
+The result screen counts moves. A game scored differently (Mental maths) needs that part of `game.js` extended first.
 
 ## Status
 Repo: https://github.com/opsbuilt/bistra (private until Phase 7)
 - [x] Phase 0: Setup (2026-12-21)
 - [x] Phase 1: Plan (2026-12-21; NAME-CHECK, WIREFRAMES, PLAN-v1, WORD-LISTS in `docs/`)
-- [ ] Phase 2: Skeleton and brand (+ Memory pairs) ← **next: checklist needs owner approval**
+- [ ] Phase 2: Skeleton and brand (+ Memory pairs) ← **built and checked 2026-12-21; open: logo and icons, waiting for the trademark check**
 - [ ] Phase 3: Remaining 5 games
 - [ ] Phase 4: Engagement
 - [ ] Phase 5: Quality and security
@@ -44,6 +59,7 @@ Repo: https://github.com/opsbuilt/bistra (private until Phase 7)
 - [ ] Phase 8: v2 backlog
 
 Waiting on the owner:
+- Now: look at the app and approve the adjusted colours (`BRAND.md`)
 - Before the Phase 2 logo: trademark check in TMview (steps in `docs/NAME-CHECK.md`)
 - Before Phase 3: at least one child and one 65+ tester
 - After Phase 2: go-ahead for the hidden test link (ask first, it is reachable by anyone with the link)

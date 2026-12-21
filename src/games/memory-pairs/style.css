@@ -1,0 +1,15 @@
+/* The board shrinks to fit the screen height, but never below the touch size of the age group. */
+.memory { display: grid; gap: 10px; margin-inline: auto; grid-template-columns: repeat(var(--cols), minmax(var(--tap), 1fr)); width: min(100%, calc((100dvh - 19rem) * var(--cols) / var(--rows))); min-width: min(100%, calc(var(--cols) * (var(--tap) + 10px))); }
+.memory-card { position: relative; aspect-ratio: 1; padding: 0; border: 2px solid var(--control-line); border-radius: var(--radius-small); background: var(--primary); color: var(--on-primary); }
+.memory-card::before { content: ''; position: absolute; inset: 32%; border-radius: 50%; border: 3px solid currentColor; opacity: 0.55; }
+.memory-card.is-up { background: var(--face); padding: 14%; }
+.memory-card.is-up::before { display: none; }
+.memory-card.is-found { border: 4px solid var(--p6); cursor: default; }
+.how__art .memory-card { width: 2.8rem; flex: none; border-radius: 10px; }
+.how__art .memory-card.is-up { padding: 5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .memory-card.is-up .picture { animation: memory-show 0.18s ease-out; }
+  .memory-card.is-found { animation: memory-found 0.3s ease-out; }
+  @keyframes memory-show { from { transform: scaleX(0.2); } }
+  @keyframes memory-found { 50% { transform: scale(1.06); } }
+}

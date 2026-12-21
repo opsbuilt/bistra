@@ -6,4 +6,6 @@ A free web app of daily puzzles and brain-teaser games for every age. No ads, no
 
 Planned languages: English, Slovene, Polish, Romanian.
 
-**Status:** in planning, nothing to run yet. "Bistra" is a working name until the name check is done.
+**Status:** in development, not published. Memory pairs works; five more games are planned.
+
+Run it: `npm install`, then `npm run dev` and open http://localhost:5174.

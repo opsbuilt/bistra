@@ -1,0 +1,66 @@
+/* Brand colours as tokens (BRAND.md). tests/contrast.test.js checks every text pair in both themes. */
+:root {
+  color-scheme: light;
+  --bg: #FAF7F0;
+  --card: #FFFFFF;
+  --text: #1E2A5A;
+  --text-soft: #4A5378;
+  --line: #D9D5C9;
+  --control-line: #7A819E;
+  --primary: #1E2A5A;
+  --on-primary: #FAF7F0;
+  --focus: #2D69CB;
+  --spark: #F2B705;
+  --memory: #B34D32;
+  --attention: #B64379;
+  --spatial: #177B6C;
+  --maths: #966203;
+  --logic: #2D69CB;
+  --words: #7A4FD0;
+  --success: #2D7B4D;
+  --error: #B3261E;
+  --shadow: 0 2px 10px rgb(30 42 90 / 0.1);
+
+  /* Picture cards stay light in both themes, so pictures always look the same. */
+  --face: #FFFFFF;
+  --p1: #2D69CB;
+  --p2: #B34D32;
+  --p3: #7A4FD0;
+  --p4: #966203;
+  --p5: #B64379;
+  --p6: #177B6C;
+
+  --radius: 24px;
+  --radius-small: 14px;
+  --tap: 48px;
+  --head: 'Nunito', system-ui, sans-serif;
+  --body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1E2A5A;
+  --card: #2A3870;
+  --text: #FAF7F0;
+  --text-soft: #CDD2E6;
+  --line: #46548C;
+  --control-line: #A3ABCB;
+  --primary: #FAF7F0;
+  --on-primary: #1E2A5A;
+  --focus: #F2B705;
+  --memory: #EB9680;
+  --attention: #E394B9;
+  --spatial: #62BBAD;
+  --maths: #DF9F2A;
+  --logic: #88ADE8;
+  --words: #B7A0E6;
+  --success: #88B59B;
+  --error: #DC9B98;
+  --shadow: none;
+}
+
+/* The age group sets text size, touch size and contrast. Percent, so the browser's own text size still counts. */
+:root { font-size: 106.25%; }
+:root[data-age='kids-young'] { font-size: 125%; --tap: 64px; }
+:root[data-age='kids-older'] { font-size: 112.5%; }
+:root[data-age='senior'] { font-size: 125%; --tap: 56px; --text-soft: var(--text); --line: var(--control-line); }

@@ -15,6 +15,13 @@
 | 11 | 2026-12-21 | Wireframes approved as in `docs/WIREFRAMES.md`. Order: Memory pairs, Schulte table, Sliding puzzle, Mental maths, Sudoku, Word guess. Word guess is hidden for ages 5-8 | Simple games prove the template first; word lists get the most time |
 | 12 | 2026-12-21 | Daily puzzle is the same for everyone in one age group, not across all ages (changes the brief) | One puzzle can't suit both a 6-year-old and an adult |
 | 13 | 2026-12-21 | Word-list sources approved as recommended in `docs/WORD-LISTS.md`, including CC BY-SA for SL, RO and frequency data | Our edited lists are published under the same license, separate from the MIT code |
+| 14 | 2026-12-21 | Phase 2 approved and built, except logo and icons | They wait for the trademark check (#9) |
 
 ## Working assumptions
+Phase 2 choices by Claude, open to change:
+- Memory pairs: 12, 16, 20 or 24 cards by difficulty (ages 5-8: 6, 8, 12, 12). Expert uses pictures that look alike.
+- A good game is at most 2 moves per pair, a weak one more than 3; time never counts. An average game breaks a winning row.
+- Read-aloud appears only if the device has its own voice for the language.
+- A visitor with a shared game link plays at once with standard settings; nothing is saved for them.
+
 The smaller gap-filling rules in `docs/PLAN-v1.md` (day change, streak, win and loss, kids' nudge) are Claude's proposals. The owner has not confirmed them one by one; confirm before Phase 4.

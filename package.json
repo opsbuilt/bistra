@@ -1,0 +1,29 @@
+{
+  "name": "bistra",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Daily puzzles for a sharp mind.",
+  "type": "module",
+  "license": "MIT",
+  "author": "opsbuilt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/opsbuilt/bistra.git"
+  },
+  "scripts": {
+    "pages": "node scripts/build-pages.js",
+    "dev": "npm run pages && vite",
+    "build": "npm run pages && vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "licenses": "node scripts/check-licenses.js",
+    "check": "npm run licenses && npm run build && node scripts/check-site.js && node scripts/check-app.js"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1"
+  }
+}

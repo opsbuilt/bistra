@@ -1,6 +1,6 @@
 # Brand: Bistra
 
-Status: owner's spec, not built yet. Becomes design tokens (CSS variables) in Phase 2.
+Status: colours and type are built (`src/styles/tokens.css`). Logo and icons wait for the trademark check; until then the name is plain text.
 
 ## Personality
 Bright, warm, encouraging, clear. Playful but never childish; respectful to seniors.
@@ -28,10 +28,25 @@ Text needs a contrast ratio of 4.5:1 (WCAG AA), or 3:1 for large text and icons.
 
 - Skill colours are always paired with an icon, never colour alone.
 - Dark theme: Ink background, Paper text. Words, Logic, Success and Error are below 3:1 on Ink, so they need lighter shades there.
-- Adjusted shades: to be proposed to the owner in Phase 2.
+
+### Adjusted shades (built, waiting for owner approval)
+Same hues, made darker on light and lighter on dark until text is readable. Lowest contrast: 4.8:1, checked by `tests/contrast.test.js`.
+
+| Token | Spec | Light theme | Dark theme |
+|---|---|---|---|
+| Logic | #2F6FD6 | #2D69CB | #88ADE8 |
+| Memory | #E0603F | #B34D32 | #EB9680 |
+| Words | #7A4FD0 | unchanged | #B7A0E6 |
+| Maths | #D98E04 | #966203 | #DF9F2A |
+| Spatial | #1E9E8A | #177B6C | #62BBAD |
+| Attention | #D14D8B | #B64379 | #E394B9 |
+| Success | #2E7D4F | #2D7B4D | #88B59B |
+| Error | #B3261E | unchanged | #DC9B98 |
+
+Dark theme cards: #2A3870, slightly lighter than the Ink background.
 
 ## Type
-Nunito (headings, 700/800) + Atkinson Hyperlegible Next (body/UI). Self-hosted, OFL. Glyph coverage to verify in Phase 2: č š ž ć đ ą ę ł ń ó ś ź ż ă â î ș ț (comma-below, not cedilla). If any are missing, propose an alternative.
+Nunito (headings, 700/800) + Atkinson Hyperlegible Next (body/UI). Self-hosted, OFL. Both have every letter needed: č š ž ć đ ą ę ł ń ó ś ź ż ă â î ș ț (comma-below). Checked by `tests/fonts.test.js`.
 
 ## Shapes and motion
 Generous radius (20–28px), big tap targets, soft shadows, friendly micro-animations (respect prefers-reduced-motion). No gradients as decoration, no emoji in the UI.
