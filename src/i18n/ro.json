@@ -106,7 +106,21 @@
       "pair": "{name}. Perechea {n} din {total} găsită.",
       "how": ["Întoarce două cărți.", "Dacă sunt la fel, rămân cu fața în sus.", "Dacă nu, se întorc la loc. Ține minte unde erau."]
     },
-    "schulte-table": { "name": "Tabelul Schulte" },
+    "schulte-table": {
+      "name": "Tabelul Schulte",
+      "title": "Tabelul Schulte: găsește numerele în ordine",
+      "description": "Găsește numerele în ordine, de la un tabel 4 × 4 până la 7 × 7, sau imagini pentru copiii mici. Gratuit, fără reclame și fără cont.",
+      "board": "Tabel",
+      "find": "Găsește:",
+      "progress": "{n} din {total}",
+      "next": "Găsește: {target}.",
+      "notYet": "Acesta este {name}. Caută: {target}.",
+      "found": "{name}, găsit",
+      "noMistakes": "Toate găsite, fără nicio greșeală.",
+      "mistakes": "Toate găsite, cu {n} {n|greșeală|greșeli|de greșeli}.",
+      "how": ["Găsește numărul 1 și atinge-l.", "Apoi găsește 2, 3 și așa mai departe, în ordine.", "Numărul următor este arătat mereu sus."],
+      "howYoung": ["Uită-te la imaginea de sus.", "Găsește mai jos aceeași imagine și atinge-o.", "Apoi apare o imagine nouă. Găsește-le pe toate."]
+    },
     "sliding-puzzle": { "name": "Puzzle glisant" },
     "mental-maths": { "name": "Calcul mental" },
     "sudoku": { "name": "Sudoku" },

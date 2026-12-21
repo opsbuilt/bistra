@@ -1,6 +1,7 @@
 // Every picture and icon, drawn as simple shapes on a 48 × 48 grid.
 // Pictures must be recognisable by outline alone: colour only decorates (class "p1".."p6").
 import { svg } from './dom.js';
+import { t } from './i18n.js';
 
 const path = (d, cls = '') => ['path', { d, class: cls }];
 const circle = (cx, cy, r, cls = '') => ['circle', { cx, cy, r, class: cls }];
@@ -62,6 +63,12 @@ export const PICTURE_SETS = {
 };
 
 export const picture = (id) => svg('0 0 48 48', DRAWINGS[id], 'picture');
+
+/** Name for screen readers. */
+export function pictureName(id) {
+  const [kind, points] = id.split('-');
+  return points ? t(`pictures.${kind}Star`, { n: Number(points) }) : t(`pictures.${id}`);
+}
 
 const ICONS = {
   memory: 'M4 7h9v13H4zM11 4h9v13h-4',

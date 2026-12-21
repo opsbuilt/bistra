@@ -14,6 +14,7 @@ function cleanGame(raw) {
   const game = object(raw);
   return {
     level: LEVELS.includes(game.level) ? game.level : 'easy',
+    variant: typeof game.variant === 'string' ? game.variant.slice(0, 20) : null, // e.g. the grid size of Sudoku
     wins: count(game.wins),
     losses: count(game.losses),
     best: Object.fromEntries(Object.entries(object(game.best)).filter(([, value]) => count(value) > 0)),

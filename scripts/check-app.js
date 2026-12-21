@@ -1,16 +1,22 @@
-// Uses the built app like a person would, in every language × age group:
-// first run, all 4 difficulties of Memory pairs played to the end, the suggestion of a harder level, settings, home.
-// Every state is measured on a small phone, a phone and a desktop: nothing wider than the screen, no cut-off text, touch targets big enough, every control named.
-// `node scripts/check-app.js --shots <folder>` also saves screenshots.
-import { writeFileSync, mkdirSync } from 'node:fs';
+// Uses the built app like a person would, in every language × age group. Every state is measured on a small phone,
+// a phone and a desktop: nothing wider than the screen, no cut-off or broken words, touch targets big enough, every control named.
+//   node scripts/check-app.js                      everything: first run, home, settings, players, and every game
+//   node scripts/check-app.js --only sudoku,pages  only these parts (game ids, "pages", "extras")
+//   --shots <folder>                               also saves screenshots
+// How each game is played: scripts/play/<id>.js.
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { withBrowser, problemsIn } from './browser.js';
 import { languages } from '../src/i18n/languages.js';
 import { AGES } from '../src/core/store.js';
 import { LEVELS } from '../src/core/adapt.js';
+import { readyGames, gamesFor } from '../src/core/registry.js';
 
-const shots = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
+const option = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null);
+const only = option('--only')?.split(',');
+const wanted = (part) => !only || only.includes(part);
+const shots = option('--shots');
 if (shots) mkdirSync(shots, { recursive: true });
 const TAP = { 'kids-young': 64, 'kids-older': 48, adult: 48, senior: 56 };
 const SCREENS = { small: [320, 640, true], phone: [375, 740, true], desktop: [1280, 800, false] };
@@ -19,7 +25,7 @@ const problems = [];
 let screensChecked = 0;
 let gamesPlayed = 0;
 
-// Runs inside the page.
+// Runs inside the page. `dense`: cells of large number grids cannot reach the full touch size on a phone.
 function audit(tap, screenWidth) {
   const found = [];
   const width = Math.min(document.documentElement.clientWidth, screenWidth);
@@ -34,9 +40,11 @@ function audit(tap, screenWidth) {
     if (box.left < -1 || box.right > width + 1) found.push(`${name}: outside the screen`);
     if (node.scrollWidth > node.clientWidth + 1 && !['select', 'input'].includes(node.localName) && !node.matches('.player-chip')) found.push(`${name}: text cut off`);
     if (['radio', 'checkbox'].includes(node.type) || (node.localName === 'label' && !node.matches('.choice, .avatars label'))) continue; // the whole row is the target
-    if (box.height < tap - 1 || (node.matches('.memory-card, .icon-btn') && box.width < tap - 1)) found.push(`${name}: ${Math.round(box.width)}×${Math.round(box.height)}px, needs ${tap}`);
+    const dense = node.closest('[data-dense]');
+    const needed = dense ? Number(dense.dataset.dense) : tap;
+    if (box.height < needed - 1 || (node.localName === 'button' && box.width < needed - 1)) found.push(`${node.closest('.board') ? 'cell on the board' : name}: ${Math.round(box.width)}×${Math.round(box.height)}px, needs ${needed}`);
   }
-  for (const node of scope.querySelectorAll('h1, h2, h3, button, a, option, .how span')) {
+  for (const node of scope.querySelectorAll('h1, h2, h3, button, a, .how span')) {
     for (const text of node.childNodes) {
       if (text.nodeType !== 3) continue;
       for (const { 0: word, index } of text.data.matchAll(/[^\s/<>–-]+/g)) {
@@ -51,27 +59,12 @@ function audit(tap, screenWidth) {
   return found;
 }
 
-// Runs inside the page: plays with a perfect memory, reading the cards only through their screen reader names.
-async function play(leave) {
-  const cards = [...document.querySelectorAll('.memory .memory-card')];
-  const name = (card) => card.getAttribute('aria-label').split(', ').slice(1).join(', ');
-  const seen = new Map();
-  let first = null;
-  const left = () => cards.filter((card) => !card.classList.contains('is-found'));
-  for (let i = 0; i < 200 && left().length > leave; i++) {
-    const partner = first && left().find((card) => card !== first && seen.get(card) === seen.get(first));
-    const card = partner ?? left().find((item) => item !== first && !seen.has(item)) ?? left().find((item) => item !== first);
-    card.click();
-    if (!card.classList.contains('is-found')) seen.set(card, name(card));
-    first = first ? null : card;
-  }
-  return { cards: cards.length, left: left().length };
-}
-
-async function person(openTab, base, lang, age) {
-  const who = `${lang} ${age}`;
-  const prefix = lang === 'en' ? '' : `/${lang}`;
+/** A private window with helpers for one language and age group. */
+async function person(openTab, base, lang, age, part) {
+  const who = `${part} ${lang} ${age}`;
   const tab = await openTab();
+  await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }, { name: 'prefers-color-scheme', value: age === 'kids-older' ? 'dark' : 'light' }] });
+  await tab.send('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Windows NT 10.0) Chrome/140', acceptLanguage: `${lang},en` });
   const note = (where, list) => problems.push(...list.map((text) => `${who}, ${where}: ${text}`));
   const check = async (where, tap = TAP[age]) => {
     for (const [screen, [width, height, mobile]] of Object.entries(SCREENS)) {
@@ -81,14 +74,27 @@ async function person(openTab, base, lang, age) {
       screensChecked++;
       if (shots && ((lang === 'en' && screen !== 'small') || (screen === 'small' && age === 'senior'))) {
         const { data } = await tab.send('Page.captureScreenshot', { format: 'png' });
-        writeFileSync(join(shots, `${lang}-${age}-${screen}-${where.replace(/\W+/g, '-')}.png`), Buffer.from(data, 'base64'));
+        writeFileSync(join(shots, `${part}-${lang}-${age}-${screen}-${where.replace(/\W+/g, '-')}.png`), Buffer.from(data, 'base64'));
       }
     }
   };
-  try {
-    await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }, { name: 'prefers-color-scheme', value: age === 'kids-older' ? 'dark' : 'light' }] });
+  const finish = async (work) => {
+    try {
+      await work();
+      note('page', problemsIn(tab.events, base));
+    } catch (error) {
+      note('stopped', [error.message.split('\n')[0]]);
+    }
+    await tab.close();
+  };
+  return { tab, note, check, finish, prefix: lang === 'en' ? '' : `/${lang}` };
+}
+
+/** First run, home and settings. */
+async function pages(openTab, base, lang, age) {
+  const { tab, note, check, finish, prefix } = await person(openTab, base, lang, age, 'pages');
+  await finish(async () => {
     // The bare address must lead to the language of the browser.
-    await tab.send('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Windows NT 10.0) Chrome/140', acceptLanguage: `${lang},en` });
     await tab.send('Page.navigate', { url: `${base}/` });
     await tab.until(`location.pathname === '${prefix}/' && document.querySelector('.setup form')`, 'first run in the browser language');
     await tab.run('document.fonts.ready.then(() => 1)');
@@ -101,66 +107,79 @@ async function person(openTab, base, lang, age) {
     await tab.until("document.querySelector('.game-list')");
     if (!(await tab.run("document.querySelector('h1').textContent")).includes('<b>Žiga</b>')) note('home', ['name is not shown as plain text']);
     const listed = await tab.run("document.querySelectorAll('.game-list li').length");
-    if (listed !== (age === 'kids-young' ? 5 : 6)) note('home', [`${listed} games listed`]);
+    if (listed !== gamesFor(age).length) note('home', [`${listed} games listed`]);
     await check('home');
-
-    await tab.run("document.querySelector('a.game-card').click()");
-    await tab.until("document.querySelector('dialog[open] .how')", 'help on first play');
-    await check('help');
-    await tab.run("document.querySelector('dialog .btn--primary').click()");
-    for (const level of LEVELS) {
-      await tab.until("!document.querySelector('dialog')");
-      await tab.run(`(() => { const s = document.querySelector('.game__bar select'); s.value = '${level}'; s.dispatchEvent(new Event('change')); })()`);
-      await check(`board ${level}`);
-      await tab.run(`(${play})(2)`);
-      await check(`board one pair left ${level}`);
-      const { cards, left } = await tab.run(`(${play})(0)`);
-      if (left) note(`board ${level}`, [`${left} of ${cards} cards left`]);
-      await tab.until("document.querySelector('dialog[open]')", 'result');
-      await check(`result ${level}`);
-      gamesPlayed++;
-      await tab.run("[...document.querySelectorAll('dialog button')].at(-2).click()"); // play again or stay on this level
-    }
-    // Three good games in a row on Easy suggest Medium; accepting switches to it.
-    await tab.until("!document.querySelector('dialog')");
-    await tab.run("(() => { const s = document.querySelector('.game__bar select'); s.value = 'easy'; s.dispatchEvent(new Event('change')); })()");
-    for (let i = 1; i <= 3; i++) {
-      await tab.run(`(${play})(0)`);
-      await tab.until("document.querySelector('dialog[open]')", 'result');
-      const buttons = await tab.run("document.querySelectorAll('dialog button').length");
-      if (buttons !== (i === 3 ? 3 : 2)) note('suggestion', [`${buttons} buttons after win ${i}`]);
-      if (i === 3) await check('suggestion');
-      gamesPlayed++;
-      await tab.run("document.querySelector('dialog .btn--primary').click()");
-      await tab.until("!document.querySelector('dialog')");
-    }
-    if ((await tab.run("document.querySelector('.game__bar select').value")) !== 'medium') note('suggestion', ['accepting did not switch to Medium']);
-    // Pause covers the board; restart asks only when there is something to lose.
-    await tab.until("!document.querySelector('dialog')");
-    await tab.run("document.querySelectorAll('.game__controls button')[0].click()");
-    if (await tab.run("getComputedStyle(document.querySelector('.game__board')).visibility") !== 'hidden') note('pause', ['board still visible']);
-    await check('pause');
-    await tab.run("document.querySelector('dialog button').click()");
-    await tab.until("!document.querySelector('dialog')");
-    await tab.run("document.querySelectorAll('.game__controls button')[1].click()");
-    if (await tab.run("Boolean(document.querySelector('dialog'))")) note('restart', ['asked although nothing was played']);
-    await tab.run("document.querySelector('.memory-card').click(); document.querySelectorAll('.game__controls button')[1].click()");
-    if (!(await tab.run("Boolean(document.querySelector('dialog'))"))) note('restart', ['did not ask during a game']);
-    await check('restart');
-
     await tab.send('Page.navigate', { url: `${base}${prefix}/settings/` });
     await tab.until("document.querySelector('#app .card')");
     await check('settings');
     await tab.run("document.querySelector('.player-row ~ .row .btn').click()");
     await check('edit player');
-    problems.push(...problemsIn(tab.events, base).map((text) => `${who}: ${text}`));
-  } catch (error) {
-    problems.push(`${who}: stopped, ${error.message.split('\n')[0]}`);
-  }
-  await tab.close();
+  });
 }
 
-/** Things that do not depend on language or age: shared links, keyboard, several players, deleting. */
+/** One game: help, all difficulties (and every variant) to the end, the suggestion of a harder level, pause and restart. */
+async function gameRounds(openTab, base, lang, age, id) {
+  const { play } = await import(`./play/${id}.js`);
+  const { tab, note, check, finish, prefix } = await person(openTab, base, lang, age, id);
+  await finish(async () => {
+    await tab.send('Page.navigate', { url: `${base}/robots.txt` });
+    await tab.until("location.pathname === '/robots.txt' && document.readyState === 'complete'");
+    await tab.run(`localStorage.setItem('bistra', '${JSON.stringify({ v: 1, active: 'p1', players: [{ id: 'p1', name: 'Žiga', avatar: 'star', age, games: {} }] })}')`);
+    tab.events.length = 0; // only the game page counts from here
+    await tab.send('Page.navigate', { url: `${base}${prefix}/games/${id}/` });
+    await tab.until("document.querySelector('dialog[open] .how')", 'help on first play');
+    await tab.run('document.fonts.ready.then(() => 1)');
+    await check('help');
+    await tab.run("document.querySelector('dialog .btn--primary').click()");
+    const noDialog = () => tab.until("!document.querySelector('dialog')", 'dialog to close');
+    const choose = (index, value) => tab.run(`(() => { const s = document.querySelectorAll('.game__bar select')[${index}]; s.value = '${value}'; s.dispatchEvent(new Event('change')); })()`);
+    const round = async (level, middle = async () => {}) => {
+      await tab.until("document.querySelector('.game__board').childElementCount && !document.querySelector('.game__board [aria-busy=true]')", 'board');
+      await play({ tab, level, age, lang, middle, note });
+      await tab.until("document.querySelector('dialog[open]')", `result ${level}`);
+      gamesPlayed++;
+    };
+    const variants = await tab.run("[...(document.querySelectorAll('.game__bar select')[1]?.options ?? [])].map((o) => o.value)");
+    for (const variant of variants.length ? variants : [null]) {
+      if (variant) {
+        await noDialog();
+        await choose(1, variant);
+      }
+      for (const level of LEVELS) {
+        const name = [variant, level].filter(Boolean).join(' ');
+        await noDialog();
+        await choose(0, level);
+        await tab.until("!document.querySelector('.game__board [aria-busy=true]')", 'board');
+        await check(`start ${name}`);
+        await round(level, () => check(`middle ${name}`));
+        await check(`result ${name}`);
+        await tab.run("[...document.querySelectorAll('dialog button')].at(-2).click()"); // play again, or stay on this level
+      }
+    }
+    // Three good games in a row on Easy suggest Medium; accepting switches to it.
+    await noDialog();
+    await choose(0, 'easy');
+    for (let i = 1; i <= 3; i++) {
+      await round('easy');
+      const buttons = await tab.run("document.querySelectorAll('dialog button').length");
+      if (buttons !== (i === 3 ? 3 : 2)) note('suggestion', [`${buttons} buttons after win ${i}`]);
+      if (i === 3) await check('suggestion');
+      await tab.run("document.querySelector('dialog .btn--primary').click()");
+      await noDialog();
+    }
+    if ((await tab.run("document.querySelector('.game__bar select').value")) !== 'medium') note('suggestion', ['accepting did not switch to Medium']);
+    // Pause covers the board; restart does not ask when nothing was played.
+    await tab.run("document.querySelectorAll('.game__controls button')[0].click()");
+    if (await tab.run("getComputedStyle(document.querySelector('.game__board')).visibility") !== 'hidden') note('pause', ['board still visible']);
+    await check('pause');
+    await tab.run("document.querySelector('dialog button').click()");
+    await noDialog();
+    await tab.run("document.querySelectorAll('.game__controls button')[1].click()");
+    if (await tab.run("Boolean(document.querySelector('dialog'))")) note('restart', ['asked although nothing was played']);
+  });
+}
+
+/** Things that do not depend on language or age: shared links, keyboard, restart, several players, deleting. */
 async function extras(openTab, base) {
   const tab = await openTab();
   const expect = async (what, condition) => {
@@ -189,7 +208,13 @@ async function extras(openTab, base) {
     await expect('arrow keys move to card 6', "[...document.querySelectorAll('.memory-card')].indexOf(document.activeElement) === 5");
     await key('Enter', 13, '\r');
     await expect('Enter turns the card', "document.activeElement.classList.contains('is-up')");
-    await tab.run(`(${play})(0)`);
+    // Restart asks during a game; keeping it changes nothing.
+    await tab.run("document.querySelectorAll('.game__controls button')[1].click()");
+    await expect('restart asks during a game', "document.querySelector('dialog[open]')");
+    await tab.run("document.querySelector('dialog .btn--primary').click()");
+    await tab.until("!document.querySelector('dialog')");
+    await expect('the game goes on', "document.querySelector('.memory-card.is-up')");
+    await (await import('./play/memory-pairs.js')).play({ tab, middle: async () => {} });
     await tab.until("document.querySelector('dialog[open]')", 'result');
     await expect('visitor has no saved player', `!(${saved}?.players?.length)`);
 
@@ -227,12 +252,21 @@ async function extras(openTab, base) {
 }
 
 const started = Date.now();
-await withBrowser(4180, async ({ base, openTab }) => {
-  const queue = languages.flatMap(({ code }) => AGES.map((age) => [code, age]));
-  await Promise.all([extras(openTab, base), ...Array.from({ length: TABS }, async () => {
-    for (let next = queue.shift(); next; next = queue.shift()) await person(openTab, base, ...next);
-  })]);
-  });
+await withBrowser(Number(option('--port') ?? 4180), async ({ base, openTab }) => {
+  const queue = [];
+  if (wanted('extras')) queue.push(() => extras(openTab, base));
+  for (const { code } of languages) for (const age of AGES) {
+    if (wanted('pages')) queue.push(() => pages(openTab, base, code, age));
+    for (const { id, ages } of readyGames) {
+      if (!wanted(id) || !ages.includes(age)) continue;
+      if (!existsSync(join(import.meta.dirname, 'play', `${id}.js`))) throw new Error(`Missing scripts/play/${id}.js`);
+      queue.push(() => gameRounds(openTab, base, code, age, id));
+    }
+  }
+  await Promise.all(Array.from({ length: TABS }, async () => {
+    for (let next = queue.shift(); next; next = queue.shift()) await next();
+  }));
+});
 // The same problem on many screens is shown once, with a count.
 const groups = Object.entries(Object.groupBy(problems, (text) => text.slice(text.indexOf(': ') + 2)));
 console.log(`${gamesPlayed} games played to the end, ${screensChecked} screens checked in ${Math.round((Date.now() - started) / 1000)} s.`);

@@ -109,11 +109,14 @@ a.game-card:hover { border-color: var(--text); }
 .game { padding-block: 0.25rem 1rem; }
 .game__top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; }
 .game__top h1 { flex: 1 0 min-content; margin: 0; font-size: 1.3rem; }
-.game__bar { display: flex; align-items: end; justify-content: space-between; gap: 0.75rem; margin-block: 0.5rem 0.9rem; }
-.game__bar .field { margin: 0; flex: 0 1 12rem; }
+.game__bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem; margin-block: 0.5rem 0.9rem; }
+.game__bar .field { margin: 0; flex: 0 1 9.5rem; min-width: 8rem; }
 .game__numbers span { white-space: nowrap; }
 .game__numbers { display: flex; flex-wrap: wrap; justify-content: end; gap: 0 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .game__controls { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 1rem; }
+
+/* A square board that shrinks to fit the screen height. --cols and --rows come from the game; --rest = height of everything else. */
+.board { display: grid; margin-inline: auto; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); width: min(100%, max(calc((100dvh - var(--rest, 19rem)) * var(--cols) / var(--rows)), var(--least, 17rem))); }
 .game__board.is-covered { visibility: hidden; }
 
 /* Dialogs */

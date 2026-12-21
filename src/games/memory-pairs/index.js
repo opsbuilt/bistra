@@ -1,17 +1,13 @@
 // Memory pairs on the page. The template for other games: see "Adding a game" in CLAUDE.md.
 import './style.css';
 import { el } from '../../core/dom.js';
-import { picture } from '../../core/pictures.js';
+import { gridKeys } from '../../core/grid.js';
+import { picture, pictureName } from '../../core/pictures.js';
 import { t } from '../../core/i18n.js';
 import { createBoard, MemoryGame, rate } from './logic.js';
 
 // How long two different cards stay visible, in milliseconds.
 const SHOW = { 'kids-young': 1600, 'kids-older': 1100, adult: 900, senior: 1600 };
-
-function pictureName(key) {
-  const [kind, points] = key.split('-');
-  return points ? t(`pictures.${kind}Star`, { n: Number(points) }) : t(`pictures.${key}`);
-}
 
 /** Small drawings for the three "how to play" steps. */
 export function howArt() {
@@ -20,13 +16,13 @@ export function howArt() {
 }
 
 /** Starts one round in `root`. Returns { inProgress(), destroy() }. */
-export function start({ root, age, level, random, setMoves, announce, finish }) {
+export function start({ root, age, level, random, setInfo, announce, finish }) {
   const board = createBoard({ age, level, random });
   const game = new MemoryGame(board);
   let timer = 0;
   let closing = 0;
 
-  const cards = board.keys.map((_, index) => el('button', { type: 'button', class: 'memory-card', tabindex: index ? '-1' : '0', onClick: () => turn(index) }));
+  const cards = board.keys.map((_, index) => el('button', { type: 'button', class: 'memory-card', onClick: () => turn(index) }));
   const grid = el('div', { class: 'memory', role: 'group', 'aria-label': t('games.memory-pairs.board') }, cards);
   grid.style.setProperty('--cols', board.cols);
   grid.style.setProperty('--rows', cards.length / board.cols);
@@ -50,7 +46,7 @@ export function start({ root, age, level, random, setMoves, announce, finish }) 
     draw(index);
     const name = pictureName(board.keys[index]);
     if (type === 'first') return announce(name);
-    setMoves(game.moves);
+    setInfo(t('game.moves', { n: game.moves }));
     if (type === 'miss') {
       announce(t('games.memory-pairs.noPair', { name }));
       timer = setTimeout(() => game.hide().forEach(draw), SHOW[age]);
@@ -59,25 +55,18 @@ export function start({ root, age, level, random, setMoves, announce, finish }) 
     cards.forEach((_, i) => board.keys[i] === board.keys[index] && draw(i));
     announce(t('games.memory-pairs.pair', { name, n: game.pairsFound, total: game.pairs }));
     if (game.won) {
-      closing = setTimeout(() => finish({ result: rate(game.moves, game.pairs), moves: game.moves, bestKey: `${level}-${game.pairs}` }), 600);
+      closing = setTimeout(() => finish({
+        result: rate(game.moves, game.pairs),
+        text: t('game.doneMoves', { n: game.moves }),
+        best: { key: `${level}-${game.pairs}`, value: game.moves },
+      }), 600);
     }
   }
 
-  // Arrow keys move between cards; Tab enters and leaves the board as one stop.
-  grid.addEventListener('keydown', (event) => {
-    const from = cards.indexOf(document.activeElement);
-    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -board.cols, ArrowDown: board.cols }[event.key];
-    const to = event.key === 'Home' ? 0 : event.key === 'End' ? cards.length - 1 : from + step;
-    if (from < 0 || !cards[to]) return;
-    event.preventDefault();
-    cards[to].focus();
-  });
-  grid.addEventListener('focusin', (event) => {
-    cards.forEach((card) => card.setAttribute('tabindex', card === event.target ? '0' : '-1'));
-  });
-
+  gridKeys(grid, cards, board.cols);
   cards.forEach((_, index) => draw(index));
   root.replaceChildren(grid);
+  setInfo(t('game.moves', { n: 0 }));
 
   return {
     inProgress: () => !game.won && (game.moves > 0 || game.up.length > 0),

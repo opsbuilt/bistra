@@ -106,7 +106,21 @@
       "pair": "{name}. Pair {n} of {total} found.",
       "how": ["Turn over two cards.", "If they match, they stay face up.", "If not, they turn back. Remember where they were."]
     },
-    "schulte-table": { "name": "Schulte table" },
+    "schulte-table": {
+      "name": "Schulte table",
+      "title": "Schulte table: find the numbers in order",
+      "description": "Find the numbers in order, from a 4 × 4 table to 7 × 7, or pictures for young children. Free, no ads, no account.",
+      "board": "Table",
+      "find": "Find:",
+      "progress": "{n} of {total}",
+      "next": "Find {target}.",
+      "notYet": "That is {name}. Look for {target}.",
+      "found": "{name}, found",
+      "noMistakes": "All found without a mistake.",
+      "mistakes": "All found, with {n} {n|mistake|mistakes}.",
+      "how": ["Find number 1 and tap it.", "Then find 2, 3 and so on, in order.", "The number to find next is always shown at the top."],
+      "howYoung": ["Look at the picture at the top.", "Find the same picture below and tap it.", "Then a new picture appears. Find them all."]
+    },
     "sliding-puzzle": { "name": "Sliding puzzle" },
     "mental-maths": { "name": "Mental maths" },
     "sudoku": { "name": "Sudoku" },

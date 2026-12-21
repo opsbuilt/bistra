@@ -18,6 +18,10 @@ const timed = timerOn(player) && Boolean(player);
 let level = store.game(game.id).level;
 let round = null;
 
+// Some games offer a choice besides difficulty, such as the size of a Sudoku. The first one is the default.
+const variants = module.variants?.(age) ?? [];
+let variant = variants.includes(store.game(game.id).variant) ? store.game(game.id).variant : variants[0];
+
 // ---------- Clock: runs only while the board is visible
 let elapsed = 0;
 let since = null;
@@ -31,9 +35,10 @@ function runClock(on) {
 // ---------- Page
 const board = el('div', { class: 'game__board' });
 const live = el('p', { class: 'visually-hidden', role: 'status' });
-const moves = el('span');
+const info = el('span');
 const clock = el('span', { role: 'timer', 'aria-label': t('game.time') });
 const levelSelect = el('select', { onChange: () => changeLevel(levelSelect.value) }, LEVELS.map((id) => el('option', { value: id }, t(`levels.${id}`))));
+const variantSelect = variants.length > 1 && el('select', { onChange: () => changeVariant(variantSelect.value) }, variants.map((id) => el('option', { value: id, selected: id === variant }, t(`games.${game.id}.variants.${id}`))));
 
 document.getElementById('app').replaceChildren(
   el('div', { class: 'game__top' },
@@ -42,7 +47,8 @@ document.getElementById('app').replaceChildren(
     el('button', { type: 'button', class: 'icon-btn', onClick: () => showHelp() }, icon('help'), el('span', {}, t('game.how')))),
   el('div', { class: 'game__bar' },
     el('label', { class: 'field' }, el('span', { class: 'field__label' }, t('game.level')), levelSelect),
-    el('div', { class: 'game__numbers' }, moves, timed && clock)),
+    variantSelect && el('label', { class: 'field' }, el('span', { class: 'field__label' }, t(`games.${game.id}.variant`)), variantSelect),
+    el('div', { class: 'game__numbers' }, info, timed && clock)),
   board,
   el('div', { class: 'game__controls' },
     el('button', { type: 'button', class: 'btn', onClick: pause }, icon('pause'), t('game.pause')),
@@ -68,18 +74,19 @@ function hold(options, cover = false) {
   });
 }
 
-function setMoves(n) {
-  moves.textContent = t('game.moves', { n });
-}
-
 function newRound() {
   round?.destroy();
   levelSelect.value = level;
   elapsed = 0;
   since = null;
   live.textContent = '';
-  setMoves(0);
-  round = module.start({ root: board, age, level, random: Math.random, setMoves, announce: (text) => (live.textContent = text), finish });
+  info.textContent = '';
+  round = module.start({
+    root: board, age, level, variant, random: Math.random, finish,
+    setInfo: (text) => (info.textContent = text), // short text above the board, e.g. "5 moves"
+    announce: (text) => (live.textContent = text), // read by screen readers
+    seconds: () => (timed ? seconds() : null),
+  });
   runClock(true);
 }
 
@@ -103,14 +110,22 @@ function changeLevel(next) {
   confirmLeave(() => { setLevel(next); newRound(); }, () => (levelSelect.value = level));
 }
 
+function changeVariant(next) {
+  confirmLeave(() => {
+    variant = next;
+    store.updateGame(game.id, { variant, wins: 0, losses: 0 });
+    newRound();
+  }, () => (variantSelect.value = variant));
+}
+
 function pause() {
   if (document.querySelector('dialog[open]')) return;
   hold({ title: t('game.paused'), actions: [{ label: t('game.resume'), primary: true }] }, true);
 }
 
 function showHelp() {
-  const steps = tRaw(`games.${game.id}.how`);
-  const art = module.howArt();
+  const steps = (age === 'kids-young' && tRaw(`games.${game.id}.howYoung`)) || tRaw(`games.${game.id}.how`);
+  const art = module.howArt(age);
   const listen = el('button', { type: 'button', class: 'btn', hidden: true, onClick: () => speak(steps.join(' '), getLocale()) }, icon('sound'), t('game.listen'));
   whenVoice(getLocale(), () => (listen.hidden = false));
   hold({
@@ -120,16 +135,23 @@ function showHelp() {
   });
 }
 
-function finish({ result, moves: used, bestKey }) {
-  if (document.querySelector('dialog[open]')) return void setTimeout(() => finish({ result, moves: used, bestKey }), 300); // paused in the last moment
+/**
+ * Called by the game when a round is over.
+ * result: 'win' | 'loss' | 'neutral' for the difficulty suggestion; text: one sentence about the round;
+ * title: replaces "Nice."; body: extra nodes; best: { key, value, higher } or null, compared with earlier rounds of the same key.
+ */
+function finish(end) {
+  if (document.querySelector('dialog[open]')) return void setTimeout(() => finish(end), 300); // paused in the last moment
+  const { result, text, title = t('game.done'), body: extra = [], best } = end;
   runClock(false);
   const time = seconds();
   const record = store.game(game.id);
-  const isBest = player && !(record.best[bestKey] <= used);
+  const before = best && record.best[best.key];
+  const isBest = Boolean(player && best && best.value > 0 && (before === undefined || (best.higher ? best.value > before : best.value < before)));
   const { wins, losses, suggest } = applyResult({ ...record, level }, result);
-  store.updateGame(game.id, { level, wins, losses, best: isBest ? { ...record.best, [bestKey]: used } : record.best });
+  store.updateGame(game.id, { level, wins, losses, best: isBest ? { ...record.best, [best.key]: best.value } : record.best });
 
-  const body = [el('p', {}, t('game.doneMoves', { n: used }), isBest ? ` ${t('game.best')}` : '')];
+  const body = [el('p', {}, text, isBest ? ` ${t('game.best')}` : ''), ...extra];
   if (timed) body.push(el('p', {}, `${t('game.time')}: ${clockText(time)}`));
   const home = { label: t(player ? 'game.toGames' : 'game.setUp'), run: () => location.assign(localPath('/')) };
   let actions = [{ label: t('game.again'), primary: true, run: newRound }, home];
@@ -142,7 +164,7 @@ function finish({ result, moves: used, bestKey }) {
       home,
     ];
   }
-  openDialog({ title: t('game.done'), body, actions });
+  openDialog({ title, body, actions });
 }
 
 // Leaving the tab stops a timed game, so a phone call does not cost time.

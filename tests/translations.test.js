@@ -44,7 +44,11 @@ test('every game and picture has a name', () => {
 
 test('every text used in the code exists', () => {
   const src = new URL('../src/', import.meta.url);
-  const code = readdirSync(src, { recursive: true }).filter((file) => file.endsWith('.js')).map((file) => readFileSync(new URL(file.replaceAll('\\', '/'), src), 'utf8')).join('\n');
+  const code = readdirSync(src, { recursive: true }).filter((file) => file.endsWith('.js')).map((file) => {
+    const text = readFileSync(new URL(file.replaceAll('\\', '/'), src), 'utf8');
+    const id = text.match(/const ID = '(games\.[\w-]+)'/)?.[1]; // games write `${ID}.key`
+    return id ? text.replace(/const ID = .*/, '').replace(/`\$\{ID\}\.([\w.]+)`/g, `'${id}.$1'`) : text;
+  }).join('\n');
   const groups = Object.keys(load('en')).join('|');
   const used = [...code.matchAll(new RegExp(`'((?:${groups})\\.[\\w.-]+)'`, 'g'))].map((m) => m[1]);
   assert.ok(used.length > 50, `only ${used.length} found`);

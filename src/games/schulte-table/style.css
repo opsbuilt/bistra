@@ -1,0 +1,23 @@
+.find { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 0.75rem; font-weight: 700; }
+.find__target { display: grid; place-items: center; min-width: 3.2rem; height: 3.2rem; padding: 0.3rem 0.6rem; border-radius: var(--radius-small); background: var(--face); border: 3px solid var(--p5); color: #1E2A5A; font: 800 1.7rem/1 var(--head); }
+.find__target .picture { width: 2.3rem; height: 2.3rem; }
+.schulte { --rest: 23rem; gap: 4px; }
+@media (max-width: 22rem) { .schulte { gap: 2px; } }
+.schulte.schulte--pictures { gap: 10px; }
+/* 6 × 6 and 7 × 7: no gaps and the full screen width, so the numbers stay easy to hit on a phone. */
+.schulte[data-dense] { gap: 0; }
+.schulte[data-dense] button { border-width: 1px; border-radius: 0; }
+@media (max-width: 30rem) { .schulte[data-dense] { width: auto; margin-inline: -10px; } }
+.schulte button { container-type: size; display: grid; place-items: center; min-width: 0; aspect-ratio: 1; padding: 0; border: 2px solid var(--control-line); border-radius: 10px; background: var(--card); }
+.schulte span { font: 800 46cqi/1 var(--head); }
+.schulte--pictures button { background: var(--face); }
+.schulte--pictures .picture { width: 72cqi; height: 72cqi; }
+.schulte .is-found { border-color: var(--success); border-style: dashed; background: transparent; }
+.schulte .is-found span { opacity: 0.55; }
+.schulte--pictures .is-found { background: var(--face); }
+.schulte--pictures .is-found .picture { opacity: 0.35; }
+.schulte .is-wrong { border-color: var(--error); border-width: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .schulte .is-wrong { animation: schulte-no 0.25s; }
+  @keyframes schulte-no { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+}

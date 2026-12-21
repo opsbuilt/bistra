@@ -106,7 +106,21 @@
       "pair": "{name}. Najden par {n} od {total}.",
       "how": ["Obrnite dve karti.", "Če sta enaki, ostaneta odkriti.", "Če nista, se obrneta nazaj. Zapomnite si, kje sta bili."]
     },
-    "schulte-table": { "name": "Schultejeva tabela" },
+    "schulte-table": {
+      "name": "Schultejeva tabela",
+      "title": "Schultejeva tabela: poiščite števila po vrsti",
+      "description": "Poiščite števila po vrsti, od tabele 4 × 4 do 7 × 7, ali sličice za mlajše otroke. Brezplačno, brez oglasov in računa.",
+      "board": "Tabela",
+      "find": "Poiščite:",
+      "progress": "{n} od {total}",
+      "next": "Poiščite: {target}.",
+      "notYet": "To je {name}. Poiščite: {target}.",
+      "found": "{name}, najdeno",
+      "noMistakes": "Vse najdeno brez napake.",
+      "mistakes": "Vse najdeno, {n} {n|napaka|napaki|napake|napak}.",
+      "how": ["Poiščite število 1 in se ga dotaknite.", "Nato po vrsti poiščite 2, 3 in tako naprej.", "Naslednje število je vedno prikazano na vrhu."],
+      "howYoung": ["Poglej sličico na vrhu.", "Spodaj poišči enako sličico in se je dotakni.", "Potem se pokaže nova sličica. Poišči vse."]
+    },
     "sliding-puzzle": { "name": "Drsna sestavljanka" },
     "mental-maths": { "name": "Računanje na pamet" },
     "sudoku": { "name": "Sudoku" },

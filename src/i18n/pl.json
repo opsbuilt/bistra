@@ -106,7 +106,21 @@
       "pair": "{name}. Znaleziona para {n} z {total}.",
       "how": ["Odkryj dwie karty.", "Jeśli są takie same, zostają odkryte.", "Jeśli nie, zakrywają się. Zapamiętaj, gdzie były."]
     },
-    "schulte-table": { "name": "Tablica Schultego" },
+    "schulte-table": {
+      "name": "Tablica Schultego",
+      "title": "Tablica Schultego: znajdź liczby po kolei",
+      "description": "Znajdź liczby po kolei, od tablicy 4 × 4 do 7 × 7, albo obrazki dla młodszych dzieci. Za darmo, bez reklam i bez konta.",
+      "board": "Tablica",
+      "find": "Znajdź:",
+      "progress": "{n} z {total}",
+      "next": "Znajdź: {target}.",
+      "notYet": "To jest {name}. Znajdź: {target}.",
+      "found": "{name}, znalezione",
+      "noMistakes": "Wszystko znalezione bez pomyłki.",
+      "mistakes": "Wszystko znalezione, {n} {n|pomyłka|pomyłki|pomyłek}.",
+      "how": ["Znajdź liczbę 1 i jej dotknij.", "Potem znajdź po kolei 2, 3 i tak dalej.", "Następna liczba jest zawsze pokazana na górze."],
+      "howYoung": ["Spójrz na obrazek na górze.", "Znajdź na dole taki sam obrazek i go dotknij.", "Potem pojawi się nowy obrazek. Znajdź wszystkie."]
+    },
     "sliding-puzzle": { "name": "Układanka przesuwana" },
     "mental-maths": { "name": "Liczenie w pamięci" },
     "sudoku": { "name": "Sudoku" },
