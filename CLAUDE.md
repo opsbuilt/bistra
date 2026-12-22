@@ -52,8 +52,8 @@ Repo: https://github.com/opsbuilt/bistra (private until Phase 7)
 - [x] Phase 0: Setup (2026-12-21)
 - [x] Phase 1: Plan (2026-12-21; NAME-CHECK, WIREFRAMES, PLAN-v1, WORD-LISTS in `docs/`)
 - [x] Phase 2: Skeleton and brand (+ Memory pairs) (2026-12-21)
-- [ ] Phase 3: Remaining 5 games ← **in progress** (approved 2026-12-21; all 5 games built; next: full check and report)
-- [ ] Phase 4: Engagement
+- [x] Phase 3: Remaining 5 games (2026-12-22; testers still to come)
+- [ ] Phase 4: Engagement ← **next: checklist needs owner approval**
 - [ ] Phase 5: Quality and security
 - [ ] Phase 6: Legal
 - [ ] Phase 7: Publish

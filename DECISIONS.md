@@ -18,6 +18,7 @@
 | 14 | 2026-12-21 | Phase 2 approved and built, except logo and icons | They wait for the trademark check (#9) |
 | 15 | 2026-12-21 | Adjusted colour shades approved, as in `BRAND.md` | The original skill colours were too pale to read as text |
 | 16 | 2026-12-21 | The name is "Bistra", final. The owner did the trademark search and reported no match | Clears the way for the logo. A screening, not legal clearance |
+| 17 | 2026-12-22 | PLAN-v1 gap rules confirmed: daily puzzle the same per age group at a fixed difficulty; day changes at midnight on the device; any finished daily puzzle keeps the streak; win/loss rules per game; giving up is a loss, leaving is neither; kids 5-8 get the difficulty nudge without mention of losses | Basis for Phase 4 |
 
 ## Working assumptions
 Phase 2 choices by Claude, open to change:
@@ -33,4 +34,3 @@ Phase 3 choices by Claude, open to change:
 - Word guess: 6 tries; Easy 4 letters, Medium and Hard 5 (Hard less common words), Expert 6. Own look: round letter beads marked ● right place, ○ elsewhere, crossed out = not in the word. Unknown words do not use a try. Answers: common base forms only; SL/PL/RO show "not yet checked by a native speaker".
 - Word lists: English guesses from SCOWL's ready en_US large dictionary (SCOWL's newest lists need Python to build). Romanian guesses are only words in FrequencyWords that rospell knows, so no rospell data ships. Polish answers are base forms from the sjp.pl forms dictionary (approved 2026-12-22, CC BY 4.0), without loanwords like shake or okay.
 
-The smaller gap-filling rules in `docs/PLAN-v1.md` (day change, streak, win and loss, kids' nudge) are Claude's proposals. The owner has not confirmed them one by one; confirm before Phase 4.

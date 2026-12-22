@@ -22,7 +22,7 @@ Word guess is last to give reviewers time. Preparing the lists starts right afte
 | Sudoku | Yes: 4x4 with pictures |
 | Word guess | **No**, hidden for this group: it needs reading and spelling |
 
-## Rules that fill gaps in the brief (proposed)
+## Rules that fill gaps in the brief (confirmed by the owner, DECISIONS #17)
 1. **Daily puzzle:** the same for everyone **in the same age group**, at a fixed difficulty. One puzzle for all ages can't suit both a 6-year-old and an adult. Word guess also differs by language. Adaptive difficulty applies to free play only.
 2. **Day change:** midnight on the player's device.
 3. **Streak:** finishing any one daily puzzle counts, whatever the result.
