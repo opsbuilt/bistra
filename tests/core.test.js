@@ -95,3 +95,56 @@ test('names: 16 visible characters, emoji never cut in half, control characters 
   assert.equal(shortName(null), '');
   assert.equal(shortName('Žiga Wójcik-Novak Kowalska'), 'Žiga Wójcik-Nova');
 });
+
+test('saved data: damaged, old, hostile or huge values never break the app', async () => {
+  const { createStore } = await import('../src/core/store.js');
+  const storage = (value) => ({ getItem: () => value, setItem() {} });
+  const bad = [
+    '{not json', 'null', '42', '"text"', '[]', '{"players":"x"}', '{"players":[null,1,"a",[],{}]}',
+    '{"players":[{"id":"p1","age":"adult","games":{"__proto__":{"level":"hard"},"sudoku":"x"},"days":{"x":1,"2026-12-22":"sudoku"}}]}',
+    '{"players":[{"id":"p1","age":"adult","name":{"a":1}},{"id":"p1","age":"senior"},{"id":"../x","age":"adult"},{"id":"p2","age":"robot"}]}',
+    JSON.stringify({ players: Array.from({ length: 50 }, (_, i) => ({ id: `p${i + 1}`, age: 'adult', name: 'x'.repeat(10000), days: Object.fromEntries(Array.from({ length: 2000 }, (_, d) => [`2020-01-${String(d).padStart(2, '0')}`, ['sudoku']])) })) }),
+  ];
+  for (const value of bad) {
+    const data = createStore(storage(value)).read();
+    assert.ok(Array.isArray(data.players) && data.players.length <= 4, value.slice(0, 40));
+    for (const player of data.players) {
+      assert.match(player.id, /^p\d+$/);
+      assert.ok(player.name.length <= 16 * 4);
+      assert.ok(Object.keys(player.days).length <= 400);
+      assert.equal(Object.getPrototypeOf(player.games), Object.prototype);
+    }
+    assert.equal(new Set(data.players.map((p) => p.id)).size, data.players.length, 'one player per id');
+  }
+});
+
+test('storage blocked or full: the app keeps working in memory for this visit', async () => {
+  const { createStore } = await import('../src/core/store.js');
+  const full = { getItem: () => null, setItem() { throw new Error('QuotaExceededError'); } };
+  for (const storage of [null, full]) {
+    const store = createStore(storage);
+    store.addPlayer({ name: 'Ana', avatar: 'star', age: 'adult' });
+    store.updateGame('sudoku', { played: 1 });
+    store.finishDaily('sudoku', '2026-12-22');
+    assert.equal(store.player().name, 'Ana');
+    assert.equal(store.game('sudoku').played, 1);
+    assert.deepEqual(store.player().days['2026-12-22'], ['sudoku']);
+  }
+});
+
+test('two tabs: each change is made on the latest saved data, so neither overwrites the other', async () => {
+  const { createStore } = await import('../src/core/store.js');
+  const data = {};
+  const shared = { getItem: (k) => data[k] ?? null, setItem: (k, v) => (data[k] = v) };
+  const tabA = createStore(shared);
+  const tabB = createStore(shared);
+  tabA.addPlayer({ name: 'Ana', avatar: 'star', age: 'adult' });
+  tabA.updateGame('sudoku', { played: 3 });
+  tabB.updateGame('memory-pairs', { played: 2 });
+  tabA.finishDaily('sudoku', '2026-12-22');
+  tabB.finishDaily('word-guess', '2026-12-22');
+  const fresh = createStore(shared);
+  assert.equal(fresh.game('sudoku').played, 3);
+  assert.equal(fresh.game('memory-pairs').played, 2);
+  assert.deepEqual(fresh.player().days['2026-12-22'], ['sudoku', 'word-guess']);
+});

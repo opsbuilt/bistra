@@ -1,7 +1,7 @@
 // Uses the built app like a person would, in every language × age group. Every state is measured on a small phone,
 // a phone and a desktop: nothing wider than the screen, no cut-off or broken words, touch targets big enough, every control named.
 //   node scripts/check-app.js                      everything: first run, home, settings, players, and every game
-//   node scripts/check-app.js --only sudoku,pages  only these parts (game ids, "pages", "extras", "offline", "keyboard")
+//   node scripts/check-app.js --only sudoku,pages  only these parts (game ids, "pages", "extras", "offline", "keyboard", "robust")
 //   --shots <folder>                               also saves screenshots
 // How each game is played: scripts/play/<id>.js.
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
@@ -370,6 +370,116 @@ async function extras(openTab, base) {
   await tab.close();
 }
 
+/** Hard conditions: damaged saved data, blocked or full storage, midnight during a daily, a slow phone. */
+async function robust(openTab, base) {
+  const fail = (what, text) => problems.push(`robust ${what}: ${text}`);
+  const memoryRound = async (tab) => {
+    await tab.run("document.querySelector('dialog[open]')?.close(); 1");
+    await (await import('./play/memory-pairs.js')).play({ tab, middle: async () => {} });
+    await tab.until("document.querySelector('dialog[open] .dialog__actions')", 'result');
+  };
+  const pagesOk = async (tab, what) => {
+    for (const [path, ready] of [['/', "document.querySelector('.setup, .today-list, .players')"], ['/settings/', "document.querySelector('#app')"], ['/games/memory-pairs/', "document.querySelector('.memory-card')"], ['/games/word-guess/', "document.querySelector('.wg-key')"]]) {
+      await tab.send('Page.navigate', { url: 'about:blank' });
+      await tab.send('Page.navigate', { url: base + path });
+      try { await tab.until(ready, path); } catch { fail(what, `${path} does not open`); }
+    }
+    for (const text of problemsIn(tab.events, base)) fail(what, text);
+  };
+
+  // 1. Damaged saved data of every kind: each page still opens, without an error.
+  for (const value of ['{not json', 'null', '"text"', '[]', '{"players":"x","active":5}', '{"players":[{"id":"p1","age":"adult","games":{"sudoku":"x"},"days":"x"}],"active":"p1"}', '{"players":[{"id":"p1","age":"robot"}]}']) {
+    const tab = await openTab();
+    try {
+      await tab.send('Page.navigate', { url: `${base}/robots.txt` });
+      await tab.run(`localStorage.setItem('bistra', ${JSON.stringify(value)}); 1`);
+      await pagesOk(tab, `saved data ${value.slice(0, 30)}`);
+    } catch (error) {
+      fail('saved data', `stopped, ${error.message.split('\n')[0]}`);
+    }
+    await tab.close();
+  }
+
+  // 2. Storage blocked (some private modes) or full: setup and a whole round still work.
+  for (const [what, script] of [
+    ['blocked', "for (const name of ['localStorage', 'sessionStorage']) Object.defineProperty(window, name, { get() { throw new DOMException('blocked', 'SecurityError'); } });"],
+    ['full', "Storage.prototype.setItem = function () { throw new DOMException('full', 'QuotaExceededError'); };"],
+  ]) {
+    const tab = await openTab();
+    try {
+      await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: script });
+      await tab.send('Page.navigate', { url: `${base}/` });
+      await tab.until("document.querySelector('.setup form')", 'setup');
+      await tab.run("document.querySelector('.setup form').requestSubmit()");
+      await tab.until("document.querySelectorAll('.age-btn').length");
+      await tab.run("document.querySelectorAll('.age-btn')[2].click(); document.querySelector('.setup form').requestSubmit()");
+      await tab.until("document.querySelector('.today-list')", 'home after setup');
+      // Within the page the player is kept; a game page is a new page, which starts as a visitor.
+      await tab.send('Page.navigate', { url: `${base}/games/memory-pairs/` });
+      await tab.until("document.querySelector('.memory-card')", 'game');
+      await memoryRound(tab);
+      for (const text of problemsIn(tab.events, base)) fail(`storage ${what}`, text);
+    } catch (error) {
+      fail(`storage ${what}`, `stopped, ${error.message.split('\n')[0]}`);
+    }
+    await tab.close();
+  }
+
+  // 3. Midnight during a daily: started on the 22nd, finished on the 23rd, it counts for the 22nd.
+  {
+    const tab = await openTab();
+    try {
+      const start = new Date(2026, 11, 22, 23, 59, 50).getTime();
+      await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+        const Real = Date; const begin = Real.now(); const shift = () => ${start} - begin + (Number(sessionStorage.getItem('jump')) || 0);
+        class Fake extends Real { constructor(...args) { super(...(args.length ? args : [Real.now() + shift()])); } static now() { return Real.now() + shift(); } }
+        window.Date = Fake;
+      })();` });
+      await tab.send('Page.navigate', { url: `${base}/robots.txt` });
+      await tab.run(`localStorage.setItem('bistra', '${JSON.stringify({ v: 1, active: 'p1', players: [{ id: 'p1', name: 'Ana', avatar: 'star', age: 'adult', games: { 'memory-pairs': {} } }] })}'); 1`);
+      await tab.send('Page.navigate', { url: `${base}/games/memory-pairs/?daily` });
+      await tab.until("document.querySelector('.memory-card')", 'daily');
+      await tab.run("sessionStorage.setItem('jump', String(60 * 1000)); new Date().getDate()"); // now past midnight
+      if ((await tab.run('new Date().getDate()')) !== 23) fail('midnight', 'the clock could not be moved past midnight');
+      await memoryRound(tab);
+      const days = await tab.run("JSON.parse(localStorage.getItem('bistra')).players[0].days");
+      if (JSON.stringify(days) !== JSON.stringify({ '2026-12-22': ['memory-pairs'] })) fail('midnight', `daily recorded as ${JSON.stringify(days)}`);
+      await tab.send('Page.navigate', { url: `${base}/` });
+      await tab.until("document.querySelector('.streak')", 'home');
+      const home = await tab.run("({ streak: document.querySelector('.streak__number')?.textContent ?? '', done: document.querySelectorAll('.today-card.is-done').length })");
+      if (!home.streak.startsWith('1') || home.done) fail('midnight', `next day shows ${JSON.stringify(home)}; expected a 1-day streak and nothing done yet`);
+      for (const text of problemsIn(tab.events, base)) fail('midnight', text);
+    } catch (error) {
+      fail('midnight', `stopped, ${error.message.split('\n')[0]}`);
+    }
+    await tab.close();
+  }
+
+  // 4. A slow phone (processor 6 times slower): every game is ready within 3 seconds, at its hardest level.
+  {
+    const tab = await openTab();
+    try {
+      await tab.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+      await tab.send('Emulation.setDeviceMetricsOverride', { width: 375, height: 740, deviceScaleFactor: 1, mobile: true });
+      await tab.send('Page.navigate', { url: `${base}/robots.txt` });
+      await tab.run(`localStorage.setItem('bistra', '${JSON.stringify({ v: 1, active: 'p1', players: [{ id: 'p1', name: 'Ana', avatar: 'star', age: 'adult', games: Object.fromEntries(readyGames.map((g) => [g.id, { level: 'expert' }])) }] })}'); 1`);
+      for (const game of readyGames) {
+        const begin = Date.now();
+        await tab.send('Page.navigate', { url: `${base}/games/${game.id}/` });
+        await tab.until("document.querySelector('.game__board').childElementCount && !document.querySelector('.game__board [aria-busy=true]')", game.id);
+        const took = Date.now() - begin;
+        slowTimes.push(`${game.id} ${(took / 1000).toFixed(1)} s`);
+        if (took > 3000) fail('slow phone', `${game.id} took ${(took / 1000).toFixed(1)} s to be ready`);
+      }
+      for (const text of problemsIn(tab.events, base)) fail('slow phone', text);
+    } catch (error) {
+      fail('slow phone', `stopped, ${error.message.split('\n')[0]}`);
+    }
+    await tab.close();
+  }
+}
+const slowTimes = [];
+
 /** Keyboard and large text on every page: Tab reaches every control with a visible focus ring; at 200% text size
  * nothing spills off the screen or gets cut off. One adult player, English, desktop size. */
 async function keyboard(openTab, base) {
@@ -484,6 +594,7 @@ await withBrowser(Number(option('--port') ?? 4180), async ({ base, openTab }) =>
   if (wanted('extras')) queue.push(() => extras(openTab, base));
   if (wanted('offline')) queue.push(() => offline(openTab));
   if (wanted('keyboard')) queue.push(() => keyboard(openTab, base));
+  if (wanted('robust')) queue.push(() => robust(openTab, base));
   for (const { code } of languages) for (const age of AGES) {
     if (wanted('pages')) queue.push(() => pages(openTab, base, code, age));
     for (const { id, ages } of readyGames) {
@@ -499,5 +610,6 @@ await withBrowser(Number(option('--port') ?? 4180), async ({ base, openTab }) =>
 // The same problem on many screens is shown once, with a count.
 const groups = Object.entries(Object.groupBy(problems, (text) => text.slice(text.indexOf(': ') + 2)));
 console.log(`${gamesPlayed} games played to the end, ${screensChecked} screens checked in ${Math.round((Date.now() - started) / 1000)} s.`);
+if (slowTimes.length) console.log(`Ready on a slow phone: ${slowTimes.join(", ")}.`);
 console.log(groups.length ? `Problems (${groups.length}):\n  ${groups.slice(0, 60).map(([text, list]) => `${text} [${list.length}×, first: ${list[0].split(': ')[0]}]`).join('\n  ')}` : 'No problems.');
 process.exit(groups.length ? 1 : 0);
