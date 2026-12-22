@@ -19,7 +19,7 @@ const RULES = [
   ['email address', /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/],
 ];
 // Addresses that are meant to be there.
-const ALLOWED_EMAILS = new Set(['noreply@anthropic.com']);
+const ALLOWED_EMAILS = new Set(['noreply@anthropic.com', 'opsbuilt26@gmail.com']); // the second is the public contact on the legal pages
 // Licence texts of other people's work name their authors, with their addresses.
 const LICENSE_FILES = /(^|\/)([^/]*(LICENSE|COPYRIGHT|COPYING|NOTICE)[^/]*|THIRD_PARTY_LICENSES\.md)$/i;
 const SECRET_FILES = /(^|\/)(\.env(\.|$)|.*\.(pem|key|p12|pfx)$|id_rsa|id_ed25519|credentials\.json$|\.npmrc$|\.dev\.vars$)/;

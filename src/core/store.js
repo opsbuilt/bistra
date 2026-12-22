@@ -117,6 +117,15 @@ export function createStore(storage) {
         const player = data.players.find((item) => item.id === id);
         if (player) Object.assign(player, changes);
       }),
+    /** Removes everything Bistra saved on this device. */
+    removeAll: () => {
+      fallback = null;
+      try {
+        storage?.removeItem(KEY);
+      } catch {
+        // storage is blocked: nothing was saved there
+      }
+    },
     removePlayer: (id) =>
       change((data) => {
         data.players = data.players.filter((player) => player.id !== id);

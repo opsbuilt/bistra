@@ -43,6 +43,8 @@ function audit(tap, screenWidth) {
     if (box.left < -1 || box.right > width + 1) found.push(`${name}: outside the screen`);
     if (node.scrollWidth > node.clientWidth + 1 && !['select', 'input'].includes(node.localName) && !node.matches('.player-chip')) found.push(`${name}: text cut off`);
     if (['radio', 'checkbox'].includes(node.type) || (node.localName === 'label' && !node.matches('.choice, .avatars label'))) continue; // the whole row is the target
+    // A link inside a sentence is exempt, as in WCAG 2.5.8: making it taller would break the line spacing.
+    if (node.localName === 'a' && node.closest('p, li') && getComputedStyle(node).display === 'inline' && node.parentElement.textContent.trim() !== node.textContent.trim()) continue;
     const dense = node.closest('[data-dense]');
     const needed = dense ? Number(dense.dataset.dense) : tap;
     if (box.height < needed - 1 || (node.localName === 'button' && box.width < needed - 1)) found.push(`${node.closest('.board') ? 'cell on the board' : name}: ${Math.round(box.width)}×${Math.round(box.height)}px, needs ${needed}`);
@@ -183,6 +185,13 @@ async function pages(openTab, base, lang, age) {
     await tab.send('Page.navigate', { url: `${base}${prefix}/settings/` });
     await tab.until("document.querySelector('#app .card')");
     await check('settings');
+    for (const id of ['privacy', 'terms', 'licenses']) {
+      await tab.send('Page.navigate', { url: `${base}${prefix}/${id}/` });
+      await tab.until("document.querySelector('.text-page h2')", id);
+      await check(id);
+    }
+    await tab.send('Page.navigate', { url: `${base}${prefix}/settings/` });
+    await tab.until("document.querySelector('#app .card')");
     await tab.run("document.querySelector('.player-row ~ .row .btn').click()");
     await check('edit player');
   });
@@ -284,7 +293,7 @@ async function gameRounds(openTab, base, lang, age, id) {
 async function extras(openTab, base) {
   const tab = await openTab();
   const expect = async (what, condition) => {
-    if (!(await tab.run(`Boolean(${condition})`))) problems.push(`extras: ${what}`);
+    if (!(await tab.run(`(async () => Boolean(await (${condition})))()`))) problems.push(`extras: ${what}`);
   };
   const key = async (name, code, text) => {
     await tab.send('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', key: name, code: name, windowsVirtualKeyCode: code, text });
@@ -336,8 +345,8 @@ async function extras(openTab, base) {
     await open('/', "document.querySelectorAll('.player-tile').length === 2");
     await tab.run("document.querySelector('.player-tile').click()");
     await expect('switching player works', `${saved}.active === 'p1' && document.documentElement.dataset.age === 'adult'`);
-    await open('/settings/', "document.querySelectorAll('.btn--danger').length === 2");
-    await tab.run("document.querySelector('.btn--danger').click()");
+    await open('/settings/', "document.querySelectorAll('.player-row ~ .row .btn--danger').length === 2");
+    await tab.run("document.querySelector('.player-row ~ .row .btn--danger').click()");
     await expect('deleting asks first', `document.querySelector('dialog[open]') && ${saved}.players.length === 2`);
     await tab.run("document.querySelectorAll('dialog button')[1].click()");
     await tab.until(`${saved}.players.length === 1`, 'player deleted');
@@ -363,6 +372,13 @@ async function extras(openTab, base) {
     await open('/settings/', "document.querySelector('#app select')");
     await tab.run("(() => { const s = document.querySelector('select'); s.value = 'dark'; s.dispatchEvent(new Event('change')); })()");
     await open('/settings/', "document.documentElement.dataset.theme === 'dark'");
+    // Delete everything asks first, then removes the saved data and the offline copy, and starts like new.
+    await tab.run("caches.open('marker').then(() => 1)");
+    await tab.run("document.querySelector('[data-action=remove-all]').click()");
+    await expect('delete everything asks first', `document.querySelector('dialog[open]') && ${saved}.players.length === 1`);
+    await tab.run("document.querySelectorAll('dialog button')[1].click()");
+    await tab.until("document.querySelector('.setup form')", 'setup after deleting everything');
+    await expect('everything deleted', "!JSON.parse(localStorage.getItem('bistra') ?? '{\"players\":[]}').players.length && caches.has('marker').then((kept) => !kept)");
     problems.push(...problemsIn(tab.events, base).map((text) => `extras: ${text}`));
   } catch (error) {
     problems.push(`extras: stopped at line ${error.stack.match(/check-app\.js:(\d+)/)?.[1]}, ${error.message.split('\n')[0]}`);
@@ -499,7 +515,7 @@ async function keyboard(openTab, base) {
     await tab.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: shift ? 8 : 0 });
     await tab.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: shift ? 8 : 0 });
   };
-  for (const path of ['/', '/#stats', '/settings/', ...readyGames.map((g) => `/games/${g.id}/`)]) {
+  for (const path of ['/', '/#stats', '/settings/', '/privacy/', '/terms/', '/licenses/', ...readyGames.map((g) => `/games/${g.id}/`)]) {
     try {
       await tab.send('Page.navigate', { url: 'about:blank' });
       await tab.send('Page.navigate', { url: base + path });

@@ -50,6 +50,27 @@ function playerCard(player, active) {
       el('button', { type: 'button', class: 'btn btn--danger', 'aria-label': t('player.removeTitle', { name }), onClick: () => removePlayer(player) }, t('player.remove'))));
 }
 
+// Everything Bistra keeps on this device: saved data, offline copy and the service worker that makes it.
+function removeAll() {
+  openDialog({
+    title: t('settings.deleteConfirmTitle'),
+    body: el('p', {}, t('settings.deleteConfirmText')),
+    actions: [
+      { label: t('settings.cancel'), primary: true },
+      { label: t('settings.deleteButton'), run: async () => {
+        store.removeAll();
+        try {
+          await Promise.all((await caches.keys()).map((name) => caches.delete(name)));
+          await Promise.all((await navigator.serviceWorker.getRegistrations()).map((registration) => registration.unregister()));
+        } catch {
+          // not available in this browser: nothing to remove
+        }
+        location.assign(localPath('/'));
+      } },
+    ],
+  });
+}
+
 function render() {
   refreshPage();
   const { theme, players, active } = store.read();
@@ -69,6 +90,9 @@ function render() {
     el('section', { class: 'card' }, el('h2', {}, t('settings.offline')),
       el('p', {}, t('settings.offlineText')),
       el('p', {}, t('settings.iphone'))),
+    el('section', { class: 'card' }, el('h2', {}, t('settings.deleteTitle')),
+      el('p', {}, t('settings.deleteText')),
+      el('button', { type: 'button', class: 'btn btn--danger', 'data-action': 'remove-all', onClick: removeAll }, t('settings.deleteButton'))),
   );
 }
 

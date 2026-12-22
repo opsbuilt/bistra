@@ -9,7 +9,7 @@
     "shareAlt": "Logo-ul Bistra și cele șase tipuri de puzzle: memorie, atenție, spațiu, calcul, logică și cuvinte"
   },
   "header": { "home": "Bistra, pagina principală", "settings": "Setări", "language": "Limba" },
-  "footer": { "line": "Fără reclame. Fără conturi. Fără urmărire. Progresul rămâne pe acest dispozitiv." },
+  "footer": { "line": "Fără reclame. Fără conturi. Fără urmărire. Progresul rămâne pe acest dispozitiv.", "privacy": "Confidențialitate", "terms": "Termeni", "licenses": "Licențe", "legal": "Informații legale" },
   "setup": {
     "languageTitle": "Alege limba",
     "ageTitle": "Cine joacă?",
@@ -104,6 +104,11 @@
     "stayLevel": "Rămâi la: {level}"
   },
   "settings": {
+    "deleteTitle": "Șterge tot de pe acest dispozitiv",
+    "deleteText": "Șterge toți jucătorii, progresul și setările, precum și copia Bistra pentru folosire fără internet. Apoi Bistra pornește din nou ca nouă.",
+    "deleteButton": "Șterge tot",
+    "deleteConfirmTitle": "Ștergi tot?",
+    "deleteConfirmText": "Toți jucătorii și tot progresul lor vor fi șterși de pe acest dispozitiv. Acțiunea nu poate fi anulată.",
     "title": "Setări",
     "display": "Aspect",
     "theme": "Culori",
@@ -250,6 +255,170 @@
       "unreviewed": "Această listă de cuvinte nu a fost verificată încă de un vorbitor nativ.",
       "noWords": "Lista de cuvinte nu s-a putut încărca. Conectează-te o dată la internet, apoi încearcă din nou.",
       "how": ["Scrie un cuvânt și apasă ✓ ca să-l verifici.", "● înseamnă litera bună la locul bun. ○ înseamnă că litera e în cuvânt, dar în alt loc.", "O literă tăiată nu e în cuvânt. Ai șase încercări."]
+    }
+  },
+  "legal": {
+    "updated": "Ultima actualizare: {date}",
+    "translation": "Aceasta este o traducere. Dacă diferă de originalul în engleză, se aplică textul în engleză:",
+    "privacy": {
+      "title": "Confidențialitate",
+      "metaDescription": "Bistra nu colectează date despre tine. Totul rămâne pe dispozitivul tău: fără cookie-uri, statistici, reclame sau conturi.",
+      "lead": "Bistra nu colectează nimic despre tine. Tot ce faci aici rămâne pe dispozitivul tău.",
+      "sections": [
+        {
+          "heading": "Cine administrează Bistra",
+          "body": [
+            "Bistra este un site gratuit administrat de {operator}, fără reclame și fără funcții plătite. Pentru orice întrebare despre confidențialitate, scrie la {email}."
+          ]
+        },
+        {
+          "heading": "Ce rămâne pe dispozitivul tău",
+          "body": [
+            "Ca să-ți țină minte jocurile, Bistra păstrează în memoria browserului de pe acest dispozitiv:",
+            {
+              "list": [
+                "numele jucătorilor, formele și grupele de vârstă",
+                "nivelurile, rezultatele, cei mai buni timpi și zilele în care ai terminat puzzle-ul zilei",
+                "setări precum limba și culorile",
+                "o copie a paginilor și a listelor de cuvinte, ca Bistra să meargă și fără internet"
+              ]
+            },
+            "Acestea nu părăsesc niciodată dispozitivul tău. Noi nu le vedem și nimeni altcineva nu le primește. Sunt necesare ca Bistra să facă ce îi ceri, așa că nu este nevoie de un banner de consimțământ. Le poți șterge oricând din [Setări](/settings/) cu „Șterge tot de pe acest dispozitiv” sau ștergând datele acestui site din browser."
+          ]
+        },
+        {
+          "heading": "Ce nu facem",
+          "body": [
+            "Fără cookie-uri, statistici, reclame sau conturi și fără fonturi, scripturi sau alte fișiere de pe alte site-uri. Puzzle-urile zilei sunt create pe dispozitivul tău pornind de la dată, deci nu se trimite nimic pentru a le alege."
+          ]
+        },
+        {
+          "heading": "Citirea cu voce tare",
+          "body": [
+            "Citirea cu voce tare folosește doar vocile instalate pe dispozitivul tău. Nu folosim voci online, pentru că ar trimite textul altei companii."
+          ]
+        },
+        {
+          "heading": "Găzduire",
+          "body": [
+            "Site-ul este livrat de Cloudflare, Inc. Ca orice server web, Cloudflare prelucrează detalii tehnice ale fiecărei cereri, cum ar fi adresa IP, tipul de browser și pagina cerută, pentru a livra pagina și a proteja site-ul de atacuri. Nu folosim statisticile Cloudflare și nu ne uităm la vizitatori individuali.",
+            "Temeiul legal este interesul nostru legitim de a avea un site sigur (articolul 6 alineatul (1) litera (f) din GDPR). Cloudflare poate prelucra aceste date în afara UE; vezi [politica de confidențialitate Cloudflare](https://www.cloudflare.com/privacypolicy/) pentru felul în care sunt protejate."
+          ]
+        },
+        {
+          "heading": "Copiii",
+          "body": [
+            "Bistra este făcută pentru toate vârstele, inclusiv pentru copii. Pentru că nu colectăm date personale, un părinte nu trebuie să își dea acordul pentru nimic. Un pseudonim este suficient ca nume de jucător și rămâne pe dispozitiv."
+          ]
+        },
+        {
+          "heading": "Dacă ne scrii",
+          "body": [
+            "Dacă ne scrii, folosim adresa ta de e-mail și mesajul doar ca să îți răspundem și le ștergem când discuția s-a încheiat. Temeiul legal este cererea ta (articolul 6 alineatul (1) litera (b) din GDPR)."
+          ]
+        },
+        {
+          "heading": "Drepturile tale",
+          "body": [
+            "Potrivit GDPR, ai dreptul de acces la datele tale personale, la rectificarea și ștergerea lor, la restricționarea prelucrării sau la opoziție, precum și dreptul de a depune o plângere la o autoritate de protecție a datelor. Cum nu păstrăm nimic despre tine în afară de e-mailurile pe care ni le trimiți, scrie la {email} și îți răspundem în cel mult o lună."
+          ]
+        },
+        {
+          "heading": "Modificări",
+          "body": [
+            "Dacă această pagină se schimbă, se schimbă și data de sus. Nu vom începe niciodată să colectăm date fără să scriem mai întâi aici."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Termeni de utilizare",
+      "metaDescription": "Termenii scurți de utilizare ai Bistra: gratuită pentru toți, făcută pentru distracție, oferită așa cum este.",
+      "lead": "Pe scurt: Bistra este gratuită, făcută pentru distracție și oferită așa cum este.",
+      "sections": [
+        {
+          "heading": "Folosirea Bistra",
+          "body": [
+            "Bistra este gratuită pentru toată lumea, fără cont. Te rugăm să nu încerci să perturbi, să supraîncarci sau să ataci site-ul."
+          ]
+        },
+        {
+          "heading": "Doar pentru distracție",
+          "body": [
+            "Puzzle-urile sunt jocuri, făcute pentru plăcere. Nu promitem nimic legat de sănătate, memorie sau învățare."
+          ]
+        },
+        {
+          "heading": "Cuvintele din Ghicește cuvântul",
+          "body": [
+            "Listele de cuvinte provin din dicționare publice și sunt filtrate, dar se poate strecura totuși un cuvânt ciudat, învechit sau nepotrivit. Spune-ne la {email} și îl eliminăm."
+          ]
+        },
+        {
+          "heading": "Oferită așa cum este",
+          "body": [
+            "Bistra este oferită așa cum este, fără nicio garanție. Se poate schimba, opri temporar sau încheia oricând. Progresul tău este păstrat doar pe dispozitivul tău, deci se poate pierde dacă ștergi datele browserului.",
+            "Nu răspundem pentru pagube rezultate din folosirea Bistra, cu excepția cazurilor în care legea nu permite limitarea răspunderii, de exemplu pentru intenție sau neglijență gravă. Drepturile tale de consumator nu sunt afectate."
+          ]
+        },
+        {
+          "heading": "Licențe",
+          "body": [
+            "Numele, sigla și textele Bistra aparțin lui {operator}. Codul nostru, fonturile și listele de cuvinte au propriile licențe deschise: vezi [Licențe](/licenses/)."
+          ]
+        },
+        {
+          "heading": "Modificări și contact",
+          "body": [
+            "Putem actualiza acești termeni; data de sus arată cea mai nouă versiune. Întrebări: {email}."
+          ]
+        }
+      ]
+    },
+    "licenses": {
+      "title": "Licențe",
+      "metaDescription": "Fonturile și listele de cuvinte deschise cu care este făcută Bistra, autorii și licențele lor.",
+      "lead": "Bistra este făcută cu fonturi și liste de cuvinte deschise. Mulțumim celor care le creează.",
+      "tableName": "Ce",
+      "tableUse": "Folosit pentru",
+      "tableLicense": "Licență",
+      "rows": [
+        [
+          "[Nunito](https://github.com/googlefonts/nunito)",
+          "Titluri",
+          "[SIL Open Font License 1.1](https://openfontlicense.org)"
+        ],
+        [
+          "[Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next)",
+          "Text",
+          "[SIL Open Font License 1.1](https://openfontlicense.org)"
+        ],
+        [
+          "[SCOWL](http://wordlist.aspell.net), Kevin Atkinson",
+          "Cuvinte în engleză",
+          "SCOWL ([licenses.txt](/licenses.txt))"
+        ],
+        [
+          "[Sloleks 3.1](http://hdl.handle.net/11356/2080), Čibej et al., CLARIN.SI",
+          "Cuvinte în slovenă",
+          "[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)"
+        ],
+        [
+          "[sjp.pl](https://sjp.pl): Słownik do gier, Słownik odmian",
+          "Cuvinte în poloneză",
+          "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+        ],
+        [
+          "[FrequencyWords](https://github.com/hermitdave/FrequencyWords), Hermit Dave",
+          "Alegerea răspunsurilor uzuale; cuvinte în română",
+          "[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)"
+        ]
+      ],
+      "changesHeading": "Modificările noastre la listele de cuvinte",
+      "changes": "Am păstrat cuvintele de 4–6 litere, am scos cuvintele vulgare, numele și abrevierile și am ales ca răspunsuri cuvinte uzuale. Listele modificate le oferim sub aceleași licențe (CC BY-SA 4.0 sau CC BY 4.0). Corectorul ortografic românesc rospell a fost folosit doar pentru verificarea cuvintelor; nimic din el nu este inclus.",
+      "fullTexts": "Textele complete ale licențelor: [licenses.txt](/licenses.txt).",
+      "ownHeading": "Bistra însăși",
+      "own": "Codul Bistra este liber sub licența MIT (textul complet în același fișier). Numele, sigla și textele aparțin lui {operator}. Imaginile și pictogramele sunt desenate de noi."
     }
   }
 }

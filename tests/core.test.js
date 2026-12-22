@@ -148,3 +148,26 @@ test('two tabs: each change is made on the latest saved data, so neither overwri
   assert.equal(fresh.game('memory-pairs').played, 2);
   assert.deepEqual(fresh.player().days['2026-12-22'], ['sudoku', 'word-guess']);
 });
+
+test('delete everything removes the saved data, also when storage is blocked', async () => {
+  const { createStore } = await import('../src/core/store.js');
+  const data = {};
+  const shared = { getItem: (k) => data[k] ?? null, setItem: (k, v) => (data[k] = v), removeItem: (k) => delete data[k] };
+  const store = createStore(shared);
+  store.addPlayer({ name: 'Ana', avatar: 'star', age: 'adult' });
+  store.removeAll();
+  assert.equal(data.bistra, undefined);
+  assert.equal(store.read().players.length, 0);
+  const blocked = createStore(null);
+  blocked.addPlayer({ name: 'Ana', avatar: 'star', age: 'adult' });
+  blocked.removeAll();
+  assert.equal(blocked.read().players.length, 0);
+});
+
+test('the site cannot go live without a real contact address', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const ask = (email) => JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', "const { launchProblems } = await import('./config/site.js'); console.log(JSON.stringify(launchProblems()))"], { env: { ...process.env, BISTRA_CONTACT_EMAIL: email }, encoding: 'utf8' }));
+  assert.equal(ask('').length, 1);
+  assert.equal(ask('nobody').length, 1);
+  assert.equal(ask('someone@example.com').length, 0);
+});

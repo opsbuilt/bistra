@@ -9,7 +9,7 @@
     "shareAlt": "The Bistra logo and the six kinds of puzzle: memory, attention, spatial, maths, logic and words"
   },
   "header": { "home": "Bistra, home", "settings": "Settings", "language": "Language" },
-  "footer": { "line": "No ads. No accounts. No tracking. Progress stays on this device." },
+  "footer": { "line": "No ads. No accounts. No tracking. Progress stays on this device.", "privacy": "Privacy", "terms": "Terms", "licenses": "Licences", "legal": "Legal" },
   "setup": {
     "languageTitle": "Choose your language",
     "ageTitle": "Who is playing?",
@@ -104,6 +104,11 @@
     "stayLevel": "Stay on {level}"
   },
   "settings": {
+    "deleteTitle": "Delete everything on this device",
+    "deleteText": "Removes all players, progress and settings, and the copy of Bistra kept for offline use. Bistra then starts again like new.",
+    "deleteButton": "Delete everything",
+    "deleteConfirmTitle": "Delete everything?",
+    "deleteConfirmText": "All players and all their progress will be removed from this device. This cannot be undone.",
     "title": "Settings",
     "display": "Display",
     "theme": "Colours",
@@ -250,6 +255,170 @@
       "unreviewed": "This word list has not been checked by a native speaker yet.",
       "noWords": "The word list could not be loaded. Connect to the internet once, then try again.",
       "how": ["Type a word and press ✓ to check it.", "● means the right letter in the right place. ○ means the letter is in the word, in another place.", "A crossed-out letter is not in the word. You have six tries."]
+    }
+  },
+  "legal": {
+    "updated": "Last updated: {date}",
+    "translation": "This is a translation. If it differs from the English original, the English text applies:",
+    "privacy": {
+      "title": "Privacy",
+      "metaDescription": "Bistra collects no data about you. Everything you do here stays on your device: no cookies, no analytics, no ads, no accounts.",
+      "lead": "Bistra collects nothing about you. Everything you do here stays on your device.",
+      "sections": [
+        {
+          "heading": "Who runs Bistra",
+          "body": [
+            "Bistra is a free website run by {operator}, without ads or paid features. For anything about privacy, write to {email}."
+          ]
+        },
+        {
+          "heading": "What stays on your device",
+          "body": [
+            "To remember your games, Bistra keeps the following in your browser’s storage on this device:",
+            {
+              "list": [
+                "player names, shapes and age groups",
+                "levels, results, best times and the days a daily puzzle was finished",
+                "settings such as language and colours",
+                "a copy of the pages and word lists, so Bistra also works offline"
+              ]
+            },
+            "This never leaves your device. We cannot see it, and nobody else gets it. It is needed for Bistra to do what you ask, so no consent banner is needed. You can delete it at any time in [Settings](/settings/) with “Delete everything on this device”, or by clearing this site’s data in your browser."
+          ]
+        },
+        {
+          "heading": "What we do not do",
+          "body": [
+            "No cookies, no analytics, no ads, no accounts, and no fonts, scripts or other files from other websites. Daily puzzles are made on your device from the date, so nothing is sent to choose them."
+          ]
+        },
+        {
+          "heading": "Reading aloud",
+          "body": [
+            "Read-aloud only uses voices installed on your device. Online voices are not used, because they would send the text to another company."
+          ]
+        },
+        {
+          "heading": "Hosting",
+          "body": [
+            "The website is delivered by Cloudflare, Inc. Like any web server, Cloudflare processes technical details of each request, such as your IP address, browser type and the page requested, to deliver the page and to protect the site against attacks. We do not use Cloudflare’s analytics and we do not look at individual visitors.",
+            "The legal basis is our legitimate interest in running a secure website (Article 6(1)(f) GDPR). Cloudflare may process this data outside the EU; see [Cloudflare’s privacy policy](https://www.cloudflare.com/privacypolicy/) for how it is protected."
+          ]
+        },
+        {
+          "heading": "Children",
+          "body": [
+            "Bistra is made for all ages, including children. Because we collect no personal data, there is nothing for a parent to consent to. A nickname is enough for a player name, and it stays on the device."
+          ]
+        },
+        {
+          "heading": "If you email us",
+          "body": [
+            "If you write to us, we use your email address and message only to answer you, and delete them when the conversation is over. The legal basis is your request (Article 6(1)(b) GDPR)."
+          ]
+        },
+        {
+          "heading": "Your rights",
+          "body": [
+            "Under the GDPR you have the right to access, correct and delete your personal data, to restrict or object to its use, and to complain to a data protection authority. As we hold nothing about you except emails you send us, write to {email} and we will answer within one month."
+          ]
+        },
+        {
+          "heading": "Changes",
+          "body": [
+            "If this page changes, the date at the top changes too. We will never start collecting data without saying so here first."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "metaDescription": "The short terms of use of Bistra: free for everyone, made for fun, offered as it is.",
+      "lead": "Short and plain: Bistra is free, made for fun, and offered as it is.",
+      "sections": [
+        {
+          "heading": "Using Bistra",
+          "body": [
+            "Bistra is free for everyone, without an account. Please do not try to disrupt, overload or attack the site."
+          ]
+        },
+        {
+          "heading": "Just for fun",
+          "body": [
+            "The puzzles are games, made for enjoyment. We make no promises about health, memory or learning."
+          ]
+        },
+        {
+          "heading": "Words in Word guess",
+          "body": [
+            "The word lists come from public dictionaries and are filtered, but an odd, outdated or unwelcome word may still slip through. Tell us at {email} and we will remove it."
+          ]
+        },
+        {
+          "heading": "Offered as it is",
+          "body": [
+            "Bistra is offered as it is, without any guarantee. It may change, pause or stop at any time. Your progress is kept only on your device, so it may be lost if the browser’s data is cleared.",
+            "We are not liable for any loss from using Bistra, except where the law does not allow this to be limited, for example for intent or gross negligence. Your rights as a consumer are not affected."
+          ]
+        },
+        {
+          "heading": "Licences",
+          "body": [
+            "The name, logo and texts of Bistra belong to {operator}. Our code, the fonts and the word lists have their own open licences: see [Licences](/licenses/)."
+          ]
+        },
+        {
+          "heading": "Changes and contact",
+          "body": [
+            "We may update these terms; the date at the top shows the latest version. Questions: {email}."
+          ]
+        }
+      ]
+    },
+    "licenses": {
+      "title": "Licences",
+      "metaDescription": "The open fonts and word lists Bistra is built with, their makers and their licences.",
+      "lead": "Bistra is built with open fonts and word lists. Thank you to the people who make them.",
+      "tableName": "What",
+      "tableUse": "Used for",
+      "tableLicense": "Licence",
+      "rows": [
+        [
+          "[Nunito](https://github.com/googlefonts/nunito)",
+          "Headings",
+          "[SIL Open Font License 1.1](https://openfontlicense.org)"
+        ],
+        [
+          "[Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next)",
+          "Text",
+          "[SIL Open Font License 1.1](https://openfontlicense.org)"
+        ],
+        [
+          "[SCOWL](http://wordlist.aspell.net), Kevin Atkinson",
+          "English words",
+          "SCOWL ([licenses.txt](/licenses.txt))"
+        ],
+        [
+          "[Sloleks 3.1](http://hdl.handle.net/11356/2080), Čibej et al., CLARIN.SI",
+          "Slovene words",
+          "[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)"
+        ],
+        [
+          "[sjp.pl](https://sjp.pl): Słownik do gier, Słownik odmian",
+          "Polish words",
+          "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+        ],
+        [
+          "[FrequencyWords](https://github.com/hermitdave/FrequencyWords), Hermit Dave",
+          "Choosing everyday answers; Romanian words",
+          "[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)"
+        ]
+      ],
+      "changesHeading": "Our changes to the word lists",
+      "changes": "We kept words of 4 to 6 letters, removed rude words, names and abbreviations, and chose everyday words as answers. Our edited lists are shared under the same licences (CC BY-SA 4.0 or CC BY 4.0). The Romanian spell checker rospell was only used to check words; nothing from it is included.",
+      "fullTexts": "Full licence texts: [licenses.txt](/licenses.txt).",
+      "ownHeading": "Bistra itself",
+      "own": "Bistra’s code is free under the MIT License (full text in the same file). The name, logo and texts belong to {operator}. Pictures and icons are our own drawings."
     }
   }
 }

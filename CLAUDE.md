@@ -43,7 +43,8 @@ Where things are:
 - `src/core/daily.js`: date key, daily seed and level, streak, the three Today suggestions. A daily is the game page plus `?daily`.
 - `src/sw-template.js` becomes `dist/sw.js` at build (`vite.config.js` fills in the file lists): offline use. Another language's pages and the Word guess lists are saved when first used.
 - Read-aloud uses only voices installed on the device; online voices would send text to another company.
-- `config/site.js`: `LIVE = false` keeps search engines away until Phase 7.
+- `config/site.js`: `LIVE = false` keeps search engines away until Phase 7. Also the operator handle, the public contact address and `LEGAL_UPDATED` (change it with every change to the legal texts). The build refuses `LIVE = true` without a valid contact.
+- Legal pages `/privacy/`, `/terms/`, `/licenses/`: texts under `legal` in `src/i18n/*.json` (links as `[text](address)`, `{email}`, `{operator}`); `/licenses.txt` is made at build. Points for a lawyer: `docs/LEGAL-REVIEW.md`.
 
 ## Adding a game
 1. **List it:** in `src/core/registry.js`, add `load: () => import('../games/<id>/index.js')` to the game's line. That creates its page, address and home-screen link.
@@ -59,11 +60,11 @@ Repo: https://github.com/opsbuilt/bistra (private until Phase 7)
 - [x] Phase 3: Remaining 5 games (2026-12-22; testers still to come)
 - [x] Phase 4: Engagement (2026-12-22)
 - [x] Phase 5: Quality and security (2026-12-22)
-- [ ] Phase 6: Legal ← next
-- [ ] Phase 7: Publish
+- [x] Phase 6: Legal (2026-12-22)
+- [ ] Phase 7: Publish ← next
 - [ ] Phase 8: v2 backlog
 
 Waiting on the owner:
 - Before Phase 3: at least one child and one 65+ tester
 - After Phase 2: go-ahead for the hidden test link (ask first, it is reachable by anyone with the link)
-- Before Phase 7: native reviewers for SL, PL and RO
+- Before Phase 7: native reviewers for SL, PL and RO (games and legal texts); owner reads the English legal texts

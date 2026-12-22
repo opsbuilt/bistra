@@ -156,3 +156,23 @@ a.game-card:hover { border-color: var(--text); }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .icon-btn, .game-card, .age-btn { transition: border-color 0.15s; }
 }
+
+/* Privacy, terms and licences */
+.text-page { max-width: 42rem; }
+.text-page .lead { font-size: 1.15rem; }
+.text-page h2 { margin-top: 1.75rem; }
+.text-page p, .text-page li { line-height: 1.6; }
+.text-page ul { padding-left: 1.25rem; margin-block: 0.5rem 1rem; list-style: disc; }
+.text-page a { overflow-wrap: break-word; }
+.licence-table { width: 100%; margin-block: 1.5rem; border-collapse: collapse; font-size: 0.95rem; }
+.licence-table th, .licence-table td { padding: 0.6rem 0.5rem 0.6rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.licence-table tbody th { font-weight: normal; }
+.licence-table a { display: inline-flex; align-items: center; min-height: var(--tap); }
+@media (max-width: 40rem) { /* one block per row, so long names keep whole words */
+  .licence-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .licence-table tr, .licence-table th, .licence-table td { display: block; }
+  .licence-table tr { padding-block: 0.5rem; border-bottom: 1px solid var(--line); }
+  .licence-table th, .licence-table td { padding: 0; border: 0; }
+  .licence-table tbody th { font-weight: 700; }
+}
+.site-footer nav + nav { margin-top: 0; }

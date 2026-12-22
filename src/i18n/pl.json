@@ -9,7 +9,7 @@
     "shareAlt": "Logo Bistra i sześć rodzajów zagadek: pamięć, uwaga, przestrzeń, liczenie, logika i słowa"
   },
   "header": { "home": "Bistra, strona główna", "settings": "Ustawienia", "language": "Język" },
-  "footer": { "line": "Bez reklam. Bez kont. Bez śledzenia. Postępy zostają na tym urządzeniu." },
+  "footer": { "line": "Bez reklam. Bez kont. Bez śledzenia. Postępy zostają na tym urządzeniu.", "privacy": "Prywatność", "terms": "Regulamin", "licenses": "Licencje", "legal": "Informacje prawne" },
   "setup": {
     "languageTitle": "Wybierz język",
     "ageTitle": "Kto gra?",
@@ -104,6 +104,11 @@
     "stayLevel": "Zostań: {level}"
   },
   "settings": {
+    "deleteTitle": "Usuń wszystko z tego urządzenia",
+    "deleteText": "Usuwa wszystkich graczy, postępy i ustawienia oraz kopię Bistry do gry bez internetu. Potem Bistra zaczyna od nowa.",
+    "deleteButton": "Usuń wszystko",
+    "deleteConfirmTitle": "Usunąć wszystko?",
+    "deleteConfirmText": "Wszyscy gracze i wszystkie ich postępy zostaną usunięte z tego urządzenia. Tego nie można cofnąć.",
     "title": "Ustawienia",
     "display": "Wygląd",
     "theme": "Kolory",
@@ -250,6 +255,170 @@
       "unreviewed": "Tej listy słów nie sprawdził jeszcze rodzimy użytkownik języka.",
       "noWords": "Nie udało się wczytać listy słów. Połącz się raz z internetem i spróbuj ponownie.",
       "how": ["Wpisz słowo i sprawdź je przyciskiem ✓.", "● to dobra litera na dobrym miejscu. ○ to litera, która jest w słowie, ale na innym miejscu.", "Skreślonej litery nie ma w słowie. Masz sześć prób."]
+    }
+  },
+  "legal": {
+    "updated": "Ostatnia aktualizacja: {date}",
+    "translation": "To jest tłumaczenie. Jeśli różni się od angielskiego oryginału, obowiązuje tekst angielski:",
+    "privacy": {
+      "title": "Prywatność",
+      "metaDescription": "Bistra nie zbiera danych o Tobie. Wszystko zostaje na Twoim urządzeniu: bez plików cookie, analityki, reklam i kont.",
+      "lead": "Bistra nie zbiera o Tobie niczego. Wszystko, co tu robisz, zostaje na Twoim urządzeniu.",
+      "sections": [
+        {
+          "heading": "Kto prowadzi Bistrę",
+          "body": [
+            "Bistra to bezpłatna strona internetowa prowadzona przez {operator}, bez reklam i płatnych funkcji. W sprawach prywatności napisz na {email}."
+          ]
+        },
+        {
+          "heading": "Co zostaje na Twoim urządzeniu",
+          "body": [
+            "Aby pamiętać Twoje gry, Bistra przechowuje w pamięci przeglądarki na tym urządzeniu:",
+            {
+              "list": [
+                "imiona graczy, kształty i grupy wiekowe",
+                "poziomy, wyniki, najlepsze czasy i dni, w których rozwiązano codzienną zagadkę",
+                "ustawienia, takie jak język i kolory",
+                "kopię stron i list słów, aby Bistra działała także bez internetu"
+              ]
+            },
+            "Te dane nigdy nie opuszczają Twojego urządzenia. Nie widzimy ich i nikt inny ich nie dostaje. Są potrzebne, aby Bistra robiła to, o co prosisz, dlatego baner zgody nie jest potrzebny. Możesz je w każdej chwili usunąć w [Ustawieniach](/settings/) przyciskiem „Usuń wszystko z tego urządzenia” albo czyszcząc dane tej strony w przeglądarce."
+          ]
+        },
+        {
+          "heading": "Czego nie robimy",
+          "body": [
+            "Bez plików cookie, analityki, reklam i kont, bez czcionek, skryptów i innych plików z innych stron. Codzienne zagadki powstają na Twoim urządzeniu na podstawie daty, więc nic nie jest wysyłane, by je wybrać."
+          ]
+        },
+        {
+          "heading": "Czytanie na głos",
+          "body": [
+            "Czytanie na głos korzysta tylko z głosów zainstalowanych na Twoim urządzeniu. Nie używamy głosów online, bo wysyłałyby tekst do innej firmy."
+          ]
+        },
+        {
+          "heading": "Hosting",
+          "body": [
+            "Stronę dostarcza Cloudflare, Inc. Jak każdy serwer internetowy, Cloudflare przetwarza dane techniczne każdego żądania, takie jak adres IP, rodzaj przeglądarki i żądana strona, aby dostarczyć stronę i chronić ją przed atakami. Nie korzystamy z analityki Cloudflare i nie przyglądamy się poszczególnym odwiedzającym.",
+            "Podstawą prawną jest nasz prawnie uzasadniony interes w bezpiecznym działaniu strony (art. 6 ust. 1 lit. f RODO). Cloudflare może przetwarzać te dane poza UE; sposób ich ochrony opisuje [polityka prywatności Cloudflare](https://www.cloudflare.com/privacypolicy/)."
+          ]
+        },
+        {
+          "heading": "Dzieci",
+          "body": [
+            "Bistra jest dla wszystkich, także dla dzieci. Ponieważ nie zbieramy danych osobowych, rodzic nie musi na nic wyrażać zgody. Jako imię gracza wystarczy pseudonim, który zostaje na urządzeniu."
+          ]
+        },
+        {
+          "heading": "Jeśli do nas napiszesz",
+          "body": [
+            "Jeśli do nas napiszesz, użyjemy Twojego adresu e-mail i wiadomości tylko do odpowiedzi i usuniemy je po zakończeniu rozmowy. Podstawą prawną jest Twoja prośba (art. 6 ust. 1 lit. b RODO)."
+          ]
+        },
+        {
+          "heading": "Twoje prawa",
+          "body": [
+            "Zgodnie z RODO masz prawo dostępu do swoich danych osobowych, ich sprostowania i usunięcia, ograniczenia przetwarzania lub sprzeciwu wobec niego oraz prawo do skargi do organu ochrony danych. Ponieważ nie przechowujemy o Tobie nic poza e-mailami, które do nas wyślesz, napisz na {email}, a odpowiemy w ciągu miesiąca."
+          ]
+        },
+        {
+          "heading": "Zmiany",
+          "body": [
+            "Jeśli ta strona się zmieni, zmieni się też data na górze. Nigdy nie zaczniemy zbierać danych, nie pisząc o tym najpierw tutaj."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Regulamin",
+      "metaDescription": "Krótki regulamin Bistry: bezpłatna dla wszystkich, stworzona dla zabawy, udostępniana w obecnej postaci.",
+      "lead": "Krótko i jasno: Bistra jest bezpłatna, stworzona dla zabawy i udostępniana w obecnej postaci.",
+      "sections": [
+        {
+          "heading": "Korzystanie z Bistry",
+          "body": [
+            "Bistra jest bezpłatna dla wszystkich i nie wymaga konta. Prosimy nie próbować zakłócać działania strony, przeciążać jej ani jej atakować."
+          ]
+        },
+        {
+          "heading": "Tylko dla zabawy",
+          "body": [
+            "Zagadki to gry dla przyjemności. Niczego nie obiecujemy w sprawie zdrowia, pamięci ani nauki."
+          ]
+        },
+        {
+          "heading": "Słowa w grze Odgadnij słowo",
+          "body": [
+            "Listy słów pochodzą z publicznych słowników i są filtrowane, ale może się trafić dziwne, przestarzałe lub niepożądane słowo. Daj nam znać na {email}, a usuniemy je."
+          ]
+        },
+        {
+          "heading": "W obecnej postaci",
+          "body": [
+            "Bistra jest udostępniana w obecnej postaci, bez żadnych gwarancji. W każdej chwili może się zmienić, zostać wstrzymana lub zakończona. Twoje postępy są zapisane tylko na Twoim urządzeniu, więc mogą zniknąć, jeśli wyczyścisz dane przeglądarki.",
+            "Nie odpowiadamy za szkody wynikłe z korzystania z Bistry, z wyjątkiem przypadków, w których prawo nie pozwala tego ograniczyć, na przykład przy winie umyślnej lub rażącym niedbalstwie. Nie narusza to Twoich praw jako konsumenta."
+          ]
+        },
+        {
+          "heading": "Licencje",
+          "body": [
+            "Nazwa, logo i teksty Bistry należą do {operator}. Nasz kod, czcionki i listy słów mają własne otwarte licencje: zobacz [Licencje](/licenses/)."
+          ]
+        },
+        {
+          "heading": "Zmiany i kontakt",
+          "body": [
+            "Możemy aktualizować ten regulamin; data na górze wskazuje najnowszą wersję. Pytania: {email}."
+          ]
+        }
+      ]
+    },
+    "licenses": {
+      "title": "Licencje",
+      "metaDescription": "Otwarte czcionki i listy słów, z których powstała Bistra, ich autorzy i licencje.",
+      "lead": "Bistra powstała dzięki otwartym czcionkom i listom słów. Dziękujemy ich twórcom.",
+      "tableName": "Co",
+      "tableUse": "Do czego",
+      "tableLicense": "Licencja",
+      "rows": [
+        [
+          "[Nunito](https://github.com/googlefonts/nunito)",
+          "Nagłówki",
+          "[SIL Open Font License 1.1](https://openfontlicense.org)"
+        ],
+        [
+          "[Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next)",
+          "Tekst",
+          "[SIL Open Font License 1.1](https://openfontlicense.org)"
+        ],
+        [
+          "[SCOWL](http://wordlist.aspell.net), Kevin Atkinson",
+          "Słowa angielskie",
+          "SCOWL ([licenses.txt](/licenses.txt))"
+        ],
+        [
+          "[Sloleks 3.1](http://hdl.handle.net/11356/2080), Čibej et al., CLARIN.SI",
+          "Słowa słoweńskie",
+          "[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)"
+        ],
+        [
+          "[sjp.pl](https://sjp.pl): Słownik do gier, Słownik odmian",
+          "Słowa polskie",
+          "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+        ],
+        [
+          "[FrequencyWords](https://github.com/hermitdave/FrequencyWords), Hermit Dave",
+          "Wybór codziennych rozwiązań; słowa rumuńskie",
+          "[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)"
+        ]
+      ],
+      "changesHeading": "Nasze zmiany w listach słów",
+      "changes": "Zostawiliśmy słowa od 4 do 6 liter, usunęliśmy słowa wulgarne, imiona i skróty, a jako rozwiązania wybraliśmy słowa codzienne. Zmienione listy udostępniamy na tych samych licencjach (CC BY-SA 4.0 lub CC BY 4.0). Rumuński słownik ortograficzny rospell posłużył tylko do sprawdzania słów; nic z niego nie zostało dołączone.",
+      "fullTexts": "Pełne teksty licencji: [licenses.txt](/licenses.txt).",
+      "ownHeading": "Sama Bistra",
+      "own": "Kod Bistry jest wolny na licencji MIT (pełny tekst w tym samym pliku). Nazwa, logo i teksty należą do {operator}. Obrazki i ikony narysowaliśmy sami."
     }
   }
 }

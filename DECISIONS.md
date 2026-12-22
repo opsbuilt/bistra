@@ -21,6 +21,7 @@
 | 17 | 2026-12-22 | PLAN-v1 gap rules confirmed: daily puzzle the same per age group at a fixed difficulty; day changes at midnight on the device; any finished daily puzzle keeps the streak; win/loss rules per game; giving up is a loss, leaving is neither; kids 5-8 get the difficulty nudge without mention of losses | Basis for Phase 4 |
 | 18 | 2026-12-22 | Phase 4 approved as proposed: daily level Easy for ages 5-12, Medium for adults and 65+ | Fixed level keeps the daily the same for the whole age group |
 | 19 | 2026-12-22 | Phase 5 approved; Dependabot alerts on, monthly grouped update proposals. GitHub secret scanning waits until the repository is public (paid for private ones); a local history scan covers it until then | Free options only |
+| 20 | 2026-12-22 | Phase 6 approved. Public contact for Bistra and other opsbuilt projects: opsbuilt26@gmail.com. Own code under MIT as opsbuilt | Owner's choice |
 
 ## Working assumptions
 Phase 2 choices by Claude, open to change:
@@ -46,3 +47,8 @@ Phase 5 choices by Claude, open to change:
 - Accessibility rules are our own, in the browser check (no axe-core: its license is MPL, a copyleft one). A by-hand screen reader pass is still to do with real users.
 - Dark theme: the selected Sudoku cell is a paler yellow (22%) so its number stays readable.
 - A slow phone means a processor 6 times slower than this computer; every game must be ready within 3 seconds at its hardest level.
+Phase 6 choices by Claude, open to change:
+- Legal texts follow Tiho's: short, plain, English applies, translations say so. No governing-law clause (consumers keep their own law).
+- "Delete everything on this device" in Settings removes saved data, the offline copy and the service worker, after asking.
+- Legal pages are public and in the sitemap; full licence texts in one file, `/licenses.txt`.
+- Open legal questions for a professional: `docs/LEGAL-REVIEW.md` (imprint and controller identity are the main ones).

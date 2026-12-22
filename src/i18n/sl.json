@@ -9,7 +9,7 @@
     "shareAlt": "Logotip Bistra in šest vrst ugank: spomin, pozornost, prostor, računanje, logika in besede"
   },
   "header": { "home": "Bistra, domov", "settings": "Nastavitve", "language": "Jezik" },
-  "footer": { "line": "Brez oglasov. Brez računov. Brez sledenja. Napredek ostane v tej napravi." },
+  "footer": { "line": "Brez oglasov. Brez računov. Brez sledenja. Napredek ostane v tej napravi.", "privacy": "Zasebnost", "terms": "Pogoji uporabe", "licenses": "Licence", "legal": "Pravne informacije" },
   "setup": {
     "languageTitle": "Izberite jezik",
     "ageTitle": "Kdo igra?",
@@ -104,6 +104,11 @@
     "stayLevel": "Ostani: {level}"
   },
   "settings": {
+    "deleteTitle": "Izbriši vse na tej napravi",
+    "deleteText": "Odstrani vse igralce, napredek in nastavitve ter kopijo Bistre za uporabo brez povezave. Bistra se nato začne znova kot nova.",
+    "deleteButton": "Izbriši vse",
+    "deleteConfirmTitle": "Izbrišem vse?",
+    "deleteConfirmText": "Vsi igralci in ves njihov napredek bodo izbrisani s te naprave. Tega ni mogoče razveljaviti.",
     "title": "Nastavitve",
     "display": "Prikaz",
     "theme": "Barve",
@@ -250,6 +255,170 @@
       "unreviewed": "Seznama besed še ni pregledal naravni govorec.",
       "noWords": "Seznama besed ni bilo mogoče naložiti. Enkrat se povežite z internetom in poskusite znova.",
       "how": ["Vpišite besedo in jo preverite s ✓.", "● pomeni pravo črko na pravem mestu. ○ pomeni, da je črka v besedi, a na drugem mestu.", "Prečrtane črke ni v besedi. Imate šest poskusov."]
+    }
+  },
+  "legal": {
+    "updated": "Zadnja sprememba: {date}",
+    "translation": "To je prevod. Če se razlikuje od angleškega izvirnika, velja angleško besedilo:",
+    "privacy": {
+      "title": "Zasebnost",
+      "metaDescription": "Bistra ne zbira podatkov o vas. Vse ostane na vaši napravi: brez piškotkov, analitike, oglasov in računov.",
+      "lead": "Bistra ne zbira ničesar o vas. Vse, kar počnete tukaj, ostane na vaši napravi.",
+      "sections": [
+        {
+          "heading": "Kdo upravlja Bistro",
+          "body": [
+            "Bistra je brezplačna spletna stran, ki jo upravlja {operator}, brez oglasov in plačljivih funkcij. Za vsa vprašanja o zasebnosti pišite na {email}."
+          ]
+        },
+        {
+          "heading": "Kaj ostane na vaši napravi",
+          "body": [
+            "Da si zapomni vaše igre, Bistra v shrambi brskalnika na tej napravi hrani:",
+            {
+              "list": [
+                "imena igralcev, oblike in starostne skupine",
+                "stopnje, rezultate, najboljše čase in dneve, ko je bila rešena dnevna uganka",
+                "nastavitve, kot sta jezik in barve",
+                "kopijo strani in seznamov besed, da Bistra deluje tudi brez povezave"
+              ]
+            },
+            "To nikoli ne zapusti vaše naprave. Mi tega ne vidimo in nihče drug tega ne dobi. Potrebno je, da Bistra naredi, kar želite, zato pasica za privolitev ni potrebna. Vse lahko kadar koli izbrišete v [Nastavitvah](/settings/) z »Izbriši vse na tej napravi« ali tako, da v brskalniku počistite podatke te strani."
+          ]
+        },
+        {
+          "heading": "Česa ne počnemo",
+          "body": [
+            "Brez piškotkov, analitike, oglasov in računov ter brez pisav, skript ali drugih datotek z drugih spletnih strani. Dnevne uganke nastanejo na vaši napravi iz datuma, zato se za njihovo izbiro ne pošlje nič."
+          ]
+        },
+        {
+          "heading": "Branje na glas",
+          "body": [
+            "Branje na glas uporablja le glasove, nameščene na vaši napravi. Spletnih glasov ne uporabljamo, ker bi besedilo poslali drugemu podjetju."
+          ]
+        },
+        {
+          "heading": "Gostovanje",
+          "body": [
+            "Spletno stran dostavlja Cloudflare, Inc. Kot vsak spletni strežnik Cloudflare obdeluje tehnične podatke vsake zahteve, na primer vaš naslov IP, vrsto brskalnika in zahtevano stran, da stran dostavi in jo zaščiti pred napadi. Cloudflarove analitike ne uporabljamo in posameznih obiskovalcev ne gledamo.",
+            "Pravna podlaga je naš zakoniti interes za varno delovanje spletne strani (točka (f) člena 6(1) GDPR). Cloudflare lahko te podatke obdeluje zunaj EU; kako so zaščiteni, piše v [Cloudflarovem pravilniku o zasebnosti](https://www.cloudflare.com/privacypolicy/)."
+          ]
+        },
+        {
+          "heading": "Otroci",
+          "body": [
+            "Bistra je narejena za vse starosti, tudi za otroke. Ker ne zbiramo osebnih podatkov, starši nimajo ničesar, s čimer bi morali soglašati. Za ime igralca zadošča vzdevek in ostane na napravi."
+          ]
+        },
+        {
+          "heading": "Če nam pišete",
+          "body": [
+            "Če nam pišete, vaš e-poštni naslov in sporočilo uporabimo le za odgovor in ju izbrišemo, ko je pogovor končan. Pravna podlaga je vaša zahteva (točka (b) člena 6(1) GDPR)."
+          ]
+        },
+        {
+          "heading": "Vaše pravice",
+          "body": [
+            "Po GDPR imate pravico do dostopa, popravka in izbrisa svojih osebnih podatkov, do omejitve ali ugovora njihovi uporabi ter do pritožbe pri nadzornem organu za varstvo podatkov. Ker o vas ne hranimo ničesar razen e-pošte, ki nam jo pošljete, pišite na {email} in odgovorili bomo v enem mesecu."
+          ]
+        },
+        {
+          "heading": "Spremembe",
+          "body": [
+            "Če se ta stran spremeni, se spremeni tudi datum na vrhu. Nikoli ne bomo začeli zbirati podatkov, ne da bi to najprej napisali tukaj."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Pogoji uporabe",
+      "metaDescription": "Kratki pogoji uporabe Bistre: brezplačna za vse, narejena za zabavo, ponujena takšna, kot je.",
+      "lead": "Kratko in jasno: Bistra je brezplačna, narejena za zabavo in ponujena takšna, kot je.",
+      "sections": [
+        {
+          "heading": "Uporaba Bistre",
+          "body": [
+            "Bistra je brezplačna za vse in brez računa. Prosimo, ne poskušajte motiti, preobremeniti ali napasti strani."
+          ]
+        },
+        {
+          "heading": "Samo za zabavo",
+          "body": [
+            "Uganke so igre, narejene za veselje. Ničesar ne obljubljamo glede zdravja, spomina ali učenja."
+          ]
+        },
+        {
+          "heading": "Besede v igri Ugani besedo",
+          "body": [
+            "Seznami besed izhajajo iz javnih slovarjev in so prečiščeni, a se lahko še vedno izmuzne nenavadna, zastarela ali neprimerna beseda. Sporočite nam na {email} in jo bomo odstranili."
+          ]
+        },
+        {
+          "heading": "Ponujeno takšno, kot je",
+          "body": [
+            "Bistra je ponujena takšna, kot je, brez kakršnih koli jamstev. Kadar koli se lahko spremeni, začasno ustavi ali preneha. Vaš napredek je shranjen le na vaši napravi, zato se lahko izgubi, če počistite podatke brskalnika.",
+            "Ne odgovarjamo za škodo zaradi uporabe Bistre, razen kjer zakon ne dovoli, da bi se to omejilo, na primer pri naklepu ali hudi malomarnosti. Vaše pravice potrošnika ostanejo nespremenjene."
+          ]
+        },
+        {
+          "heading": "Licence",
+          "body": [
+            "Ime, logotip in besedila Bistre pripadajo {operator}. Naša koda, pisave in seznami besed imajo svoje odprte licence: glejte [Licence](/licenses/)."
+          ]
+        },
+        {
+          "heading": "Spremembe in stik",
+          "body": [
+            "Te pogoje lahko posodobimo; datum na vrhu kaže zadnjo različico. Vprašanja: {email}."
+          ]
+        }
+      ]
+    },
+    "licenses": {
+      "title": "Licence",
+      "metaDescription": "Odprte pisave in seznami besed, s katerimi je narejena Bistra, njihovi avtorji in licence.",
+      "lead": "Bistra je narejena z odprtimi pisavami in seznami besed. Hvala vsem, ki jih ustvarjajo.",
+      "tableName": "Kaj",
+      "tableUse": "Za kaj",
+      "tableLicense": "Licenca",
+      "rows": [
+        [
+          "[Nunito](https://github.com/googlefonts/nunito)",
+          "Naslovi",
+          "[SIL Open Font License 1.1](https://openfontlicense.org)"
+        ],
+        [
+          "[Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next)",
+          "Besedilo",
+          "[SIL Open Font License 1.1](https://openfontlicense.org)"
+        ],
+        [
+          "[SCOWL](http://wordlist.aspell.net), Kevin Atkinson",
+          "Angleške besede",
+          "SCOWL ([licenses.txt](/licenses.txt))"
+        ],
+        [
+          "[Sloleks 3.1](http://hdl.handle.net/11356/2080), Čibej et al., CLARIN.SI",
+          "Slovenske besede",
+          "[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)"
+        ],
+        [
+          "[sjp.pl](https://sjp.pl): Słownik do gier, Słownik odmian",
+          "Poljske besede",
+          "[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+        ],
+        [
+          "[FrequencyWords](https://github.com/hermitdave/FrequencyWords), Hermit Dave",
+          "Izbira vsakdanjih rešitev; romunske besede",
+          "[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)"
+        ]
+      ],
+      "changesHeading": "Naše spremembe seznamov besed",
+      "changes": "Obdržali smo besede s 4 do 6 črkami, odstranili nespodobne besede, imena in kratice ter za rešitve izbrali vsakdanje besede. Urejene sezname delimo pod istimi licencami (CC BY-SA 4.0 ali CC BY 4.0). Romunski črkovalnik rospell smo uporabili le za preverjanje besed; iz njega ni vključeno nič.",
+      "fullTexts": "Celotna besedila licenc: [licenses.txt](/licenses.txt).",
+      "ownHeading": "Bistra sama",
+      "own": "Koda Bistre je prosta pod licenco MIT (celotno besedilo v isti datoteki). Ime, logotip in besedila pripadajo {operator}. Slike in ikone smo narisali sami."
     }
   }
 }
