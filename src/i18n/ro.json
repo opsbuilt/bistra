@@ -248,6 +248,7 @@
       "lostTitle": "Nu de data asta",
       "lost": "Cuvântul era {word}.",
       "unreviewed": "Această listă de cuvinte nu a fost verificată încă de un vorbitor nativ.",
+      "noWords": "Lista de cuvinte nu s-a putut încărca. Conectează-te o dată la internet, apoi încearcă din nou.",
       "how": ["Scrie un cuvânt și apasă ✓ ca să-l verifici.", "● înseamnă litera bună la locul bun. ○ înseamnă că litera e în cuvânt, dar în alt loc.", "O literă tăiată nu e în cuvânt. Ai șase încercări."]
     }
   }

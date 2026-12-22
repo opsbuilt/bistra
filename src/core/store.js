@@ -43,7 +43,7 @@ function cleanDays(raw) {
 
 function cleanPlayer(raw) {
   const player = object(raw);
-  if (typeof player.id !== 'string' || !AGES.includes(player.age)) return null;
+  if (typeof player.id !== 'string' || !/^p\d{1,4}$/.test(player.id) || !AGES.includes(player.age)) return null;
   return {
     id: player.id,
     name: shortName(player.name),
@@ -59,7 +59,9 @@ function cleanPlayer(raw) {
 /** Saved data can be old, damaged or edited by hand: keep what is valid, drop the rest. */
 function clean(raw) {
   const data = object(raw);
-  const players = (Array.isArray(data.players) ? data.players : []).map(cleanPlayer).filter(Boolean).slice(0, MAX_PLAYERS);
+  const players = (Array.isArray(data.players) ? data.players : []).map(cleanPlayer).filter(Boolean)
+    .filter((player, i, all) => all.findIndex((other) => other.id === player.id) === i) // one player per id
+    .slice(0, MAX_PLAYERS);
   return {
     v: 1,
     lang: typeof data.lang === 'string' ? data.lang : null,

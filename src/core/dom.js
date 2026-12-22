@@ -32,6 +32,15 @@ export function svg(viewBox, shapes, className) {
   return node;
 }
 
+/** May a game take this key press? Not when the player is typing in a form field, and not Enter or Space
+ * on a button or link outside the game (Pause, Restart...), which must do their own job. */
+export function gameMayTake(event, root) {
+  const at = document.activeElement;
+  if (at?.matches('input, select, textarea, [contenteditable]')) return false;
+  if ((event.key === 'Enter' || event.key === ' ') && at && at !== document.body && !root.contains(at) && at.matches('a, button, summary, [tabindex]')) return false;
+  return true;
+}
+
 /** Modal dialog. `actions`: [{ label, primary, run }]; every action closes it. onDismiss runs on Escape. */
 export function openDialog({ title, body = [], actions, onDismiss, className = '' }) {
   const heading = el('h2', { id: 'dialog-title', tabindex: '-1' }, title);

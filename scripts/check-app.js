@@ -342,12 +342,30 @@ async function extras(openTab, base) {
     await tab.run("document.querySelectorAll('dialog button')[1].click()");
     await tab.until(`${saved}.players.length === 1`, 'player deleted');
     await expect('the right player was deleted', `${saved}.players[0].name === 'Jan' && ${saved}.active === 'p2'`);
+    // Back from the stats shows the home page again.
+    await open('/', "document.querySelector('.today-list')");
+    // As a person would: the browser skips history steps a script made without a click.
+    await tab.send('Runtime.evaluate', { expression: "document.querySelector('a[href=\"#stats\"]').click()", userGesture: true });
+    await tab.until("document.querySelector('.stats-table')", 'stats');
+    await tab.send('Runtime.evaluate', { expression: 'history.back()', userGesture: true });
+    await tab.until("document.querySelector('.today-list')", 'home after Back');
+    // Enter on Pause during Mental maths pauses; it does not answer.
+    await open('/games/mental-maths/', "document.querySelector('.maths__keys')");
+    await tab.run("document.querySelector('dialog[open]')?.close(); document.querySelector('.maths__keys button').click(); document.querySelector('.game__controls button').focus()");
+    await key('Enter', 13, '\r');
+    await tab.until("document.querySelector('dialog[open]') && !document.querySelector('.maths__feedback').textContent", 'pause by Enter');
+    // Word guess without its word list (offline before it was ever saved) says so instead of waiting for ever.
+    await tab.send('Network.setBlockedURLs', { urls: ['*/assets/en-4-*', '*/assets/en-5-*'] });
+    await open('/games/word-guess/', "document.querySelector('.wg .card')");
+    await tab.send('Network.setBlockedURLs', { urls: [] });
+    tab.events.splice(0); // the blocked requests were meant
     // The chosen theme is applied before the page is drawn.
+    await open('/settings/', "document.querySelector('#app select')");
     await tab.run("(() => { const s = document.querySelector('select'); s.value = 'dark'; s.dispatchEvent(new Event('change')); })()");
     await open('/settings/', "document.documentElement.dataset.theme === 'dark'");
     problems.push(...problemsIn(tab.events, base).map((text) => `extras: ${text}`));
   } catch (error) {
-    problems.push(`extras: stopped, ${error.message.split('\n')[0]}`);
+    problems.push(`extras: stopped at line ${error.stack.match(/check-app\.js:(\d+)/)?.[1]}, ${error.message.split('\n')[0]}`);
   }
   await tab.close();
 }

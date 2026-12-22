@@ -248,6 +248,7 @@
       "lostTitle": "Tokrat ne",
       "lost": "Iskana beseda je bila {word}.",
       "unreviewed": "Seznama besed še ni pregledal naravni govorec.",
+      "noWords": "Seznama besed ni bilo mogoče naložiti. Enkrat se povežite z internetom in poskusite znova.",
       "how": ["Vpišite besedo in jo preverite s ✓.", "● pomeni pravo črko na pravem mestu. ○ pomeni, da je črka v besedi, a na drugem mestu.", "Prečrtane črke ni v besedi. Imate šest poskusov."]
     }
   }

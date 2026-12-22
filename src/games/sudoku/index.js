@@ -201,6 +201,7 @@ export function start({ root, age, level, variant, random, setInfo, announce, se
   return {
     inProgress: () => history.length > 0 && !won(),
     giveUp() {
+      if (won()) return false;
       clearTimeout(closing);
       entries.splice(0, entries.length, ...solution);
       wrongShown.clear();

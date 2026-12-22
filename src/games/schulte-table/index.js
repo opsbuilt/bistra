@@ -66,6 +66,7 @@ export function start({ root, age, level, random, setInfo, announce, seconds, fi
   return {
     inProgress: () => game.found > 0 && !game.won,
     giveUp() {
+      if (game.won) return false;
       game.found = total;
     },
     destroy: () => timers.forEach(clearTimeout),

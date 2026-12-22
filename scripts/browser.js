@@ -39,7 +39,8 @@ export async function withBrowser(port, work) {
       } else tabs.get(message.sessionId)?.push(message);
     };
     const command = (method, params = {}, sessionId) => new Promise((done, fail) => {
-      waiting.set(++id, { done, fail });
+      const caller = new Error().stack; // so a failure says which line of the check asked
+      waiting.set(++id, { done, fail: (error) => { error.stack = `${error.stack}\n${caller}`; fail(error); } });
       socket.send(JSON.stringify({ id, method, params, sessionId }));
     });
 

@@ -1,6 +1,6 @@
 // Mental maths on the page. Ages 5-8 count pictures and pick one of three answers; the others type on a keypad.
 import './style.css';
-import { el } from '../../core/dom.js';
+import { el, gameMayTake } from '../../core/dom.js';
 import { picture, pictureName, PICTURE_SETS } from '../../core/pictures.js';
 import { t } from '../../core/i18n.js';
 import { createRound, MathsGame, rate } from './logic.js';
@@ -107,7 +107,7 @@ export function start({ root, age, level, random, setInfo, announce, finish }) {
 
   // Typing works too: digits, Backspace and Enter, from anywhere on the page.
   const onKey = (event) => {
-    if (young || event.ctrlKey || event.altKey || event.metaKey || document.querySelector('dialog[open]') || !root.isConnected) return;
+    if (young || event.ctrlKey || event.altKey || event.metaKey || document.querySelector('dialog[open]') || !root.isConnected || !gameMayTake(event, root)) return;
     const value = /^[0-9]$/.test(event.key) ? event.key : { Backspace: 'back', Enter: 'ok' }[event.key];
     if (!value || (value === 'ok' && answers.contains(document.activeElement))) return; // Enter on a key presses that key
     event.preventDefault();
@@ -121,6 +121,8 @@ export function start({ root, age, level, random, setInfo, announce, finish }) {
   return {
     inProgress: () => game.at > 0 && !game.done,
     giveUp() {
+      if (game.done) return false;
+      timers.forEach(clearTimeout);
       waiting = true;
       game.at = total;
     },

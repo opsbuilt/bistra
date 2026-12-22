@@ -22,6 +22,8 @@ const day = dayKey(); // kept for the whole visit, so a puzzle started before mi
 const doneToday = () => Boolean(player && store.player()?.days[day]?.includes(game.id));
 let level = daily ? dailyLevel(age) : store.game(game.id).level;
 let round = null;
+let roundNo = 0; // finish() of an old round (a timer still running) is ignored
+let roundOver = false;
 
 // Some games offer a choice besides difficulty, such as the size of a Sudoku. The first one is the default (and the daily's).
 const variants = module.variants?.(age) ?? [];
@@ -90,8 +92,11 @@ function newRound() {
   since = null;
   live.textContent = '';
   info.textContent = '';
+  const no = ++roundNo;
+  roundOver = false;
   round = module.start({
-    root: board, age, level, variant, finish,
+    root: board, age, level, variant,
+    finish: (end) => finish(end, no),
     random: daily ? dailyRandom(game.id, age, day) : Math.random, // a restart of the daily gives the same puzzle
     setInfo: (text) => (info.textContent = text), // short text above the board, e.g. "5 moves"
     announce: (text) => (live.textContent = text), // read by screen readers
@@ -128,10 +133,10 @@ function changeVariant(next) {
   }, () => (variantSelect.value = variant));
 }
 
-/** giveUp() in a game returns nothing, or { text, board: true if the answer is now on the board }.
+/** giveUp() in a game returns false if the round is already won, nothing, or { text, board: true if the answer is now on the board }.
  * Ends the round as not solved (a loss for the difficulty suggestion; a daily still counts as done). The game may show the answer. */
 function giveUp() {
-  if (document.querySelector('dialog[open]')) return;
+  if (document.querySelector('dialog[open]') || roundOver) return;
   hold({
     title: t('game.giveUpTitle'),
     body: el('p', {}, t('game.giveUpText')),
@@ -140,8 +145,10 @@ function giveUp() {
       run: () => {
         // The game may show the answer: on the board (shown for a moment before the result) or as a sentence.
         const answer = round.giveUp?.() ?? null;
+        if (answer === false) return; // the round was already won
         board.inert = true; // nothing more to do on this board
-        const end = () => finish({ result: 'loss', title: t(answer ? 'game.answerTitle' : 'game.roundOver'), text: answer?.text ?? t('game.gaveUp'), best: null });
+        const no = roundNo;
+        const end = () => finish({ result: 'loss', title: t(answer ? 'game.answerTitle' : 'game.roundOver'), text: answer?.text ?? t('game.gaveUp'), best: null }, no);
         if (answer?.board) {
           live.textContent = answer.text;
           setTimeout(end, 1500);
@@ -173,8 +180,10 @@ function showHelp() {
  * result: 'win' | 'loss' | 'neutral' for the difficulty suggestion; text: one sentence about the round;
  * title: replaces "Nice."; body: extra nodes; best: { key, value, higher } or null, compared with earlier rounds of the same key.
  */
-function finish(end) {
-  if (document.querySelector('dialog[open]')) return void setTimeout(() => finish(end), 300); // paused in the last moment
+function finish(end, no = roundNo) {
+  if (roundOver || no !== roundNo) return; // a round ends once; a timer of an old round is ignored
+  if (document.querySelector('dialog[open]')) return void setTimeout(() => finish(end, no), 300); // paused in the last moment
+  roundOver = true;
   const { result, text, title = t('game.done'), body: extra = [], best } = end;
   runClock(false);
   const time = seconds();
@@ -230,6 +239,6 @@ refreshPage();
 
 // Help opens by itself the first time a player meets a game.
 if (!player || !player.games[game.id]) {
-  store.updateGame(game.id, { level });
+  store.updateGame(game.id, {}); // remembers the meeting; a daily never sets the free-play level
   showHelp();
 }

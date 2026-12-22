@@ -248,6 +248,7 @@
       "lostTitle": "Tym razem nie",
       "lost": "Szukane słowo to {word}.",
       "unreviewed": "Tej listy słów nie sprawdził jeszcze rodzimy użytkownik języka.",
+      "noWords": "Nie udało się wczytać listy słów. Połącz się raz z internetem i spróbuj ponownie.",
       "how": ["Wpisz słowo i sprawdź je przyciskiem ✓.", "● to dobra litera na dobrym miejscu. ○ to litera, która jest w słowie, ale na innym miejscu.", "Skreślonej litery nie ma w słowie. Masz sześć prób."]
     }
   }

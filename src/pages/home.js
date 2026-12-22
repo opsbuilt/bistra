@@ -123,5 +123,5 @@ function route() {
   else showGames();
 }
 
-window.addEventListener('hashchange', () => location.hash && route());
+window.addEventListener('hashchange', route); // also Back from #stats to the plain address
 route();

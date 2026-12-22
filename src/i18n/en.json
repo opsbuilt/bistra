@@ -248,6 +248,7 @@
       "lostTitle": "Not this time",
       "lost": "The word was {word}.",
       "unreviewed": "This word list has not been checked by a native speaker yet.",
+      "noWords": "The word list could not be loaded. Connect to the internet once, then try again.",
       "how": ["Type a word and press ✓ to check it.", "● means the right letter in the right place. ○ means the letter is in the word, in another place.", "A crossed-out letter is not in the word. You have six tries."]
     }
   }

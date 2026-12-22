@@ -8,7 +8,7 @@
   var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   root.dataset.theme = saved.theme === 'dark' || saved.theme === 'light' ? saved.theme : dark ? 'dark' : 'light';
   var player = (Array.isArray(saved.players) ? saved.players : []).find(function (p) { return p && p.id === saved.active; });
-  root.dataset.age = (player && player.age) || 'adult';
+  root.dataset.age = player && ['kids-young', 'kids-older', 'adult', 'senior'].indexOf(player.age) >= 0 ? player.age : 'adult';
 
   // Only the bare address picks a language: the saved choice, else the browser's. Every other link is respected.
   if (location.pathname !== '/') return;

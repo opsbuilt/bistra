@@ -1,6 +1,6 @@
 // Word guess on the page: round letter beads with marks, and a keyboard per language.
 import './style.css';
-import { el } from '../../core/dom.js';
+import { el, gameMayTake } from '../../core/dom.js';
 import { t, getLocale } from '../../core/i18n.js';
 import { languages } from '../../i18n/languages.js';
 import { WordGame, KEYBOARDS, LENGTH, TRIES, letterStates, rate } from './logic.js';
@@ -100,7 +100,7 @@ export function start({ root, level, random, setInfo, announce, finish }) {
 
   // A real keyboard works too.
   const onKey = (event) => {
-    if (!game || event.ctrlKey || event.altKey || event.metaKey || document.querySelector('dialog[open]') || !root.isConnected) return;
+    if (!game || event.ctrlKey || event.altKey || event.metaKey || document.querySelector('dialog[open]') || !root.isConnected || !gameMayTake(event, root)) return;
     const letter = event.key.toLocaleLowerCase(lang);
     if (keys[letter]) type(letter);
     else if (event.key === 'Backspace') back();
@@ -118,11 +118,16 @@ export function start({ root, level, random, setInfo, announce, finish }) {
     game = new WordGame({ answer: pool[Math.floor(random() * pool.length)], isWord: (word) => words.has(word) });
     busy.removeAttribute('aria-busy');
     draw();
+  }).catch(() => {
+    if (gone) return; // offline before this language's words were ever saved
+    busy.removeAttribute('aria-busy');
+    busy.replaceChildren(el('p', { class: 'card' }, t(`${ID}.noWords`)));
   });
 
   return {
     inProgress: () => Boolean(game && game.rows.length && !game.over),
     giveUp() {
+      if (game?.over) return false;
       if (!game) return null;
       ended = true;
       return { text: t(`${ID}.lost`, { word: upper(game.answer) }) };

@@ -72,6 +72,7 @@ export function start({ root, age, level, variant, random, setInfo, announce, fi
   return {
     inProgress: () => game.moves > 0 && !game.won,
     giveUp() {
+      if (game.won) return false;
       game.tiles = solvedTiles(side);
       draw();
       return { text: t('game.answerShown'), board: true };
