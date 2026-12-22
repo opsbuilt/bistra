@@ -3,10 +3,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import opentype from 'opentype.js';
-import { symbol, INK, PAPER } from '../src/brand/symbol.js';
+import { symbol, INK, PAPER, SPARK } from '../src/brand/symbol.js';
+import { ICONS } from '../src/core/pictures.js';
 import { withBrowser, root } from './browser.js';
 
 const out = (...path) => join(root, 'public', ...path);
+// Light-theme skill colours from src/styles/tokens.css, for the share preview.
+const SKILL_COLORS = { memory: '#B34D32', attention: '#B64379', spatial: '#177B6C', maths: '#966203', logic: '#2D69CB', words: '#7A4FD0' };
 mkdirSync(out('brand'), { recursive: true });
 mkdirSync(out('icons'), { recursive: true });
 const svg = (width, height, content) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${content}</svg>`;
@@ -40,6 +43,13 @@ await withBrowser(4182, async ({ openTab }) => {
     writeFileSync(file, Buffer.from((await tab.send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
   };
   for (const [name, size, image] of icons) await shoot(out('icons', name), size, size, image.replace('<svg ', `<svg width="${size}" height="${size}" style="display:block" `));
+  // Share preview (1200 × 630): the logo and the six skills, no words, so it fits every language.
+  const skill = (id, color) => `<div style="width:120px;height:120px;border-radius:28px;background:#fff;border:4px solid ${color};display:grid;place-items:center"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[id]}"/></svg></div>`;
+  await shoot(out('og-image.png'), 1200, 630,
+    `<div style="width:1200px;height:630px;background:${PAPER};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:64px;position:relative;overflow:hidden">` +
+    `<div style="position:absolute;inset:auto 0 0 0;height:18px;background:${SPARK}"></div>` +
+    logo('rounded', INK).replace('<svg ', '<svg height="170" ') +
+    `<div style="display:flex;gap:36px">${Object.entries(SKILL_COLORS).map(([id, color]) => skill(id, color)).join('')}</div></div>`);
   // `--preview <file>`: everything on one sheet, to look at.
   const preview = process.argv.indexOf('--preview');
   if (preview > 0) {
@@ -50,4 +60,4 @@ await withBrowser(4182, async ({ openTab }) => {
       row('#fff', ...[128, 64, 48, 32, 24, 16].map((h) => sized(svg(64, 64, symbol()), h)), `<div style="border-radius:50%;overflow:hidden;height:110px">${sized(maskable, 110)}</div>`));
   }
 });
-console.log('Logo and icons written to public/brand, public/icons and public/favicon.svg.');
+console.log('Logo, icons and share preview written to public/brand, public/icons, public/favicon.svg and public/og-image.png.');

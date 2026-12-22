@@ -5,7 +5,8 @@
     "homeTitle": "Bistra: free puzzles for every age",
     "homeDescription": "Free puzzles and brain teasers for kids, adults and seniors. No ads, no accounts, no tracking. Progress stays on your device.",
     "skip": "Skip to content",
-    "noscript": "Bistra needs JavaScript to run the games. Turn it on and reload the page."
+    "noscript": "Bistra needs JavaScript to run the games. Turn it on and reload the page.",
+    "shareAlt": "The Bistra logo and the six kinds of puzzle: memory, attention, spatial, maths, logic and words"
   },
   "header": { "home": "Bistra, home", "settings": "Settings", "language": "Language" },
   "footer": { "line": "No ads. No accounts. No tracking. Progress stays on this device." },

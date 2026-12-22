@@ -5,7 +5,8 @@
     "homeTitle": "Bistra: jocuri de logică gratuite pentru toate vârstele",
     "homeDescription": "Jocuri de logică gratuite pentru copii, adulți și seniori. Fără reclame, conturi sau urmărire. Progresul rămâne pe dispozitivul tău.",
     "skip": "Sari la conținut",
-    "noscript": "Jocurile Bistra au nevoie de JavaScript. Activează-l și reîncarcă pagina."
+    "noscript": "Jocurile Bistra au nevoie de JavaScript. Activează-l și reîncarcă pagina.",
+    "shareAlt": "Logo-ul Bistra și cele șase tipuri de puzzle: memorie, atenție, spațiu, calcul, logică și cuvinte"
   },
   "header": { "home": "Bistra, pagina principală", "settings": "Setări", "language": "Limba" },
   "footer": { "line": "Fără reclame. Fără conturi. Fără urmărire. Progresul rămâne pe acest dispozitiv." },

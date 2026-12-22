@@ -5,7 +5,8 @@
     "homeTitle": "Bistra: darmowe łamigłówki dla każdego",
     "homeDescription": "Darmowe łamigłówki i gry logiczne dla dzieci, dorosłych i seniorów. Bez reklam, kont i śledzenia. Postępy zostają na Twoim urządzeniu.",
     "skip": "Przejdź do treści",
-    "noscript": "Gry w Bistrze wymagają JavaScriptu. Włącz go i odśwież stronę."
+    "noscript": "Gry w Bistrze wymagają JavaScriptu. Włącz go i odśwież stronę.",
+    "shareAlt": "Logo Bistra i sześć rodzajów zagadek: pamięć, uwaga, przestrzeń, liczenie, logika i słowa"
   },
   "header": { "home": "Bistra, strona główna", "settings": "Ustawienia", "language": "Język" },
   "footer": { "line": "Bez reklam. Bez kont. Bez śledzenia. Postępy zostają na tym urządzeniu." },

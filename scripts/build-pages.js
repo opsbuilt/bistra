@@ -11,6 +11,7 @@ import { SITE_URL, LIVE } from '../config/site.js';
 
 const root = resolve(import.meta.dirname, '..');
 const codes = languages.map((lang) => lang.code);
+const LOCALES = { en: 'en_GB', sl: 'sl_SI', pl: 'pl_PL', ro: 'ro_RO' };
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const font = (name, weight) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/${name}/files/${name}-latin-${weight}-normal.woff2" />`;
 
@@ -18,6 +19,14 @@ const font = (name, weight) => `<link rel="preload" as="font" type="font/woff2" 
 function page(lang, { path, title, description, script, content, body = '', index = true }) {
   const alternates = [...codes.map((code) => [code, code]), ['x-default', 'en']]
     .map(([hreflang, code]) => `<link rel="alternate" hreflang="${hreflang}" href="${SITE_URL}${localPath(path, code)}" />`);
+  // Share preview for public pages (absolute addresses, as link previews need).
+  const share = index ? [
+    '<meta property="og:type" content="website" />', '<meta property="og:site_name" content="Bistra" />',
+    `<meta property="og:title" content="${esc(title)}" />`, `<meta property="og:description" content="${esc(description)}" />`,
+    `<meta property="og:url" content="${SITE_URL}${localPath(path)}" />`, `<meta property="og:locale" content="${LOCALES[lang]}" />`,
+    `<meta property="og:image" content="${SITE_URL}/og-image.png" />`, '<meta property="og:image:width" content="1200" />', '<meta property="og:image:height" content="630" />',
+    `<meta property="og:image:alt" content="${esc(t('site.shareAlt'))}" />`, '<meta name="twitter:card" content="summary_large_image" />',
+  ] : [];
   const search = index && LIVE ? [`<link rel="canonical" href="${SITE_URL}${localPath(path)}" />`, ...alternates] : ['<meta name="robots" content="noindex" />', ...(index ? alternates : [])];
   const links = languages
     .map(({ code, name }) => `<li><a href="${localPath(path, code)}" data-lang="${code}" lang="${code}" hreflang="${code}"${code === lang ? ' aria-current="true"' : ''}>${esc(name)}</a></li>`)
@@ -30,6 +39,7 @@ function page(lang, { path, title, description, script, content, body = '', inde
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
     ${search.join('\n    ')}
+    ${share.join('\n    ')}
     <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1E2A5A" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

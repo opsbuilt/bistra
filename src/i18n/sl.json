@@ -5,7 +5,8 @@
     "homeTitle": "Bistra: brezplačne uganke za vse starosti",
     "homeDescription": "Brezplačne uganke in miselne igre za otroke, odrasle in starejše. Brez oglasov, računov in sledenja. Napredek ostane v vaši napravi.",
     "skip": "Preskoči na vsebino",
-    "noscript": "Bistra za igre potrebuje JavaScript. Vklopite ga in znova naložite stran."
+    "noscript": "Bistra za igre potrebuje JavaScript. Vklopite ga in znova naložite stran.",
+    "shareAlt": "Logotip Bistra in šest vrst ugank: spomin, pozornost, prostor, računanje, logika in besede"
   },
   "header": { "home": "Bistra, domov", "settings": "Nastavitve", "language": "Jezik" },
   "footer": { "line": "Brez oglasov. Brez računov. Brez sledenja. Napredek ostane v tej napravi." },
