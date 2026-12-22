@@ -1,0 +1,12 @@
+# Dependabot: proposes library updates once a month, all in one pull request.
+# Nothing is merged without review; every update must pass `npm run check`.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      all:
+        patterns: ['*']
+    open-pull-requests-limit: 3
