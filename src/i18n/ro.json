@@ -133,7 +133,28 @@
       "stuck": "Piesa {n} nu se poate muta acum.",
       "how": ["Atinge o piesă de lângă locul gol ca să o muți.", "Pune piesele în ordine, cu locul gol la sfârșit.", "Poți muta și un rând sau o coloană întreagă deodată."]
     },
-    "mental-maths": { "name": "Calcul mental" },
+    "mental-maths": {
+      "name": "Calcul mental",
+      "title": "Calcul mintal: zece calcule rapide",
+      "description": "Zece calcule pe rundă, de la numărat imagini la procente. Fără cronometru pentru copiii mici. Gratuit, fără reclame și fără cont.",
+      "answers": "Răspunsuri",
+      "progress": "Întrebarea {n} din {total} · corecte: {right}",
+      "ops": { "+": "+", "−": "−", "×": "·", "÷": ":" },
+      "percentOf": "{a}% din {b}",
+      "delete": "Șterge",
+      "ok": "OK",
+      "howMany": "Câte sunt?",
+      "howManyTogether": "Câte sunt împreună?",
+      "howManyLeft": "Câte au rămas?",
+      "sayCount": "Imaginea {name}, de {a} ori. Câte sunt?",
+      "sayAdd": "Imaginea {name}: {a} și încă {b}. Câte sunt împreună?",
+      "sayTake": "Imaginea {name}: {a}, luăm {b}. Câte au rămas?",
+      "right": "Corect!",
+      "wrong": "Răspunsul corect este {answer}.",
+      "score": "Corecte: {n} din {total}.",
+      "how": ["Primești zece calcule, unul după altul.", "Scrie răspunsul cu tastele cu cifre.", "Apasă OK. Apoi vine calculul următor."],
+      "howYoung": ["Uită-te la imagini.", "Numără-le.", "Atinge numărul corect."]
+    },
     "sudoku": { "name": "Sudoku" },
     "word-guess": { "name": "Ghicește cuvântul" }
   }

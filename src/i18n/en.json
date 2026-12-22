@@ -133,7 +133,28 @@
       "stuck": "Tile {n} can't move now.",
       "how": ["Tap a tile next to the empty space to slide it.", "Put the tiles in order, with the empty space last.", "You can also slide a whole row or column at once."]
     },
-    "mental-maths": { "name": "Mental maths" },
+    "mental-maths": {
+      "name": "Mental maths",
+      "title": "Mental maths: ten quick sums",
+      "description": "Ten sums a round, from counting pictures to percentages. No timer for young children. Free, no ads, no account.",
+      "answers": "Answers",
+      "progress": "Question {n} of {total} · {right} right",
+      "ops": { "+": "+", "−": "−", "×": "×", "÷": "÷" },
+      "percentOf": "{a}% of {b}",
+      "delete": "Delete",
+      "ok": "OK",
+      "howMany": "How many?",
+      "howManyTogether": "How many together?",
+      "howManyLeft": "How many are left?",
+      "sayCount": "{a} {a|picture|pictures}: {name}. How many?",
+      "sayAdd": "{a} and {b} more, picture: {name}. How many together?",
+      "sayTake": "{a}, then {b} taken away, picture: {name}. How many are left?",
+      "right": "Right!",
+      "wrong": "The answer is {answer}.",
+      "score": "{n} of {total} right.",
+      "how": ["You get ten sums, one at a time.", "Type the answer on the number keys.", "Press OK. Then the next sum comes."],
+      "howYoung": ["Look at the pictures.", "Count them.", "Tap the right number."]
+    },
     "sudoku": { "name": "Sudoku" },
     "word-guess": { "name": "Word guess" }
   }

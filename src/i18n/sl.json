@@ -133,7 +133,28 @@
       "stuck": "Ploščice {n} zdaj ni mogoče premakniti.",
       "how": ["Dotaknite se ploščice ob praznem mestu, da zdrsne vanj.", "Razvrstite ploščice po vrsti, prazno mesto je na koncu.", "Premaknete lahko tudi celo vrstico ali stolpec naenkrat."]
     },
-    "mental-maths": { "name": "Računanje na pamet" },
+    "mental-maths": {
+      "name": "Računanje na pamet",
+      "title": "Računanje na pamet: deset hitrih računov",
+      "description": "Deset računov v krogu, od štetja sličic do odstotkov. Brez štoparice za mlajše otroke. Brezplačno, brez oglasov in računa.",
+      "answers": "Odgovori",
+      "progress": "Vprašanje {n} od {total} · pravilno: {right}",
+      "ops": { "+": "+", "−": "−", "×": "·", "÷": ":" },
+      "percentOf": "{a} % od {b}",
+      "delete": "Briši",
+      "ok": "V redu",
+      "howMany": "Koliko jih je?",
+      "howManyTogether": "Koliko jih je skupaj?",
+      "howManyLeft": "Koliko jih je ostalo?",
+      "sayCount": "Sličica {name}, {a}-krat. Koliko jih je?",
+      "sayAdd": "Sličica {name}: {a} in še {b}. Koliko jih je skupaj?",
+      "sayTake": "Sličica {name}: {a}, {b} jih odvzamemo. Koliko jih je ostalo?",
+      "right": "Pravilno!",
+      "wrong": "Pravilni odgovor je {answer}.",
+      "score": "Pravilno: {n} od {total}.",
+      "how": ["Dobite deset računov, enega za drugim.", "Odgovor vtipkajte s številkami.", "Pritisnite V redu. Nato pride naslednji račun."],
+      "howYoung": ["Poglej sličice.", "Preštej jih.", "Dotakni se pravega števila."]
+    },
     "sudoku": { "name": "Sudoku" },
     "word-guess": { "name": "Ugani besedo" }
   }

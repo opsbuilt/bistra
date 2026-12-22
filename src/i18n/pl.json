@@ -133,7 +133,28 @@
       "stuck": "Płytki {n} nie można teraz przesunąć.",
       "how": ["Dotknij płytki obok pustego miejsca, aby ją przesunąć.", "Ułóż płytki po kolei, z pustym miejscem na końcu.", "Można też przesunąć naraz cały wiersz lub kolumnę."]
     },
-    "mental-maths": { "name": "Liczenie w pamięci" },
+    "mental-maths": {
+      "name": "Liczenie w pamięci",
+      "title": "Liczenie w pamięci: dziesięć szybkich działań",
+      "description": "Dziesięć działań w rundzie, od liczenia obrazków do procentów. Bez stopera dla młodszych dzieci. Za darmo, bez reklam i bez konta.",
+      "answers": "Odpowiedzi",
+      "progress": "Pytanie {n} z {total} · dobrze: {right}",
+      "ops": { "+": "+", "−": "−", "×": "·", "÷": ":" },
+      "percentOf": "{a}% z {b}",
+      "delete": "Usuń",
+      "ok": "OK",
+      "howMany": "Ile ich jest?",
+      "howManyTogether": "Ile ich jest razem?",
+      "howManyLeft": "Ile zostało?",
+      "sayCount": "Obrazek {name}, {a} razy. Ile ich jest?",
+      "sayAdd": "Obrazek {name}: {a} i jeszcze {b}. Ile ich jest razem?",
+      "sayTake": "Obrazek {name}: {a}, zabieramy {b}. Ile zostało?",
+      "right": "Dobrze!",
+      "wrong": "Prawidłowa odpowiedź to {answer}.",
+      "score": "Dobrze: {n} z {total}.",
+      "how": ["Dostajesz dziesięć działań, jedno po drugim.", "Wpisz odpowiedź klawiszami z cyframi.", "Naciśnij OK. Potem przyjdzie następne działanie."],
+      "howYoung": ["Popatrz na obrazki.", "Policz je.", "Dotknij właściwej liczby."]
+    },
     "sudoku": { "name": "Sudoku" },
     "word-guess": { "name": "Odgadnij słowo" }
   }

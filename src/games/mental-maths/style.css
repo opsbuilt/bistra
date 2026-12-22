@@ -1,0 +1,30 @@
+.maths { display: grid; gap: 0.75rem; max-width: 26rem; margin-inline: auto; text-align: center; }
+.maths__question { display: grid; gap: 0.5rem; justify-items: center; min-height: 4.5rem; padding: 0.75rem; border-radius: var(--radius-small); background: var(--card); border: 2px solid var(--control-line); }
+.maths__sum { font: 800 clamp(1.8rem, 9vw, 2.6rem)/1.1 var(--head); }
+.maths__question { grid-auto-flow: row; }
+.maths:not(.maths--young) .maths__question { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.2rem; }
+.maths__answer { display: inline-block; min-width: 3.2ch; padding: 0.1rem 0.4rem; border-bottom: 4px solid var(--p5); font: 800 clamp(1.8rem, 9vw, 2.6rem)/1.1 var(--head); }
+.maths__answer.is-empty { color: var(--text-soft); }
+.maths__feedback { min-height: 1.6em; margin: 0; font-weight: 800; }
+.maths__feedback.is-right { color: var(--success); }
+.maths__feedback.is-wrong { color: var(--error); }
+.maths__keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.maths__keys button, .maths__choices button { min-height: var(--tap); border: 2px solid var(--control-line); border-radius: 12px; background: var(--card); font: 800 1.5rem/1 var(--head); color: inherit; }
+.maths__keys .is-ok { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-size: 1.15rem; }
+.maths__ask { margin: 0; font-weight: 800; font-size: 1.15rem; }
+.maths__pictures { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 17rem; }
+.maths__pictures .picture { width: 2.6rem; height: 2.6rem; }
+.maths__pictures .is-gone { position: relative; opacity: 0.35; }
+.maths__pictures .is-gone::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 4px solid var(--error); transform: rotate(-35deg); }
+.maths__groups { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; }
+.maths__groups .maths__pictures { padding: 6px 8px; border: 2px dashed var(--control-line); border-radius: 12px; }
+.maths__groups b { font: 800 2rem/1 var(--head); }
+.maths__choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.maths__choices button { min-height: calc(var(--tap) * 1.3); font-size: 2rem; }
+.maths__choices .is-chosen { border-color: var(--error); border-width: 4px; }
+.maths__choices .is-answer { border-color: var(--success); border-width: 4px; background: var(--face); color: #1E2A5A; }
+.maths-art { display: inline-flex; gap: 4px; align-items: center; }
+.maths-art .picture { width: 1.8rem; height: 1.8rem; }
+.maths-art--keys span { display: grid; place-items: center; min-width: 2.2rem; height: 2.2rem; padding: 0 0.4rem; border: 2px solid var(--control-line); border-radius: 8px; background: var(--card); font: 800 1.1rem/1 var(--head); }
+.maths-art--keys .is-right { border-color: var(--success); border-width: 3px; }
+.maths-art--sum { font: 800 1.6rem/1 var(--head); }

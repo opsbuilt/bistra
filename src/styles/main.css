@@ -112,7 +112,8 @@ a.game-card:hover { border-color: var(--text); }
 .game__bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem; margin-block: 0.5rem 0.9rem; }
 .game__bar .field { margin: 0; flex: 0 1 9.5rem; min-width: 8rem; }
 .game__numbers span { white-space: nowrap; }
-.game__numbers { display: flex; flex-wrap: wrap; justify-content: end; gap: 0 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.game__numbers > span:first-child { white-space: normal; text-align: end; } /* a long line, like the maths progress, may wrap */
+.game__numbers { min-width: 0; display: flex; flex-wrap: wrap; justify-content: end; gap: 0 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .game__controls { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 1rem; }
 
 /* A square board that shrinks to fit the screen height. --cols and --rows come from the game; --rest = height of everything else. */
