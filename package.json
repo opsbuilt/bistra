@@ -19,7 +19,8 @@
     "licenses": "node scripts/check-licenses.js",
     "sudoku-bank": "node scripts/build-sudoku-bank.js",
     "icons": "node scripts/build-icons.js",
-    "check": "npm run licenses && npm run build && node scripts/check-site.js && node scripts/check-app.js"
+    "secrets": "node scripts/check-secrets.js",
+    "check": "npm run licenses && npm run secrets && npm run build && node scripts/check-site.js && node scripts/check-app.js"
   },
   "devDependencies": {
     "opentype.js": "^2.0.2",
