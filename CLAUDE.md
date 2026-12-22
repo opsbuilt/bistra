@@ -30,8 +30,9 @@ Static site, no backend. Vite + plain JavaScript. Node 26. Planned hosting: Clou
 
 - `npm run dev`: run locally at http://localhost:5174
 - `npm test`: rules, texts, contrast, font letters
-- `npm run check`: licenses, build, then headless Edge: privacy and headers on every page, and every game played on every level in every language × age group on 3 screen sizes
+- `npm run check`: licenses, build, then headless Edge: privacy and headers on every page, and every game played on every level in every language × age group on 3 screen sizes (about 4 minutes; `--only <game>` for one game)
 - `npm run sudoku-bank`: remakes the bank of hard Sudoku puzzles (`src/games/sudoku/bank.json`, a few minutes); only needed if the solving rules change
+- `node scripts/build-words.js <folder>`: remakes the Word guess lists from the downloaded sources (not kept in the repo; see `src/games/word-guess/words/LICENSE.md` for what and where). Rude words: `scripts/words/blocked.json`; small words never used as answers: `scripts/words/skip.json`
 
 Where things are:
 - `scripts/build-pages.js` writes one HTML page per language and game (generated, not committed). Security headers: `config/security-headers.js`.
@@ -51,7 +52,7 @@ Repo: https://github.com/opsbuilt/bistra (private until Phase 7)
 - [x] Phase 0: Setup (2026-12-21)
 - [x] Phase 1: Plan (2026-12-21; NAME-CHECK, WIREFRAMES, PLAN-v1, WORD-LISTS in `docs/`)
 - [x] Phase 2: Skeleton and brand (+ Memory pairs) (2026-12-21)
-- [ ] Phase 3: Remaining 5 games ← **in progress** (approved 2026-12-21; Schulte, Sliding, Mental maths, Sudoku done; next: word lists)
+- [ ] Phase 3: Remaining 5 games ← **in progress** (approved 2026-12-21; all 5 games built; next: full check and report)
 - [ ] Phase 4: Engagement
 - [ ] Phase 5: Quality and security
 - [ ] Phase 6: Legal

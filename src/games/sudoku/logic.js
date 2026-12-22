@@ -204,21 +204,20 @@ export function reshuffle(grid, size, random = Math.random) {
 }
 
 /** { size, puzzle, solution, tier }. Hard 6 × 6 and Expert come from the bank; the rest are made here, trying for one that needs the technique. */
-export function createSudoku({ size, level, young = false, random = Math.random, budget = 400, fresh = false }) {
+export function createSudoku({ size, level, young = false, random = Math.random, attempts = 25, fresh = false }) {
   const [tier, least] = LEVELS[young ? 'young' : size][level];
   const banked = !fresh && bank[`${size}-${tier}`];
   if (banked) {
     const puzzle = reshuffle([...banked[Math.floor(random() * banked.length)]].map(Number), size, random);
     return { size, puzzle, solution: logicSolve(puzzle, size, tier).grid, tier };
   }
-  const started = Date.now();
   let best = null;
-  do {
+  for (let attempt = 0; attempt < attempts && !(best?.tier >= tier); attempt++) {
     const solution = makeSolution(size, random);
     const puzzle = dig(solution, size, tier, least, random);
     const needed = logicSolve(puzzle, size, tier).tier;
     if (!best || needed > best.tier) best = { size, puzzle, solution, tier: needed };
-  } while (best.tier < tier && Date.now() - started < budget);
+  } // a fixed number of attempts, not a time limit: the same seed always gives the same puzzle
   return best;
 }
 

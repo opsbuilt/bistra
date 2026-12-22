@@ -9,7 +9,7 @@ export const games = [
   { id: 'sliding-puzzle', skill: 'spatial', ages: ALL, load: () => import('../games/sliding-puzzle/index.js') },
   { id: 'mental-maths', skill: 'maths', ages: ALL, load: () => import('../games/mental-maths/index.js') },
   { id: 'sudoku', skill: 'logic', ages: ALL, load: () => import('../games/sudoku/index.js') },
-  { id: 'word-guess', skill: 'words', ages: ['kids-older', 'adult', 'senior'] },
+  { id: 'word-guess', load: () => import('../games/word-guess/index.js'), skill: 'words', ages: ['kids-older', 'adult', 'senior'] },
 ];
 
 export const readyGames = games.filter((game) => game.load);

@@ -187,6 +187,25 @@
       "how": ["Fill every empty square.", "Each row, column and box holds every number once.", "Stuck? Notes help you think, Hint shows one square."],
       "howYoung": ["Fill every empty square with a picture.", "Each row has every picture once.", "Each column and box too."]
     },
-    "word-guess": { "name": "Word guess" }
+    "word-guess": {
+      "name": "Word guess",
+      "title": "Word guess: find the hidden word",
+      "description": "Find the hidden word in six tries, with 4 to 6 letters. Marks show which letters are right. Free, no ads, no account.",
+      "board": "Your guesses",
+      "keyboard": "Letters",
+      "check": "Check",
+      "delete": "Delete",
+      "tries": "Try {n} of {total}",
+      "row": "Guess {n}: {word}. {marks}",
+      "typing": "Typing: {word}",
+      "marks": { "right": "right place", "elsewhere": "in the word, another place", "no": "not in the word" },
+      "short": "The word has {n} letters.",
+      "unknown": "{word} is not in the word list. Try another word.",
+      "won": "Found in {n} {n|try|tries}.",
+      "lostTitle": "Not this time",
+      "lost": "The word was {word}.",
+      "unreviewed": "This word list has not been checked by a native speaker yet.",
+      "how": ["Type a word and press ✓ to check it.", "● means the right letter in the right place. ○ means the letter is in the word, in another place.", "A crossed-out letter is not in the word. You have six tries."]
+    }
   }
 }

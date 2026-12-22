@@ -10,3 +10,6 @@ Shipped with the site:
 Build tools, not shipped: Vite (MIT), opentype.js (MIT, draws the word in the logo). `npm run licenses` checks every shipped package. All pictures and icons are our own drawings.
 
 The full license texts and a page in the app follow in Phase 6.
+
+## Word lists (Word guess)
+The word lists in `src/games/word-guess/words/` come from SCOWL, Sloleks 3.1, sjp.pl and FrequencyWords. They are data under CC BY-SA 4.0, CC BY 4.0 and the SCOWL license, not under the MIT license of the code. Credits, sources and changes: `src/games/word-guess/words/LICENSE.md`.

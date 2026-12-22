@@ -119,14 +119,14 @@ async function pages(openTab, base, lang, age) {
 
 /** One game: help, all difficulties (and every variant) to the end, the suggestion of a harder level, pause and restart. */
 async function gameRounds(openTab, base, lang, age, id) {
-  const { play, quickPauses } = await import(`./play/${id}.js`);
+  const { play, quickPauses, fixedRandom } = await import(`./play/${id}.js`);
   const { tab, note, check, finish, prefix } = await person(openTab, base, lang, age, id);
   await finish(async () => {
-    await tab.send('Page.navigate', { url: `${base}/robots.txt` });
-    await tab.until("location.pathname === '/robots.txt' && document.readyState === 'complete'");
+    await tab.send('Page.navigate', { url: `${base}/settings/` }); // any app page: it has its own icon, so the browser asks for no favicon.ico
+    await tab.until("document.readyState === 'complete'");
     await tab.run(`localStorage.setItem('bistra', '${JSON.stringify({ v: 1, active: 'p1', players: [{ id: 'p1', name: 'Žiga', avatar: 'star', age, games: {} }] })}')`);
-    await new Promise((done) => setTimeout(done, 300)); // the browser's own favicon request for robots.txt
     tab.events.length = 0; // only the game page counts from here
+    if (fixedRandom !== undefined) await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: `Math.random = () => ${fixedRandom};` });
     if (quickPauses) await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: 'const wait = setTimeout; window.setTimeout = (fn, ms, ...rest) => wait(fn, Math.min(ms ?? 0, 80), ...rest);' });
     await tab.send('Page.navigate', { url: `${base}${prefix}/games/${id}/` });
     await tab.until("document.querySelector('dialog[open] .how')", 'help on first play');

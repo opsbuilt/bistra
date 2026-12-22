@@ -187,6 +187,25 @@
       "how": ["Wypełnij wszystkie puste pola.", "W każdym wierszu, kolumnie i kwadracie każda liczba jest raz.", "Utknąłeś? Notatki pomagają myśleć, Podpowiedź pokazuje jedno pole."],
       "howYoung": ["Wypełnij każde puste pole obrazkiem.", "W każdym wierszu każdy obrazek jest raz.", "Tak samo w każdej kolumnie i kwadracie."]
     },
-    "word-guess": { "name": "Odgadnij słowo" }
+    "word-guess": {
+      "name": "Odgadnij słowo",
+      "title": "Zgadnij słowo: znajdź ukryte słowo",
+      "description": "Znajdź ukryte słowo z 4 do 6 liter w sześciu próbach. Znaczki pokazują, które litery są dobre. Za darmo, bez reklam i bez konta.",
+      "board": "Twoje próby",
+      "keyboard": "Litery",
+      "check": "Sprawdź",
+      "delete": "Usuń",
+      "tries": "Próba {n} z {total}",
+      "row": "Próba {n}: {word}. {marks}",
+      "typing": "Wpisujesz: {word}",
+      "marks": { "right": "na dobrym miejscu", "elsewhere": "w słowie, na innym miejscu", "no": "nie ma w słowie" },
+      "short": "Słowo ma {n} {n|literę|litery|liter}.",
+      "unknown": "Słowa {word} nie ma na liście. Spróbuj innego.",
+      "won": "Znalezione w {n} {n|próbie|próbach|próbach}.",
+      "lostTitle": "Tym razem nie",
+      "lost": "Szukane słowo to {word}.",
+      "unreviewed": "Tej listy słów nie sprawdził jeszcze rodzimy użytkownik języka.",
+      "how": ["Wpisz słowo i sprawdź je przyciskiem ✓.", "● to dobra litera na dobrym miejscu. ○ to litera, która jest w słowie, ale na innym miejscu.", "Skreślonej litery nie ma w słowie. Masz sześć prób."]
+    }
   }
 }

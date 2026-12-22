@@ -187,6 +187,25 @@
       "how": ["Izpolnite vsa prazna polja.", "V vsaki vrstici, stolpcu in okvirju je vsako število enkrat.", "Ste obtičali? Beležke pomagajo pri razmisleku, Namig pokaže eno polje."],
       "howYoung": ["Vsako prazno polje zapolni s sličico.", "V vsaki vrstici je vsaka sličica enkrat.", "Prav tako v vsakem stolpcu in okvirju."]
     },
-    "word-guess": { "name": "Ugani besedo" }
+    "word-guess": {
+      "name": "Ugani besedo",
+      "title": "Ugani besedo: poiščite skrito besedo",
+      "description": "Poiščite skrito besedo s 4 do 6 črkami v šestih poskusih. Oznake pokažejo, katere črke so prave. Brezplačno, brez oglasov in računa.",
+      "board": "Vaši poskusi",
+      "keyboard": "Črke",
+      "check": "Preveri",
+      "delete": "Briši",
+      "tries": "Poskus {n} od {total}",
+      "row": "Poskus {n}: {word}. {marks}",
+      "typing": "Vnos: {word}",
+      "marks": { "right": "na pravem mestu", "elsewhere": "v besedi, na drugem mestu", "no": "ni v besedi" },
+      "short": "Beseda ima {n} {n|črko|črki|črke|črk}.",
+      "unknown": "Besede {word} ni na seznamu. Poskusite z drugo.",
+      "won": "Najdeno v {n} {n|poskusu|poskusih|poskusih|poskusih}.",
+      "lostTitle": "Tokrat ne",
+      "lost": "Iskana beseda je bila {word}.",
+      "unreviewed": "Seznama besed še ni pregledal naravni govorec.",
+      "how": ["Vpišite besedo in jo preverite s ✓.", "● pomeni pravo črko na pravem mestu. ○ pomeni, da je črka v besedi, a na drugem mestu.", "Prečrtane črke ni v besedi. Imate šest poskusov."]
+    }
   }
 }

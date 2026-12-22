@@ -45,7 +45,7 @@ if (isMainThread) {
     const key = keys[round % keys.length];
     const [size, tier] = key.split('-').map(Number);
     const level = tier === 3 ? 'expert' : 'hard';
-    const sudoku = createSudoku({ size, level, random, budget: 2000, fresh: true });
+    const sudoku = createSudoku({ size, level, random, attempts: 40, fresh: true });
     if (sudoku.tier === tier) parentPort.postMessage({ key, puzzle: sudoku.puzzle.join('') });
   }
 }

@@ -1,0 +1,24 @@
+.wg { display: grid; gap: 0.9rem; max-width: 30rem; margin-inline: auto; }
+.wg-rows { display: grid; gap: 6px; justify-content: center; }
+.wg-row { display: flex; gap: 6px; justify-content: center; }
+.wg-bead { position: relative; display: grid; place-items: center; width: clamp(2rem, min(12vw, 6.2dvh), 3rem); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--control-line); background: var(--card); font: 800 clamp(1.1rem, 6vw, 1.5rem)/1 var(--head); color: var(--text); }
+.wg-bead i { position: absolute; bottom: -3px; right: -3px; font: 900 0.85rem/1 var(--body); font-style: normal; }
+.wg-row.is-empty .wg-bead { border-style: dotted; border-color: var(--line); }
+.wg-row.is-current .wg-bead { border-color: var(--words); border-width: 3px; }
+.wg-row.is-unknown .wg-bead { border-color: var(--error); }
+@media (prefers-reduced-motion: no-preference) {
+  .wg-row.is-unknown { animation: wg-no 0.3s; }
+  @keyframes wg-no { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+}
+.wg-bead.is-right, .wg-key.is-right { background: var(--words); border-color: var(--words); color: var(--on-primary); }
+.wg-bead.is-elsewhere, .wg-key.is-elsewhere { background: var(--card); border: 3px dashed var(--words); color: var(--text); }
+.wg-bead.is-no, .wg-key.is-no { background: transparent; border-color: var(--line); color: var(--text-soft); text-decoration: line-through; }
+.wg-bead.is-right i { color: var(--on-primary); }
+.wg-bead.is-elsewhere i { color: var(--words); }
+.wg-keys { position: sticky; bottom: 0; z-index: 1; display: grid; gap: 5px; padding-block: 6px; background: var(--bg); } /* stays on screen while the guesses scroll */
+.wg-keys__row { display: flex; gap: 4px; justify-content: center; }
+.wg-key { flex: 1 1 0; max-width: 3rem; min-width: 0; min-height: var(--tap); padding: 0; border: 2px solid var(--control-line); border-radius: 10px; background: var(--card); color: var(--text); font: 800 1.1rem/1 var(--head); }
+.wg-key--wide { flex-grow: 1.5; max-width: 4.5rem; font: 800 1.3rem/1 var(--body); }
+.wg-key--check { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.wg-note { margin: 0; text-align: center; color: var(--text-soft); font-size: 0.9rem; }
+@media (max-width: 22rem) { .wg-keys__row { gap: 3px; } .wg-keys { margin-inline: -10px; } }

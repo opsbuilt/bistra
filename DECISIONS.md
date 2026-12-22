@@ -30,5 +30,7 @@ Phase 3 choices by Claude, open to change:
 - Sliding puzzle: numbers or one of three own pictures. Ages 5-8 get a 3×3 picture mixed by 4 to 24 moves; Medium (others) by 40 moves; the rest fully mixed, always solvable.
 - Mental maths: 10 questions a round; 8 right wins, under 5 loses. Percentages only on Expert for adults and 65+.
 - Sudoku: difficulty = hardest technique needed (Easy/Medium singles, Hard locked candidates and pairs, Expert hidden pairs, triples, X-wing). Rare hard puzzles come from a checked bank of 380, reshuffled on each game. Clashes are shown to all; ages 5-8 also see wrong entries at once. A hint makes the round neither win nor loss.
+- Word guess: 6 tries; Easy 4 letters, Medium and Hard 5 (Hard less common words), Expert 6. Own look: round letter beads marked ● right place, ○ elsewhere, crossed out = not in the word. Unknown words do not use a try. Answers: common base forms only; SL/PL/RO show "not yet checked by a native speaker".
+- Word lists: English guesses from SCOWL's ready en_US large dictionary (SCOWL's newest lists need Python to build). Romanian guesses are only words in FrequencyWords that rospell knows, so no rospell data ships. Polish answers can include inflected forms until the sjp.pl base-form file is approved.
 
 The smaller gap-filling rules in `docs/PLAN-v1.md` (day change, streak, win and loss, kids' nudge) are Claude's proposals. The owner has not confirmed them one by one; confirm before Phase 4.
