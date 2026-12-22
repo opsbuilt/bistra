@@ -17,6 +17,8 @@ export function howArt() {
 
 export function start({ root, level, random, setInfo, announce, finish }) {
   const lang = getLocale();
+  // Keep this language's word lists for offline play (see src/sw-template.js).
+  navigator.serviceWorker?.ready.then((registration) => registration.active?.postMessage({ saveWords: lang }));
   const length = LENGTH[level];
   const upper = (text) => text.toLocaleUpperCase(lang);
   let game = null;

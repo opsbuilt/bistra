@@ -114,6 +114,9 @@
     "players": "Jucători",
     "age": "Grupa de vârstă",
     "stored": "Totul este salvat doar pe acest dispozitiv.",
+    "offline": "Fără internet și pe ecranul de pornire",
+    "offlineText": "După prima vizită, Bistra merge și fără internet. O poți adăuga pe ecranul de pornire ca pe o aplicație, din meniul browserului.",
+    "iphone": "Pe iPhone și iPad, Safari poate șterge progresul salvat după aproximativ 7 zile fără vizită. Adăugarea Bistra pe ecranul de pornire (Partajează, apoi Adaugă pe ecranul principal) ajută la păstrarea lui.",
     "save": "Salvează",
     "cancel": "Anulează"
   },

@@ -1,7 +1,7 @@
 // Shared by every page: player button in the header, saved language, theme that follows the device.
 import { el } from './dom.js';
 import { picture } from './pictures.js';
-import { t, localPath } from './i18n.js';
+import { t, localPath, getLocale } from './i18n.js';
 import { store } from './store.js';
 
 const dark = window.matchMedia('(prefers-color-scheme: dark)');
@@ -36,3 +36,15 @@ document.addEventListener('click', (event) => {
 });
 
 refreshPage();
+
+// Offline and install: production only (in development it would serve old files while editing).
+// English and the shared files are saved at once; another language when it is used.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register('/sw.js')
+      .then(() => navigator.serviceWorker.ready)
+      .then((registration) => getLocale() !== 'en' && registration.active?.postMessage({ saveLanguage: getLocale() }))
+      .catch(() => {}); // the site works without it
+  });
+}

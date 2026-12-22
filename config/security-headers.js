@@ -30,5 +30,5 @@ export const HEADERS = {
 /** Cloudflare _headers file. */
 export function headersFile() {
   const lines = ['/*', ...Object.entries(HEADERS).map(([name, value]) => `  ${name}: ${value}`)];
-  return [...lines, '', '/assets/*', '  Cache-Control: public, max-age=31536000, immutable', ''].join('\n');
+  return [...lines, '', '/assets/*', '  Cache-Control: public, max-age=31536000, immutable', '', '/sw.js', '  Cache-Control: no-cache', ''].join('\n');
 }

@@ -66,6 +66,9 @@ function render() {
       el('ul', {}, players.map((item) => playerCard(item, active))),
       players.length < MAX_PLAYERS && el('a', { class: 'btn', href: `${localPath('/')}#add` }, t('player.add')),
       el('p', { class: 'soft' }, t('settings.stored'))),
+    el('section', { class: 'card' }, el('h2', {}, t('settings.offline')),
+      el('p', {}, t('settings.offlineText')),
+      el('p', {}, t('settings.iphone'))),
   );
 }
 

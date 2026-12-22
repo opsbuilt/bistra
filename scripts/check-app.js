@@ -1,13 +1,14 @@
 // Uses the built app like a person would, in every language × age group. Every state is measured on a small phone,
 // a phone and a desktop: nothing wider than the screen, no cut-off or broken words, touch targets big enough, every control named.
 //   node scripts/check-app.js                      everything: first run, home, settings, players, and every game
-//   node scripts/check-app.js --only sudoku,pages  only these parts (game ids, "pages", "extras")
+//   node scripts/check-app.js --only sudoku,pages  only these parts (game ids, "pages", "extras", "offline")
 //   --shots <folder>                               also saves screenshots
 // How each game is played: scripts/play/<id>.js.
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
-import { withBrowser, problemsIn } from './browser.js';
+import { withBrowser, problemsIn, root } from './browser.js';
+import { preview } from 'vite';
 import { languages } from '../src/i18n/languages.js';
 import { AGES } from '../src/core/store.js';
 import { LEVELS } from '../src/core/adapt.js';
@@ -286,10 +287,66 @@ async function extras(openTab, base) {
   await tab.close();
 }
 
+/** After one visit the app works without internet: home, settings, a daily, Word guess and a second language.
+ * Uses its own copy of the site and then stops it, so the site is really gone (the browser's offline switch misses the service worker). */
+async function offline(openTab) {
+  const port = Number(option('--port') ?? 4180) + 50;
+  const server = await preview({ root, preview: { host: '127.0.0.1', port, strictPort: true, open: false }, logLevel: 'silent' });
+  const base = `http://127.0.0.1:${port}`;
+  const tab = await openTab();
+  const open = async (path, ready) => {
+    await tab.send('Page.navigate', { url: 'about:blank' });
+    await tab.send('Page.navigate', { url: base + path });
+    await tab.until(ready, path);
+  };
+  // Every file of a list, fully saved (its content readable), as named in the built service worker.
+  const worker = readFileSync(join(root, 'dist', 'sw.js'), 'utf8');
+  const list = (name) => JSON.parse(worker.match(new RegExp(`const ${name} = ([[{][\\s\\S]*?\\n[\\]}]);`))[1]);
+  const allSaved = (files) => `Promise.all(${JSON.stringify(files)}.map((f) => caches.match(f, { ignoreVary: true }).then((r) => r && r.text().then(() => true)))).then((all) => all.every(Boolean))`;
+  try {
+    await open('/', "document.querySelector('.setup form')");
+    await tab.run("document.querySelector('.setup form').requestSubmit()");
+    await tab.until("document.querySelectorAll('.age-btn').length");
+    await tab.run("document.querySelectorAll('.age-btn')[2].click(); document.querySelector('.setup form').requestSubmit()");
+    await tab.until("document.querySelector('.today-list')");
+    await tab.until('navigator.serviceWorker.ready.then(() => Boolean(navigator.serviceWorker.controller))', 'service worker');
+    await tab.until(allSaved(list('PRECACHE')), 'shared files saved');
+    await open('/games/word-guess/?daily', "document.querySelector('.wg-key')");
+    await tab.until(allSaved(list('WORDS').en), 'English word lists saved');
+    await open('/sl/', "document.querySelector('.today-list')");
+    await tab.until(allSaved(list('LANGUAGES').sl), 'Slovenian saved');
+    await tab.send('Page.navigate', { url: 'about:blank' });
+    server.httpServer.closeAllConnections?.();
+    await server.close();
+    tab.events.splice(0);
+    await tab.send('Page.navigate', { url: base + '/' });
+    await tab.until("document.readyState === 'complete'");
+    if (await tab.run("fetch('/robots.txt').then(() => true, () => false)")) problems.push('offline: the site is still reachable');
+    for (const [path, ready] of [['/', "document.querySelector('.today-list')"], ['/settings/', "document.querySelector('select')"],
+      ['/games/sudoku/?daily', "document.querySelector('.sudoku__value')"], ['/games/word-guess/', "document.querySelector('.wg-key') && document.querySelector('.game__board').childElementCount && !document.querySelector('.game__board [aria-busy=true]')"],
+      ['/sl/games/memory-pairs/?daily', "document.querySelector('.memory-card') && document.documentElement.lang === 'sl'"]]) {
+      try {
+        await open(path, ready);
+      } catch {
+        const seen = await tab.run("JSON.stringify({ at: location.pathname, lang: document.documentElement.lang, text: document.body?.innerText.slice(0, 80) })").catch(() => '?');
+        problems.push(`offline: ${path} does not open without internet (${seen})`);
+      }
+    }
+    // The browser also tries the network for some files before the service worker answers, and logs that as failed;
+    // a file that is really missing shows up above as a page that does not open.
+    problems.push(...problemsIn(tab.events, base).filter((text) => !/ERR_FAILED|ERR_CONNECTION_REFUSED/.test(text)).map((text) => `offline: ${text}`));
+  } catch (error) {
+    problems.push(`offline: stopped, ${error.message.split('\n')[0]}`);
+  }
+  await tab.close();
+  await server.close().catch(() => {});
+}
+
 const started = Date.now();
 await withBrowser(Number(option('--port') ?? 4180), async ({ base, openTab }) => {
   const queue = [];
   if (wanted('extras')) queue.push(() => extras(openTab, base));
+  if (wanted('offline')) queue.push(() => offline(openTab));
   for (const { code } of languages) for (const age of AGES) {
     if (wanted('pages')) queue.push(() => pages(openTab, base, code, age));
     for (const { id, ages } of readyGames) {

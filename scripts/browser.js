@@ -60,7 +60,7 @@ export async function withBrowser(port, work) {
       };
       const until = async (condition, what = condition) => {
         for (let i = 0; i < 400; i++) {
-          if (await run(`Boolean(${condition})`).catch(() => false)) return;
+          if (await run(`(async () => Boolean(await (${condition})))()`).catch(() => false)) return; // conditions may be promises
           await sleep(25);
         }
         throw new Error(`Waited 10 s for: ${what}`);
@@ -97,7 +97,7 @@ export function problemsIn(events, base) {
     if (method === 'Network.responseReceived' && p.response.status >= 400) problems.push(`HTTP ${p.response.status} for ${p.response.url}`);
     if (method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(p.type)) problems.push(`console: ${p.args.map((a) => a.value ?? a.description).join(' ')}`);
     if (method === 'Runtime.exceptionThrown') problems.push(`error: ${p.exceptionDetails.exception?.description ?? p.exceptionDetails.text}`);
-    if (method === 'Log.entryAdded' && p.entry.level === 'error') problems.push(p.entry.text);
+    if (method === 'Log.entryAdded' && p.entry.level === 'error') problems.push(p.entry.url ? `${p.entry.text} (${p.entry.url})` : p.entry.text);
   }
   return problems;
 }

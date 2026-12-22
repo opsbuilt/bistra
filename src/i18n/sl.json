@@ -114,6 +114,9 @@
     "players": "Igralci",
     "age": "Starostna skupina",
     "stored": "Vse je shranjeno samo v tej napravi.",
+    "offline": "Brez interneta in na domačem zaslonu",
+    "offlineText": "Po prvem obisku Bistra deluje tudi brez interneta. Kot aplikacijo jo lahko dodate na domači zaslon v meniju brskalnika.",
+    "iphone": "Na iPhonu in iPadu lahko Safari izbriše shranjen napredek po približno 7 dneh brez obiska. Če Bistro dodate na domači zaslon (Deli, nato Dodaj na začetni zaslon), ta ostane.",
     "save": "Shrani",
     "cancel": "Prekliči"
   },

@@ -34,6 +34,7 @@ function page(lang, { path, title, description, script, content, body = '', inde
     <meta name="theme-color" content="#1E2A5A" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="${lang === 'en' ? '/manifest.webmanifest' : `/manifest-${lang}.webmanifest`}" />
     <script src="/init.js"></script>
     ${font('nunito', 800)}
     ${font('atkinson-hyperlegible-next', 400)}
@@ -107,4 +108,20 @@ const urls = codes.flatMap((code) => indexed.map((path) => `  <url><loc>${SITE_U
 writeFileSync(join(root, 'public', 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 writeFileSync(join(root, 'public', 'robots.txt'), `User-agent: *\nAllow: /\n${LIVE ? `\nSitemap: ${SITE_URL}/sitemap.xml\n` : ''}`);
 writeFileSync(join(root, 'public', '_headers'), headersFile());
+
+// Install details, one per language (the name on the home screen, start page in that language).
+for (const code of codes) {
+  setLanguage(code, JSON.parse(readFileSync(join(root, 'src', 'i18n', `${code}.json`), 'utf8')));
+  const manifest = {
+    name: 'Bistra', short_name: 'Bistra', description: t('site.lead'), lang: code,
+    start_url: localPath('/', code), scope: '/', display: 'standalone',
+    background_color: '#FAF7F0', theme_color: '#FAF7F0',
+    icons: [
+      { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    ],
+  };
+  writeFileSync(join(root, 'public', code === 'en' ? 'manifest.webmanifest' : `manifest-${code}.webmanifest`), JSON.stringify(manifest, null, 2) + '\n');
+}
 console.log(`Pages written: ${codes.length} languages × ${3 + readyGames.length} pages.`);

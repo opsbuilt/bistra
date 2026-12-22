@@ -114,6 +114,9 @@
     "players": "Gracze",
     "age": "Grupa wiekowa",
     "stored": "Wszystko jest zapisane tylko na tym urządzeniu.",
+    "offline": "Bez internetu i na ekranie głównym",
+    "offlineText": "Po pierwszej wizycie Bistra działa też bez internetu. Możesz ją dodać do ekranu głównego jak aplikację, z menu przeglądarki.",
+    "iphone": "Na iPhonie i iPadzie Safari może usunąć zapisane postępy po około 7 dniach bez wizyty. Dodanie Bistry do ekranu głównego (Udostępnij, potem Do ekranu początkowego) pomaga je zachować.",
     "save": "Zapisz",
     "cancel": "Anuluj"
   },

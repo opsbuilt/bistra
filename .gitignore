@@ -21,3 +21,4 @@ Thumbs.db
 /public/_headers
 /public/robots.txt
 /public/sitemap.xml
+/public/manifest*.webmanifest
