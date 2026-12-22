@@ -120,6 +120,10 @@ export function start({ root, age, level, random, setInfo, announce, finish }) {
 
   return {
     inProgress: () => game.at > 0 && !game.done,
+    giveUp() {
+      waiting = true;
+      game.at = total;
+    },
     destroy() {
       timers.forEach(clearTimeout);
       document.removeEventListener('keydown', onKey);

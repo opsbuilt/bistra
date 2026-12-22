@@ -23,6 +23,7 @@ export function start({ root, level, random, setInfo, announce, finish }) {
   let typed = '';
   let closing = 0;
   let gone = false;
+  let ended = false; // given up
 
   const rows = el('div', { class: 'wg-rows', role: 'list', 'aria-label': t(`${ID}.board`) });
   const keyboard = el('div', { class: 'wg-keys', role: 'group', 'aria-label': t(`${ID}.keyboard`), 'data-dense': 28 });
@@ -63,19 +64,19 @@ export function start({ root, level, random, setInfo, announce, finish }) {
   }
 
   function type(letter) {
-    if (!game || game.over || [...typed].length >= length) return;
+    if (!game || ended || game.over || [...typed].length >= length) return;
     typed += letter;
     draw();
   }
 
   function back() {
-    if (!game || game.over) return;
+    if (!game || ended || game.over) return;
     typed = [...typed].slice(0, -1).join('');
     draw();
   }
 
   function submit() {
-    if (!game || game.over) return;
+    if (!game || ended || game.over) return;
     const result = game.guess(typed);
     if (result === 'short') return announce(t(`${ID}.short`, { n: length }));
     if (result === 'unknown') {
@@ -119,6 +120,11 @@ export function start({ root, level, random, setInfo, announce, finish }) {
 
   return {
     inProgress: () => Boolean(game && game.rows.length && !game.over),
+    giveUp() {
+      if (!game) return null;
+      ended = true;
+      return { text: t(`${ID}.lost`, { word: upper(game.answer) }) };
+    },
     destroy() {
       gone = true;
       clearTimeout(closing);

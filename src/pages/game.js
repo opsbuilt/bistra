@@ -59,7 +59,8 @@ document.getElementById('app').replaceChildren(
   board,
   el('div', { class: 'game__controls' },
     el('button', { type: 'button', class: 'btn', onClick: pause }, icon('pause'), t('game.pause')),
-    el('button', { type: 'button', class: 'btn', onClick: () => confirmLeave(newRound) }, t('game.restart'))),
+    el('button', { type: 'button', class: 'btn', onClick: () => confirmLeave(newRound) }, t('game.restart')),
+    el('button', { type: 'button', class: 'btn', onClick: giveUp }, t('game.giveUp'))),
   live,
 );
 
@@ -83,6 +84,7 @@ function hold(options, cover = false) {
 
 function newRound() {
   round?.destroy();
+  board.inert = false;
   levelSelect.value = level;
   elapsed = 0;
   since = null;
@@ -124,6 +126,29 @@ function changeVariant(next) {
     store.updateGame(game.id, { variant, wins: 0, losses: 0 });
     newRound();
   }, () => (variantSelect.value = variant));
+}
+
+/** giveUp() in a game returns nothing, or { text, board: true if the answer is now on the board }.
+ * Ends the round as not solved (a loss for the difficulty suggestion; a daily still counts as done). The game may show the answer. */
+function giveUp() {
+  if (document.querySelector('dialog[open]')) return;
+  hold({
+    title: t('game.giveUpTitle'),
+    body: el('p', {}, t('game.giveUpText')),
+    actions: [{ label: t('game.keepPlaying'), primary: true }, {
+      label: t('game.giveUp'),
+      run: () => {
+        // The game may show the answer: on the board (shown for a moment before the result) or as a sentence.
+        const answer = round.giveUp?.() ?? null;
+        board.inert = true; // nothing more to do on this board
+        const end = () => finish({ result: 'loss', title: t(answer ? 'game.answerTitle' : 'game.roundOver'), text: answer?.text ?? t('game.gaveUp'), best: null });
+        if (answer?.board) {
+          live.textContent = answer.text;
+          setTimeout(end, 1500);
+        } else end();
+      },
+    }],
+  });
 }
 
 function pause() {

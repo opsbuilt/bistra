@@ -179,6 +179,16 @@ async function gameRounds(openTab, base, lang, age, id) {
     await noDialog();
     await tab.run("document.querySelectorAll('.game__controls button')[1].click()");
     if (await tab.run("Boolean(document.querySelector('dialog'))")) note('restart', ['asked although nothing was played']);
+    // Give up: asks first, then ends the round with the answer and locks the board.
+    await tab.until("!document.querySelector('.game__board [aria-busy=true]')", 'board');
+    await tab.run("document.querySelectorAll('.game__controls button')[2].click()");
+    await tab.until("document.querySelector('dialog[open]')", 'give up question');
+    await check('give up');
+    await tab.run("[...document.querySelectorAll('dialog button')].at(-1).click()");
+    await tab.until("document.querySelector('dialog[open]') && document.querySelector('.game__board').inert", 'answer after giving up');
+    await check('gave up');
+    await tab.run("document.querySelector('dialog .btn--primary').click()");
+    await tab.until("!document.querySelector('dialog') && !document.querySelector('.game__board').inert", 'new round after giving up');
     // Daily puzzle: fixed level, played once; the result offers free play; a second visit shows "done".
     const day = dayKey();
     await tab.send('Page.navigate', { url: `${base}${prefix}/games/${id}/?daily` });

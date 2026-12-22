@@ -2,7 +2,7 @@
 import './style.css';
 import { el, svg } from '../../core/dom.js';
 import { t } from '../../core/i18n.js';
-import { createPuzzle, SlidingGame, rate } from './logic.js';
+import { createPuzzle, SlidingGame, rate, solvedTiles } from './logic.js';
 import { SCENES } from './scenes.js';
 
 const ID = 'games.sliding-puzzle';
@@ -71,6 +71,11 @@ export function start({ root, age, level, variant, random, setInfo, announce, fi
 
   return {
     inProgress: () => game.moves > 0 && !game.won,
+    giveUp() {
+      game.tiles = solvedTiles(side);
+      draw();
+      return { text: t('game.answerShown'), board: true };
+    },
     destroy: () => clearTimeout(closing),
   };
 }

@@ -70,6 +70,12 @@ export function start({ root, age, level, random, setInfo, announce, finish }) {
 
   return {
     inProgress: () => !game.won && (game.moves > 0 || game.up.length > 0),
+    giveUp() {
+      clearTimeout(timer);
+      game.keys.forEach((_, i) => game.found.add(i));
+      cards.forEach((_, i) => draw(i));
+      return { text: t('game.answerShown'), board: true };
+    },
     destroy() {
       clearTimeout(timer);
       clearTimeout(closing);
