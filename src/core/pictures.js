@@ -82,6 +82,7 @@ const ICONS = {
   pause: 'M9 6v12M15 6v12',
   settings: 'M4 7h9M17 7h3M15 4.500v5M4 17h3M11 17h9M9 14.500v5',
   sound: 'M4 10v4h4l5 4V6L8 10zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11',
+  stats: 'M5 20v-8M12 20V5M19 20v-11M3 20h18',
 };
 
 export const icon = (id) => svg('0 0 24 24', [['path', { d: ICONS[id] }]], 'icon');

@@ -41,7 +41,31 @@
     "removeText": "This player's settings and personal bests will be deleted from this device. This can't be undone.",
     "playing": "Playing now"
   },
-  "home": { "hello": "Hello, {name}", "soon": "Soon", "games": "Games" },
+  "home": {
+    "hello": "Hello, {name}",
+    "soon": "Soon",
+    "games": "Games",
+    "today": "Today",
+    "allGames": "All games",
+    "done": "Done for today",
+    "dailyCount": "{n} of {total} daily puzzles done today",
+    "streakNone": "Finish any daily puzzle to start a streak.",
+    "streakSafe": "Today's done. See you tomorrow.",
+    "streakKeep": "Finish one daily puzzle today to keep it going."
+  },
+  "stats": {
+    "title": "Your stats",
+    "heading": "Stats for {name}",
+    "back": "Home",
+    "current": "Days in a row now",
+    "longest": "Longest run of days",
+    "days": "Days with a daily puzzle",
+    "perGame": "Rounds per game",
+    "game": "Game",
+    "played": "Played",
+    "won": "Solved",
+    "note": "Saved only on this device."
+  },
   "skills": { "memory": "Memory", "attention": "Attention", "spatial": "Spatial", "maths": "Maths", "logic": "Logic", "words": "Words" },
   "levels": { "easy": "Easy", "medium": "Medium", "hard": "Hard", "expert": "Expert" },
   "game": {

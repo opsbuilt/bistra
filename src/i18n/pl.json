@@ -41,7 +41,31 @@
     "removeText": "Ustawienia i rekordy tego gracza zostaną usunięte z tego urządzenia. Tego nie da się cofnąć.",
     "playing": "Teraz gra"
   },
-  "home": { "hello": "Cześć, {name}", "soon": "Wkrótce", "games": "Gry" },
+  "home": {
+    "hello": "Cześć, {name}",
+    "soon": "Wkrótce",
+    "games": "Gry",
+    "today": "Dzisiaj",
+    "allGames": "Wszystkie gry",
+    "done": "Na dziś zrobione",
+    "dailyCount": "Dzisiejsze zagadki dnia: {n} z {total}",
+    "streakNone": "Rozwiąż dowolną zagadkę dnia, aby zacząć serię.",
+    "streakSafe": "Na dziś zrobione. Do jutra.",
+    "streakKeep": "Rozwiąż dziś jedną zagadkę dnia, aby utrzymać serię."
+  },
+  "stats": {
+    "title": "Twoje statystyki",
+    "heading": "Statystyki: {name}",
+    "back": "Start",
+    "current": "Dni z rzędu teraz",
+    "longest": "Najdłuższa seria dni",
+    "days": "Dni z zagadką dnia",
+    "perGame": "Rundy w każdej grze",
+    "game": "Gra",
+    "played": "Zagrane",
+    "won": "Rozwiązane",
+    "note": "Zapisane tylko na tym urządzeniu."
+  },
   "skills": { "memory": "Pamięć", "attention": "Uwaga", "spatial": "Przestrzeń", "maths": "Liczenie", "logic": "Logika", "words": "Słowa" },
   "levels": { "easy": "Łatwy", "medium": "Średni", "hard": "Trudny", "expert": "Ekspert" },
   "game": {

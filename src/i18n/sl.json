@@ -41,7 +41,31 @@
     "removeText": "Nastavitve in osebni rekordi tega igralca bodo izbrisani iz te naprave. Tega ni mogoče razveljaviti.",
     "playing": "Zdaj igra"
   },
-  "home": { "hello": "Pozdravljeni, {name}", "soon": "Kmalu", "games": "Igre" },
+  "home": {
+    "hello": "Pozdravljeni, {name}",
+    "soon": "Kmalu",
+    "games": "Igre",
+    "today": "Danes",
+    "allGames": "Vse igre",
+    "done": "Za danes rešeno",
+    "dailyCount": "Danes rešenih ugank dneva: {n} od {total}",
+    "streakNone": "Rešite katero koli uganko dneva in začnite niz.",
+    "streakSafe": "Za danes je narejeno. Se vidimo jutri.",
+    "streakKeep": "Danes rešite eno uganko dneva, da niz ostane."
+  },
+  "stats": {
+    "title": "Vaša statistika",
+    "heading": "Statistika: {name}",
+    "back": "Domov",
+    "current": "Zaporednih dni zdaj",
+    "longest": "Najdaljši niz dni",
+    "days": "Dni z uganko dneva",
+    "perGame": "Igre po vrstah",
+    "game": "Igra",
+    "played": "Odigrano",
+    "won": "Rešeno",
+    "note": "Shranjeno samo na tej napravi."
+  },
   "skills": { "memory": "Spomin", "attention": "Pozornost", "spatial": "Prostor", "maths": "Računanje", "logic": "Logika", "words": "Besede" },
   "levels": { "easy": "Lahko", "medium": "Srednje", "hard": "Težko", "expert": "Mojstrsko" },
   "game": {

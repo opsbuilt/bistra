@@ -85,6 +85,26 @@ a.game-card:hover { border-color: var(--text); }
 [data-skill='memory'] { color: var(--memory); } [data-skill='attention'] { color: var(--attention); } [data-skill='spatial'] { color: var(--spatial); }
 [data-skill='maths'] { color: var(--maths); } [data-skill='logic'] { color: var(--logic); } [data-skill='words'] { color: var(--words); }
 .page-title { margin-top: 0.75rem; }
+/* Today screen */
+.streak { display: flex; align-items: center; gap: 0.9rem; }
+.streak__icon .picture { width: 3rem; height: 3rem; }
+.streak__text { display: grid; gap: 0.15rem; }
+.streak__number { font: 800 1.35rem/1.2 var(--head); }
+.today-list { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); margin-bottom: 1.5rem; }
+.today-card { border: 2px solid var(--spark); }
+.today-card.is-done { border-color: var(--success); }
+.today-card__tick { margin-left: auto; color: var(--success); font: 900 1.6rem/1 var(--head); }
+.home-links { margin-top: 1.5rem; }
+/* Stats */
+.back-link { margin-top: 0.5rem; }
+.stats-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.stat { display: grid; gap: 0.2rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--card); }
+.stat__value { font: 800 2rem/1 var(--head); }
+.table-wrap { overflow-x: auto; }
+.stats-table { width: 100%; border-collapse: collapse; }
+.stats-table th, .stats-table td { padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--line); text-align: right; }
+.stats-table th[scope='row'], .stats-table thead th:first-child { text-align: left; }
+.stats-table tbody tr:last-child > * { border-bottom: 0; }
 
 /* First run */
 .setup { max-width: 28rem; margin: 0.5rem auto 0; }

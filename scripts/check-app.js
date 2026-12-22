@@ -109,7 +109,11 @@ async function pages(openTab, base, lang, age) {
     if (!(await tab.run("document.querySelector('h1').textContent")).includes('<b>Žiga</b>')) note('home', ['name is not shown as plain text']);
     const listed = await tab.run("document.querySelectorAll('.game-list li').length");
     if (listed !== gamesFor(age).length) note('home', [`${listed} games listed`]);
+    if ((await tab.run("document.querySelectorAll('.today-list li').length")) !== 3) note('today', ['not three daily puzzles']);
     await check('home');
+    await tab.send('Page.navigate', { url: `${base}${prefix}/#stats` });
+    await tab.until("document.querySelector('.stats-table')", 'stats');
+    await check('stats');
     await tab.send('Page.navigate', { url: `${base}${prefix}/settings/` });
     await tab.until("document.querySelector('#app .card')");
     await check('settings');
@@ -202,6 +206,11 @@ async function gameRounds(openTab, base, lang, age, id) {
     await tab.send('Page.navigate', { url: `${base}${prefix}/games/${id}/?daily` });
     await tab.until("document.querySelector('.daily-done')", 'daily done card');
     await check('daily done');
+    // Home now shows a streak of one day.
+    await tab.send('Page.navigate', { url: `${base}${prefix}/` });
+    await tab.until("document.querySelector('.streak')", 'today screen');
+    if (!(await tab.run("Boolean(document.querySelector('.streak__number'))"))) note('today', ['no streak after a daily']);
+    await check('home after daily');
   });
 }
 

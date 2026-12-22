@@ -41,7 +41,31 @@
     "removeText": "Setările și recordurile acestui jucător vor fi șterse de pe acest dispozitiv. Acțiunea nu poate fi anulată.",
     "playing": "Joacă acum"
   },
-  "home": { "hello": "Salut, {name}", "soon": "În curând", "games": "Jocuri" },
+  "home": {
+    "hello": "Salut, {name}",
+    "soon": "În curând",
+    "games": "Jocuri",
+    "today": "Azi",
+    "allGames": "Toate jocurile",
+    "done": "Gata pentru azi",
+    "dailyCount": "Puzzle-uri ale zilei rezolvate azi: {n} din {total}",
+    "streakNone": "Rezolvă orice puzzle al zilei ca să începi o serie.",
+    "streakSafe": "Gata pentru azi. Ne vedem mâine.",
+    "streakKeep": "Rezolvă azi un puzzle al zilei ca să păstrezi seria."
+  },
+  "stats": {
+    "title": "Statisticile tale",
+    "heading": "Statistici: {name}",
+    "back": "Acasă",
+    "current": "Zile la rând acum",
+    "longest": "Cea mai lungă serie de zile",
+    "days": "Zile cu puzzle-ul zilei",
+    "perGame": "Runde pe joc",
+    "game": "Joc",
+    "played": "Jucate",
+    "won": "Rezolvate",
+    "note": "Salvate doar pe acest dispozitiv."
+  },
   "skills": { "memory": "Memorie", "attention": "Atenție", "spatial": "Spațiu", "maths": "Calcul", "logic": "Logică", "words": "Cuvinte" },
   "levels": { "easy": "Ușor", "medium": "Mediu", "hard": "Greu", "expert": "Expert" },
   "game": {
