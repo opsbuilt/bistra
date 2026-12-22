@@ -1,7 +1,7 @@
 // Uses the built app like a person would, in every language × age group. Every state is measured on a small phone,
 // a phone and a desktop: nothing wider than the screen, no cut-off or broken words, touch targets big enough, every control named.
 //   node scripts/check-app.js                      everything: first run, home, settings, players, and every game
-//   node scripts/check-app.js --only sudoku,pages  only these parts (game ids, "pages", "extras", "offline")
+//   node scripts/check-app.js --only sudoku,pages  only these parts (game ids, "pages", "extras", "offline", "keyboard")
 //   --shots <folder>                               also saves screenshots
 // How each game is played: scripts/play/<id>.js.
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
@@ -63,6 +63,63 @@ function audit(tap, screenWidth) {
     }
   }
   if (document.querySelectorAll('h1').length !== 1) found.push('needs exactly one h1');
+  // Headings go down one level at a time (dialogs start again at h2).
+  let level = 1;
+  for (const heading of scope.querySelectorAll('h1, h2, h3, h4')) {
+    if (!heading.checkVisibility()) continue;
+    const next = Number(heading.localName[1]);
+    if (next > level + 1) found.push(`heading "${heading.textContent.trim().slice(0, 30)}" skips a level (h${level} to h${next})`);
+    level = next;
+  }
+  // Pictures: an img needs alt; an svg is hidden from screen readers or has a name.
+  for (const image of scope.querySelectorAll('img:not([alt])')) found.push(`image without alt: ${image.src}`);
+  for (const picture of scope.querySelectorAll('svg')) {
+    if (picture.closest('[aria-hidden=true]') || picture.getAttribute('role') === 'img' && picture.getAttribute('aria-label')) continue;
+    found.push(`picture not hidden from screen readers and without a name (in ${picture.parentElement?.className || picture.parentElement?.localName})`);
+  }
+  // Anything that looks clickable is a real control the keyboard can reach.
+  for (const node of scope.querySelectorAll('*')) {
+    if (getComputedStyle(node).cursor !== 'pointer' || node.closest('a, button, label, select, input, summary') || node.closest('[tabindex]:not(main)')) continue;
+    if (!node.checkVisibility()) continue;
+    found.push(`<${node.localName} class="${node.className}"> looks clickable but the keyboard cannot reach it`);
+  }
+  // Reduced motion (the check always asks for it): nothing moves for longer than a blink.
+  for (const animation of document.getAnimations()) {
+    const timing = animation.effect?.getComputedTiming();
+    if (animation.playState === 'running' && timing && (timing.iterations === Infinity || timing.activeDuration > 250)) found.push(`moves although reduced motion is on: ${animation.animationName ?? animation.transitionProperty ?? 'animation'} on ${animation.effect.target?.className}`);
+  }
+  // Contrast of every visible text against the background it sits on: 4.5:1, or 3:1 for large text.
+  // rgb(0 0 0 / a) or, for mixed colours, color(srgb 0-1 0-1 0-1 / a).
+  const parse = (color) => {
+    const [r = 0, g = 0, b = 0, alpha = 1] = color.match(/[\d.]+/g)?.map(Number) ?? [];
+    return color.startsWith('color(srgb') ? [r * 255, g * 255, b * 255, alpha] : [r, g, b, alpha];
+  };
+  const luminance = ([r, g, b]) => [r, g, b].map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const behind = (node) => {
+    for (let at = node; at; at = at.parentElement) {
+      const style = getComputedStyle(at);
+      if (style.backgroundImage !== 'none') return null; // a picture or gradient: judged by eye
+      const color = parse(style.backgroundColor);
+      if ((color[3] ?? 1) > 0.9) return color;
+    }
+    return parse(getComputedStyle(document.body).backgroundColor);
+  };
+  const checked = new Set();
+  const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+  for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+    const node = text.parentElement;
+    if (!text.data.trim() || checked.has(node) || !node.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    checked.add(node);
+    if (node.closest('[disabled], [aria-disabled=true], .visually-hidden, [inert]')) continue; // disabled controls are exempt
+    const style = getComputedStyle(node);
+    const back = behind(node);
+    if (!back) continue;
+    const fore = parse(style.color);
+    const ratio = (Math.max(luminance(fore), luminance(back)) + 0.05) / (Math.min(luminance(fore), luminance(back)) + 0.05);
+    const size = parseFloat(style.fontSize);
+    const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
+    if (ratio < (large ? 3 : 4.5) - 0.05) found.push(`low contrast ${ratio.toFixed(2)}:1: "${text.data.trim().slice(0, 30)}" (${node.className || node.localName})`);
+  }
   return found;
 }
 
@@ -295,6 +352,59 @@ async function extras(openTab, base) {
   await tab.close();
 }
 
+/** Keyboard and large text on every page: Tab reaches every control with a visible focus ring; at 200% text size
+ * nothing spills off the screen or gets cut off. One adult player, English, desktop size. */
+async function keyboard(openTab, base) {
+  const tab = await openTab();
+  const fail = (path, text) => problems.push(`keyboard ${path}: ${text}`);
+  await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await tab.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+  await tab.send('Page.navigate', { url: `${base}/settings/` });
+  await tab.until("document.querySelector('#app')");
+  await tab.run(`localStorage.setItem('bistra', '${JSON.stringify({ v: 1, active: 'p1', players: [{ id: 'p1', name: 'Ana', avatar: 'star', age: 'adult', games: Object.fromEntries(readyGames.map((g) => [g.id, { level: 'easy' }])) }] })}')`);
+  const tabKey = async (shift) => {
+    await tab.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: shift ? 8 : 0 });
+    await tab.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: shift ? 8 : 0 });
+  };
+  for (const path of ['/', '/#stats', '/settings/', ...readyGames.map((g) => `/games/${g.id}/`)]) {
+    try {
+      await tab.send('Page.navigate', { url: 'about:blank' });
+      await tab.send('Page.navigate', { url: base + path });
+      await tab.until("document.querySelector('main') && document.readyState === 'complete' && !document.querySelector('.game__board [aria-busy=true]') && (!document.querySelector('.game') || document.querySelector('.game__board').childElementCount)", path);
+      await tab.run("document.querySelector('dialog[open]')?.close(); document.activeElement?.blur(); 1");
+      // Every visible control outside the board, in the order Tab reaches it.
+      const name = "(n) => n.localName + '|' + n.className + '|' + (n.getAttribute('aria-label') ?? n.textContent).trim().slice(0, 40) + '|' + [...document.querySelectorAll('*')].indexOf(n)";
+      const wanted = await tab.run(`[...document.querySelectorAll('a[href], button, select, input, [tabindex="0"]')].filter((n) => n.checkVisibility() && !n.disabled && !n.closest('[inert], .game__board') && n.type !== 'radio' && !n.matches('.skip-link')).map(${name})`);
+      const reached = new Set();
+      for (let i = 0; i < 150; i++) {
+        await tabKey();
+        const at = await tab.run(`(() => {
+          const n = document.activeElement;
+          if (!n || n === document.body) return null;
+          const ring = (x) => { const s = getComputedStyle(x); return (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2) || s.boxShadow !== 'none'; };
+          const box = n.getBoundingClientRect();
+          return { id: (${name})(n),
+            board: Boolean(n.closest('.game__board')), ring: ring(n) || ring(n.closest('label, .choice') ?? n),
+            seen: box.width > 0 && box.height > 0 };
+        })()`);
+        if (!at) continue;
+        if (reached.has(at.id)) break; // went round once
+        reached.add(at.id);
+        if (!at.ring) fail(path, `no visible focus ring on ${at.id.split('|').slice(0, 3).join(' ')}`);
+        if (!at.seen) fail(path, `focus on something invisible: ${at.id.split('|').slice(0, 3).join(' ')}`);
+      }
+      for (const id of wanted.filter((id) => !reached.has(id))) fail(path, `Tab never reaches ${id.split('|').slice(0, 3).join(' ')}`);
+      // 200% text size.
+      await tab.run("document.documentElement.style.setProperty('font-size', '200%'); new Promise((r) => setTimeout(r, 100))");
+      for (const text of await tab.run(`(${audit})(0, 1280)`)) if (!/word broken|low contrast/.test(text)) fail(path, `at 200% text: ${text}`);
+      problems.push(...problemsIn(tab.events, base).map((text) => `keyboard ${path}: ${text}`));
+    } catch (error) {
+      fail(path, `stopped, ${error.message.split('\n')[0]}`);
+    }
+  }
+  await tab.close();
+}
+
 /** After one visit the app works without internet: home, settings, a daily, Word guess and a second language.
  * Uses its own copy of the site and then stops it, so the site is really gone (the browser's offline switch misses the service worker). */
 async function offline(openTab) {
@@ -355,6 +465,7 @@ await withBrowser(Number(option('--port') ?? 4180), async ({ base, openTab }) =>
   const queue = [];
   if (wanted('extras')) queue.push(() => extras(openTab, base));
   if (wanted('offline')) queue.push(() => offline(openTab));
+  if (wanted('keyboard')) queue.push(() => keyboard(openTab, base));
   for (const { code } of languages) for (const age of AGES) {
     if (wanted('pages')) queue.push(() => pages(openTab, base, code, age));
     for (const { id, ages } of readyGames) {
