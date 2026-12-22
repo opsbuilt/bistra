@@ -86,3 +86,12 @@ test('v1 has 6 games; ages 5-8 get 5, without Word guess', () => {
   assert.deepEqual(['kids-young', 'kids-older', 'adult', 'senior'].map((age) => gamesFor(age).length), [5, 6, 6, 6]);
   assert.ok(!gamesFor('kids-young').some((game) => game.id === 'word-guess'));
 });
+
+test('names: 16 visible characters, emoji never cut in half, control characters removed', async () => {
+  const { shortName } = await import('../src/core/store.js');
+  assert.equal(shortName('🦊'.repeat(20)), '🦊'.repeat(16));
+  assert.equal(shortName('👩‍👧'.repeat(20)), '👩‍👧'.repeat(16));
+  assert.equal(shortName('  Ana\u202e\u0007 '), 'Ana');
+  assert.equal(shortName(null), '');
+  assert.equal(shortName('Žiga Wójcik-Novak Kowalska'), 'Žiga Wójcik-Nova');
+});

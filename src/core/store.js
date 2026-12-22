@@ -6,6 +6,13 @@ export const AGES = ['kids-young', 'kids-older', 'adult', 'senior'];
 export const AVATARS = ['circle', 'star', 'leaf', 'wave', 'moon', 'square', 'drop', 'sun'];
 export const MAX_PLAYERS = 4;
 export const NAME_LENGTH = 16;
+
+/** A name cut to 16 visible characters, never through the middle of an emoji or accented letter; control characters removed. */
+export function shortName(raw) {
+  const text = String(raw ?? '').replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, '').trim();
+  const parts = typeof Intl.Segmenter === 'function' ? [...new Intl.Segmenter().segment(text)].map((p) => p.segment) : [...text];
+  return parts.slice(0, NAME_LENGTH).join('');
+}
 const KEY = 'bistra';
 
 const object = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : {});
@@ -39,7 +46,7 @@ function cleanPlayer(raw) {
   if (typeof player.id !== 'string' || !AGES.includes(player.age)) return null;
   return {
     id: player.id,
-    name: String(player.name ?? '').slice(0, NAME_LENGTH),
+    name: shortName(player.name),
     avatar: AVATARS.includes(player.avatar) ? player.avatar : AVATARS[0],
     age: player.age,
     timer: typeof player.timer === 'boolean' ? player.timer : null,

@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { withBrowser, problemsIn, root } from './browser.js';
 import { preview } from 'vite';
 import { languages } from '../src/i18n/languages.js';
-import { AGES } from '../src/core/store.js';
+import { AGES, shortName } from '../src/core/store.js';
 import { LEVELS } from '../src/core/adapt.js';
 import { readyGames, gamesFor } from '../src/core/registry.js';
 import { dayKey, dailyLevel } from '../src/core/daily.js';
@@ -20,6 +20,7 @@ const only = option('--only')?.split(',');
 const wanted = (part) => !only || only.includes(part);
 const shots = option('--shots');
 if (shots) mkdirSync(shots, { recursive: true });
+const NAMES = ['<b>Žiga</b> Wójcik', '"><img src=x>', 'WWWWWWWWWWWWWWWW', 'مريم Ana 👩‍👧 ŞŢ', '🦊🦊🦊🦊🦊🦊🦊🦊🦊🦊🦊🦊🦊🦊🦊🦊🦊'];
 const TAP = { 'kids-young': 64, 'kids-older': 48, adult: 48, senior: 56 };
 const SCREENS = { small: [320, 640, true], phone: [375, 740, true], desktop: [1280, 800, false] };
 const TABS = Math.max(4, Math.min(12, Math.floor(availableParallelism() * 0.75))); // private windows open at once
@@ -46,6 +47,9 @@ function audit(tap, screenWidth) {
     const needed = dense ? Number(dense.dataset.dense) : tap;
     if (box.height < needed - 1 || (node.localName === 'button' && box.width < needed - 1)) found.push(`${node.closest('.board') ? 'cell on the board' : name}: ${Math.round(box.width)}×${Math.round(box.height)}px, needs ${needed}`);
   }
+  // Player names may break anywhere: a name of 16 letters with no space cannot fit a narrow phone otherwise.
+  let names = [];
+  try { names = JSON.parse(localStorage.getItem('bistra')).players.map((p) => p.name); } catch { /* no players */ }
   for (const node of scope.querySelectorAll('h1, h2, h3, button, a, .how span')) {
     for (const text of node.childNodes) {
       if (text.nodeType !== 3) continue;
@@ -53,6 +57,7 @@ function audit(tap, screenWidth) {
         const range = document.createRange();
         range.setStart(text, index);
         range.setEnd(text, index + word.length);
+        if (names.some((name) => name.includes(word.replace(/[\u2068\u2069]/g, '')))) continue;
         if (new Set([...range.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.top))).size > 1) found.push(`word broken over two lines: "${word}"`);
       }
     }
@@ -105,9 +110,12 @@ async function pages(openTab, base, lang, age) {
     await check('setup age', 48);
     await tab.run(`document.querySelectorAll('.age-btn')[${AGES.indexOf(age)}].click()`);
     await check('setup player', 48);
-    await tab.run("document.querySelector('[name=name]').value = '<b>Žiga</b> Wójcik'; document.querySelector('.setup form').requestSubmit()");
+    // Awkward names: HTML, the widest letters at full length, right-to-left text and emoji. Each must show as typed, as plain text.
+    const name = NAMES[(languages.findIndex((l) => l.code === lang) + AGES.indexOf(age)) % NAMES.length];
+    await tab.run(`document.querySelector('[name=name]').value = ${JSON.stringify(name)}; document.querySelector('.setup form').requestSubmit()`);
     await tab.until("document.querySelector('.game-list')");
-    if (!(await tab.run("document.querySelector('h1').textContent")).includes('<b>Žiga</b>')) note('home', ['name is not shown as plain text']);
+    const shown = await tab.run("({ text: document.querySelector('h1').textContent, html: document.querySelectorAll('main img, main b, h1 *').length, saved: JSON.parse(localStorage.getItem('bistra')).players[0].name })");
+    if (!shown.text.includes(`\u2068${shown.saved}\u2069`) || shown.html || shortName(name) !== shown.saved) note('home', [`name not shown as typed: ${JSON.stringify(shown)}`]);
     const listed = await tab.run("document.querySelectorAll('.game-list li').length");
     if (listed !== gamesFor(age).length) note('home', [`${listed} games listed`]);
     if ((await tab.run("document.querySelectorAll('.today-list li').length")) !== 3) note('today', ['not three daily puzzles']);

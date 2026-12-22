@@ -6,7 +6,8 @@ import { store } from './store.js';
 
 const dark = window.matchMedia('(prefers-color-scheme: dark)');
 
-export const playerName = (player) => player.name || t('player.unnamed', { n: player.id.slice(1) });
+// Wrapped in invisible direction marks, so a right-to-left name does not reorder the sentence around it.
+export const playerName = (player) => (player.name ? `\u2068${player.name}\u2069` : t('player.unnamed', { n: player.id.slice(1) }));
 
 export function avatar(id) {
   const node = el('span', { class: 'avatar' }, picture(id));
