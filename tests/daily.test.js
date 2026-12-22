@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { dayKey, addDays, dailyLevel, dailyRandom, dailyVersion, streak, suggestions } from '../src/core/daily.js';
 import { createStore } from '../src/core/store.js';
@@ -71,4 +72,52 @@ test('Today: three different games, unfinished first, different skills, the same
   assert.equal(suggestions(list, list.map((g) => g.id), '2026-12-22').length, 3); // all done: still three to show
   assert.equal(suggestions(gamesFor('kids-young'), [], '2026-12-22').length, 3);
   assert.ok(games.length >= 6);
+});
+
+// Fingerprints of the dailies of 2026-12-22. If this fails, a change altered how daily puzzles are made:
+// fine if meant (see VERSIONS in src/core/daily.js), then update the fingerprints below.
+const FINGERPRINTS = {
+  'sudoku kids-young': '864a58b5b69d',
+  'mental-maths kids-young': 'cf03bb8f3b0e',
+  'schulte-table kids-young': '8a5ec41c21dd',
+  'sliding-puzzle kids-young': '0879d0c4f6c8',
+  'memory-pairs kids-young': '4a2bbb7e5c21',
+  'word-guess kids-young': '46f00b2e0c9f',
+  'sudoku kids-older': 'db8b967020f9',
+  'mental-maths kids-older': '6b4534b204a1',
+  'schulte-table kids-older': 'd221daab78bb',
+  'sliding-puzzle kids-older': '0300c63c8dc1',
+  'memory-pairs kids-older': '40ca1a265734',
+  'word-guess kids-older': 'fe0013eaa21b',
+  'sudoku adult': '5c2cf947e0f3',
+  'mental-maths adult': 'bc1736b2d6fc',
+  'schulte-table adult': '30c79c657320',
+  'sliding-puzzle adult': 'a77b07d3c294',
+  'memory-pairs adult': '7535930ec487',
+  'word-guess adult': 'b78bc2119c8e',
+  'sudoku senior': '7121dec49476',
+  'mental-maths senior': '19cdea40f4e2',
+  'schulte-table senior': '5e3dda19099a',
+  'sliding-puzzle senior': 'e333291bfa0f',
+  'memory-pairs senior': 'c7f297364847',
+  'word-guess senior': 'ac73688d7680'
+};
+
+test('daily puzzles stay the same from one release to the next', () => {
+  const day = '2026-12-22';
+  for (const age of AGES) {
+    const level = dailyLevel(age);
+    const make = {
+      sudoku: (random) => createSudoku({ size: age === 'kids-young' ? 4 : age === 'kids-older' ? 6 : 9, level, young: age === 'kids-young', random }).puzzle,
+      'mental-maths': (random) => createRound({ age, level, random }),
+      'schulte-table': (random) => createTable({ age, level, random }),
+      'sliding-puzzle': (random) => createPuzzle({ age, level, random }),
+      'memory-pairs': (random) => createBoard({ age, level, random }),
+      'word-guess': (random) => [random(), random(), random()],
+    };
+    for (const [id, fn] of Object.entries(make)) {
+      const print = createHash('sha256').update(JSON.stringify(fn(dailyRandom(id, age, day)))).digest('hex').slice(0, 12);
+      assert.equal(print, FINGERPRINTS[`${id} ${age}`], `${id} ${age}`);
+    }
+  }
 });

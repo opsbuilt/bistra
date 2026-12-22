@@ -19,6 +19,7 @@
 | 15 | 2026-12-21 | Adjusted colour shades approved, as in `BRAND.md` | The original skill colours were too pale to read as text |
 | 16 | 2026-12-21 | The name is "Bistra", final. The owner did the trademark search and reported no match | Clears the way for the logo. A screening, not legal clearance |
 | 17 | 2026-12-22 | PLAN-v1 gap rules confirmed: daily puzzle the same per age group at a fixed difficulty; day changes at midnight on the device; any finished daily puzzle keeps the streak; win/loss rules per game; giving up is a loss, leaving is neither; kids 5-8 get the difficulty nudge without mention of losses | Basis for Phase 4 |
+| 18 | 2026-12-22 | Phase 4 approved as proposed: daily level Easy for ages 5-12, Medium for adults and 65+ | Fixed level keeps the daily the same for the whole age group |
 
 ## Working assumptions
 Phase 2 choices by Claude, open to change:
@@ -33,4 +34,9 @@ Phase 3 choices by Claude, open to change:
 - Sudoku: difficulty = hardest technique needed (Easy/Medium singles, Hard locked candidates and pairs, Expert hidden pairs, triples, X-wing). Rare hard puzzles come from a checked bank of 380, reshuffled on each game. Clashes are shown to all; ages 5-8 also see wrong entries at once. A hint makes the round neither win nor loss.
 - Word guess: 6 tries; Easy 4 letters, Medium and Hard 5 (Hard less common words), Expert 6. Own look: round letter beads marked ● right place, ○ elsewhere, crossed out = not in the word. Unknown words do not use a try. Answers: common base forms only; SL/PL/RO show "not yet checked by a native speaker".
 - Word lists: English guesses from SCOWL's ready en_US large dictionary (SCOWL's newest lists need Python to build). Romanian guesses are only words in FrequencyWords that rospell knows, so no rospell data ships. Polish answers are base forms from the sjp.pl forms dictionary (approved 2026-12-22, CC BY 4.0), without loanwords like shake or okay.
-
+Phase 4 choices by Claude, open to change:
+- The daily is the game page with `?daily`: the age group's default board (e.g. 9×9 Sudoku for adults), no level or size choice, played once. It counts towards rounds played and best scores but never moves the free-play level.
+- Today screen: streak card, "n of 6 done today", three suggested dailies from different skills (same three all day, done ones replaced), then all games; stats at `#stats`.
+- Give up asks first; Sudoku, Sliding puzzle and Memory pairs show the solved board for a moment, Word guess names the word. Result heading stays neutral ("Here's the answer"), also for kids.
+- Offline: shared files and English pages are saved on the first visit (about 256 KB); another language when used (about 64 KB); a language's Word guess lists when the game is first opened (up to about 730 KB for Polish).
+- Share image: logo and the six skill icons, no words, one image for all languages.

@@ -1,8 +1,9 @@
 // Daily puzzles: the same for everyone in an age group on the same day (DECISIONS #17). Free play stays adaptive.
 import { seededRandom } from './random.js';
 
-// How a day's puzzle is made. A change to a game's puzzle maker must add a new line starting on a future date,
-// so puzzles of days already played never change.
+// Recipe version of the daily seed, by start date. Past dailies cannot be replayed, so a change only affects the day
+// it goes live. tests/daily.test.js fingerprints one day's puzzles, so a change to any puzzle maker is noticed:
+// release it just after midnight, or add a line here to start fresh puzzles from a set date.
 const VERSIONS = [['2026-01-01', 1]];
 
 /** Today on this device, as 2026-12-22. The day changes at local midnight. */
