@@ -25,5 +25,10 @@ Phase 2 choices by Claude, open to change:
 - A good game is at most 2 moves per pair, a weak one more than 3; time never counts. An average game breaks a winning row.
 - Read-aloud appears only if the device has its own voice for the language.
 - A visitor with a shared game link plays at once with standard settings; nothing is saved for them.
+Phase 3 choices by Claude, open to change:
+- Schulte table: 4×4 to 7×7 numbers; ages 5-8: 9 to 16 pictures. Rated by mistakes; best time only for a round without a mistake.
+- Sliding puzzle: numbers or one of three own pictures. Ages 5-8 get a 3×3 picture mixed by 4 to 24 moves; Medium (others) by 40 moves; the rest fully mixed, always solvable.
+- Mental maths: 10 questions a round; 8 right wins, under 5 loses. Percentages only on Expert for adults and 65+.
+- Sudoku: difficulty = hardest technique needed (Easy/Medium singles, Hard locked candidates and pairs, Expert hidden pairs, triples, X-wing). Rare hard puzzles come from a checked bank of 380, reshuffled on each game. Clashes are shown to all; ages 5-8 also see wrong entries at once. A hint makes the round neither win nor loss.
 
 The smaller gap-filling rules in `docs/PLAN-v1.md` (day change, streak, win and loss, kids' nudge) are Claude's proposals. The owner has not confirmed them one by one; confirm before Phase 4.

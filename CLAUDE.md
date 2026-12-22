@@ -30,7 +30,8 @@ Static site, no backend. Vite + plain JavaScript. Node 26. Planned hosting: Clou
 
 - `npm run dev`: run locally at http://localhost:5174
 - `npm test`: rules, texts, contrast, font letters
-- `npm run check`: licenses, build, then headless Edge: privacy and headers on every page, and Memory pairs played in every language × age group on 3 screen sizes (about 2 minutes)
+- `npm run check`: licenses, build, then headless Edge: privacy and headers on every page, and every game played on every level in every language × age group on 3 screen sizes
+- `npm run sudoku-bank`: remakes the bank of hard Sudoku puzzles (`src/games/sudoku/bank.json`, a few minutes); only needed if the solving rules change
 
 Where things are:
 - `scripts/build-pages.js` writes one HTML page per language and game (generated, not committed). Security headers: `config/security-headers.js`.
@@ -41,17 +42,16 @@ Where things are:
 
 ## Adding a game
 1. **List it:** in `src/core/registry.js`, add `load: () => import('../games/<id>/index.js')` to the game's line. That creates its page, address and home-screen link.
-2. **Build it:** copy the shape of `src/games/memory-pairs/`: `logic.js` (rules, no page elements), `index.js` (exports `howArt()` and `start()`; `start` returns `inProgress()` and `destroy()`), `style.css`.
-3. **Text and test it:** add `name`, `title`, `description`, `how` and its own texts under `games.<id>` in all 4 files in `src/i18n/`; add `tests/<id>.test.js`; add its play-through to `scripts/check-app.js`.
+2. **Build it:** copy the shape of `src/games/schulte-table/`: `logic.js` (rules, no page elements), `index.js` (exports `howArt(age)`, `start()` and, if the game has a choice such as board size, `variants(age)`; `start` returns `inProgress()` and `destroy()`), `style.css`. `start` reports the end with `finish({ result, text, best })`; any score works.
+3. **Text and test it:** add `name`, `title`, `description`, `how` (and `howYoung` for ages 5–8 if different) and its own texts under `games.<id>` in all 4 files in `src/i18n/`; add `tests/<id>.test.js`; add `scripts/play/<id>.js`, which plays one round in the browser check (`node scripts/check-app.js --only <id>` runs just that game).
 
-The result screen counts moves. A game scored differently (Mental maths) needs that part of `game.js` extended first.
 
 ## Status
 Repo: https://github.com/opsbuilt/bistra (private until Phase 7)
 - [x] Phase 0: Setup (2026-12-21)
 - [x] Phase 1: Plan (2026-12-21; NAME-CHECK, WIREFRAMES, PLAN-v1, WORD-LISTS in `docs/`)
 - [x] Phase 2: Skeleton and brand (+ Memory pairs) (2026-12-21)
-- [ ] Phase 3: Remaining 5 games ← **next: checklist needs owner approval**
+- [ ] Phase 3: Remaining 5 games ← **in progress** (approved 2026-12-21; Schulte, Sliding, Mental maths, Sudoku done; next: word lists)
 - [ ] Phase 4: Engagement
 - [ ] Phase 5: Quality and security
 - [ ] Phase 6: Legal

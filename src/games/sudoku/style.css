@@ -1,0 +1,40 @@
+.sudoku { --rest: 27rem; --least: 16rem; border: 3px solid var(--text); border-radius: 8px; overflow: hidden; background: var(--card); }
+.sudoku button { container-type: size; display: grid; place-items: center; min-width: 0; aspect-ratio: 1; padding: 0; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: var(--card); color: var(--logic); }
+.sudoku .box-right { border-right: 3px solid var(--text); }
+.sudoku .box-bottom { border-bottom: 3px solid var(--text); }
+.sudoku .is-given { color: var(--text); }
+.sudoku__value { font: 800 62cqi/1 var(--head); }
+.sudoku .is-given .sudoku__value { font-weight: 900; }
+.sudoku--young .picture { width: 70cqi; height: 70cqi; }
+.sudoku__notes { display: grid; grid-template-columns: repeat(3, 1fr); width: 92%; height: 92%; color: var(--text-soft); font: 700 26cqi/1 var(--body); }
+.sudoku--4 .sudoku__notes { grid-template-columns: repeat(2, 1fr); font-size: 34cqi; }
+.sudoku__notes span { display: grid; place-items: center; }
+.sudoku .is-near { background: color-mix(in srgb, var(--logic) 9%, var(--card)); }
+.sudoku .is-same { background: color-mix(in srgb, var(--logic) 22%, var(--card)); }
+.sudoku .is-selected { background: color-mix(in srgb, var(--spark) 45%, var(--card)); box-shadow: inset 0 0 0 3px var(--text); }
+.sudoku .is-clash { color: var(--error); text-decoration: underline wavy; }
+.sudoku .is-clash .sudoku__value::after, .sudoku .is-wrong .sudoku__value::after { content: '!'; font-size: 0.45em; vertical-align: super; }
+.sudoku .is-wrong { color: var(--error); background: color-mix(in srgb, var(--error) 14%, var(--card)); }
+.sudoku .is-hint { color: var(--success); }
+.sudoku.is-won button { background: color-mix(in srgb, var(--success) 14%, var(--card)); }
+.sudoku-pad { display: grid; gap: 6px; max-width: 30rem; margin: 0.75rem auto 0; }
+.sudoku-pad--4 { grid-template-columns: repeat(4, 1fr); }
+.sudoku-pad--4 .is-tool { grid-column: 1 / -1; }
+.sudoku-pad--6 { grid-template-columns: repeat(4, 1fr); }
+.sudoku-pad--9 { grid-template-columns: repeat(5, 1fr); }
+.sudoku-pad button { min-height: var(--tap); min-width: 0; border: 2px solid var(--control-line); border-radius: 12px; background: var(--card); color: var(--text); font: 800 1.5rem/1 var(--head); }
+.sudoku-pad .picture { width: 2.2rem; height: 2.2rem; }
+.sudoku-pad .is-tool { font: 700 1.4rem/1 var(--body); }
+.sudoku-pad .is-done { opacity: 0.45; }
+.sudoku-pad.is-notes button:not(.is-tool) { border-style: dashed; font-size: 1.1rem; color: var(--text-soft); }
+/* Small phones: the 9 × 9 board and its pad use the full width, so cells and keys stay big enough to tap. */
+@media (max-width: 30rem) {
+  .sudoku--9 { width: auto; margin-inline: -10px; border-radius: 0; border-inline-width: 2px; }
+  .sudoku-pad--9 { gap: 4px; margin-inline: -8px; }
+}
+.sudoku-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 0.6rem; }
+.sudoku-tools [aria-pressed='true'] { background: var(--primary); color: var(--on-primary); }
+.sudoku-art { display: inline-grid; grid-auto-flow: column; border: 2px solid var(--text); border-radius: 6px; overflow: hidden; }
+.sudoku-art--col { grid-auto-flow: row; }
+.sudoku-art span { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border: 1px solid var(--line); background: var(--card); color: var(--text); font: 800 1.1rem/1 var(--head); }
+.sudoku-art .picture { width: 1.1rem; height: 1.1rem; }

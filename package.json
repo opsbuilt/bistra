@@ -17,6 +17,7 @@
     "preview": "vite preview",
     "test": "node --test",
     "licenses": "node scripts/check-licenses.js",
+    "sudoku-bank": "node scripts/build-sudoku-bank.js",
     "icons": "node scripts/build-icons.js",
     "check": "npm run licenses && npm run build && node scripts/check-site.js && node scripts/check-app.js"
   },
