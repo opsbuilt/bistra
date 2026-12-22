@@ -93,6 +93,13 @@
     "fullStar": "Filled star, {n} {n|point|points}",
     "openStar": "Outlined star, {n} {n|point|points}"
   },
+  "daily": {
+    "title": "Daily puzzle",
+    "freePlay": "Free play",
+    "doneText": "That was today's puzzle. A new one comes tomorrow.",
+    "already": "You have done today's puzzle. A new one comes tomorrow.",
+    "streak": "{n} {n|day|days} in a row"
+  },
   "games": {
     "memory-pairs": {
       "name": "Memory pairs",

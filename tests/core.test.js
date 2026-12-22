@@ -59,7 +59,7 @@ test('each player has their own level and bests', () => {
   store.addPlayer({ name: 'B', avatar: 'moon', age: 'kids-young' });
   assert.equal(store.game('memory-pairs').level, 'easy');
   store.set('active', 'p1');
-  assert.deepEqual(store.game('memory-pairs'), { level: 'hard', variant: null, wins: 0, losses: 0, best: { x: 9 } });
+  assert.deepEqual(store.game('memory-pairs'), { level: 'hard', variant: null, wins: 0, losses: 0, played: 0, won: 0, best: { x: 9 } });
 });
 
 test('damaged or blocked storage never breaks the page', () => {
@@ -69,7 +69,7 @@ test('damaged or blocked storage never breaks the page', () => {
   const player = createStore(memory('{"players":[{"id":"p1","age":"adult","avatar":"<img>","name":"' + 'x'.repeat(99) + '","games":{"a":{"level":"no","wins":-1,"best":{"k":"z"}}}}]}')).player();
   assert.equal(player.avatar, 'circle');
   assert.equal(player.name.length, 16);
-  assert.deepEqual(player.games.a, { level: 'easy', variant: null, wins: 0, losses: 0, best: {} });
+  assert.deepEqual(player.games.a, { level: 'easy', variant: null, wins: 0, losses: 0, played: 0, won: 0, best: {} });
   const blocked = createStore(null);
   blocked.addPlayer({ name: 'A', avatar: 'star', age: 'adult' });
   assert.equal(blocked.player().name, 'A');

@@ -1,5 +1,6 @@
 // Everything Bistra remembers, in one localStorage entry on this device. Nothing is sent anywhere.
 import { LEVELS } from './adapt.js';
+import { streak } from './daily.js';
 
 export const AGES = ['kids-young', 'kids-older', 'adult', 'senior'];
 export const AVATARS = ['circle', 'star', 'leaf', 'wave', 'moon', 'square', 'drop', 'sun'];
@@ -15,10 +16,22 @@ function cleanGame(raw) {
   return {
     level: LEVELS.includes(game.level) ? game.level : 'easy',
     variant: typeof game.variant === 'string' ? game.variant.slice(0, 20) : null, // e.g. the grid size of Sudoku
-    wins: count(game.wins),
+    wins: count(game.wins), // in a row, for the difficulty suggestion; reset when the level changes
     losses: count(game.losses),
+    played: count(game.played), // all rounds ever finished, for the stats
+    won: count(game.won),
     best: Object.fromEntries(Object.entries(object(game.best)).filter(([, value]) => count(value) > 0)),
   };
+}
+
+/** Days with a finished daily puzzle: { '2026-12-22': ['sudoku'] }. Only the last 400 days are kept. */
+function cleanDays(raw) {
+  const entries = Object.entries(object(raw))
+    .filter(([day, ids]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && Array.isArray(ids))
+    .map(([day, ids]) => [day, [...new Set(ids.filter((id) => typeof id === 'string' && /^[a-z-]{1,30}$/.test(id)))].slice(0, 12)])
+    .sort(([a], [b]) => a.localeCompare(b))
+    .slice(-400);
+  return Object.fromEntries(entries);
 }
 
 function cleanPlayer(raw) {
@@ -31,6 +44,8 @@ function cleanPlayer(raw) {
     age: player.age,
     timer: typeof player.timer === 'boolean' ? player.timer : null,
     games: Object.fromEntries(Object.entries(object(player.games)).map(([id, game]) => [id, cleanGame(game)])),
+    days: cleanDays(player.days),
+    longest: count(player.longest), // longest streak of days
   };
 }
 
@@ -100,6 +115,14 @@ export function createStore(storage) {
       }),
     /** Level, win and loss counts and personal bests of one game for the active player. */
     game: (id) => cleanGame(activeIn(read())?.games[id]),
+    /** Marks today's daily of a game as finished and keeps the longest streak. */
+    finishDaily: (id, day) =>
+      change((data) => {
+        const player = activeIn(data);
+        if (!player) return;
+        player.days[day] = [...new Set([...(player.days[day] ?? []), id])];
+        player.longest = Math.max(player.longest, streak(player.days, day).current);
+      }),
     updateGame: (id, changes) =>
       change((data) => {
         const player = activeIn(data);

@@ -1,12 +1,13 @@
 // The check fixes the page's random number, so the hidden word is known. Plays an unknown word, a wrong word, then the answer.
 import { readFileSync } from 'node:fs';
 import { LENGTH } from '../../src/games/word-guess/logic.js';
+import { dailyRandom } from '../../src/core/daily.js';
 
 export const fixedRandom = 0.5;
 
-export async function play({ tab, level, lang, middle, note }) {
+export async function play({ tab, level, age, lang, middle, note, daily }) {
   const answers = JSON.parse(readFileSync(new URL(`../../src/games/word-guess/words/${lang}.json`, import.meta.url), 'utf8'))[level];
-  const answer = answers[Math.floor(fixedRandom * answers.length)];
+  const answer = answers[Math.floor((daily ? dailyRandom('word-guess', age, daily)() : fixedRandom) * answers.length)]; // the daily is seeded by date
   const wrong = answers.find((word) => word !== answer);
   const enter = (word) => tab.run(`(() => {
     const keys = [...document.querySelectorAll('.wg-key')];

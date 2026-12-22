@@ -93,6 +93,13 @@
     "fullStar": "Stea plină, {n} {n|colț|colțuri|de colțuri}",
     "openStar": "Stea goală, {n} {n|colț|colțuri|de colțuri}"
   },
+  "daily": {
+    "title": "Puzzle-ul zilei",
+    "freePlay": "Joc liber",
+    "doneText": "Acesta a fost puzzle-ul de azi. Mâine vine unul nou.",
+    "already": "Ai rezolvat deja puzzle-ul de azi. Mâine vine unul nou.",
+    "streak": "{n} {n|zi|zile|de zile} la rând"
+  },
   "games": {
     "memory-pairs": {
       "name": "Perechi",

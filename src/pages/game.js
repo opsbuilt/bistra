@@ -6,7 +6,8 @@ import { icon } from '../core/pictures.js';
 import { t, tRaw, getLocale, localPath } from '../core/i18n.js';
 import { store, timerOn } from '../core/store.js';
 import { LEVELS, applyResult } from '../core/adapt.js';
-import { getGame } from '../core/registry.js';
+import { getGame, gamePath } from '../core/registry.js';
+import { dayKey, dailyLevel, dailyRandom, streak } from '../core/daily.js';
 import { whenVoice, speak, stopSpeaking } from '../core/speech.js';
 
 const game = getGame(document.body.dataset.game);
@@ -15,12 +16,16 @@ const module = await game.load();
 const player = store.player(); // null = opened from a shared link: standard settings, nothing saved
 const age = player && game.ages.includes(player.age) ? player.age : 'adult';
 const timed = timerOn(player) && Boolean(player);
-let level = store.game(game.id).level;
+// ?daily: today's puzzle, the same for the whole age group, at a fixed level. It does not move the free-play level.
+const daily = new URLSearchParams(location.search).has('daily');
+const day = dayKey(); // kept for the whole visit, so a puzzle started before midnight stays the same
+const doneToday = () => Boolean(player && store.player()?.days[day]?.includes(game.id));
+let level = daily ? dailyLevel(age) : store.game(game.id).level;
 let round = null;
 
-// Some games offer a choice besides difficulty, such as the size of a Sudoku. The first one is the default.
+// Some games offer a choice besides difficulty, such as the size of a Sudoku. The first one is the default (and the daily's).
 const variants = module.variants?.(age) ?? [];
-let variant = variants.includes(store.game(game.id).variant) ? store.game(game.id).variant : variants[0];
+let variant = !daily && variants.includes(store.game(game.id).variant) ? store.game(game.id).variant : variants[0];
 
 // ---------- Clock: runs only while the board is visible
 let elapsed = 0;
@@ -38,7 +43,7 @@ const live = el('p', { class: 'visually-hidden', role: 'status' });
 const info = el('span');
 const clock = el('span', { role: 'timer', 'aria-label': t('game.time') });
 const levelSelect = el('select', { onChange: () => changeLevel(levelSelect.value) }, LEVELS.map((id) => el('option', { value: id }, t(`levels.${id}`))));
-const variantSelect = variants.length > 1 && el('select', { onChange: () => changeVariant(variantSelect.value) }, variants.map((id) => el('option', { value: id, selected: id === variant }, t(`games.${game.id}.variants.${id}`))));
+const variantSelect = !daily && variants.length > 1 && el('select', { onChange: () => changeVariant(variantSelect.value) }, variants.map((id) => el('option', { value: id, selected: id === variant }, t(`games.${game.id}.variants.${id}`))));
 
 document.getElementById('app').replaceChildren(
   el('div', { class: 'game__top' },
@@ -46,7 +51,9 @@ document.getElementById('app').replaceChildren(
     el('h1', {}, t(`games.${game.id}.name`)),
     el('button', { type: 'button', class: 'icon-btn', onClick: () => showHelp() }, icon('help'), el('span', {}, t('game.how')))),
   el('div', { class: 'game__bar' },
-    el('label', { class: 'field' }, el('span', { class: 'field__label' }, t('game.level')), levelSelect),
+    daily
+      ? el('div', { class: 'daily-tag' }, el('p', {}, el('strong', {}, t('daily.title')), ` · ${t(`levels.${level}`)}`), el('a', { class: 'btn', href: localPath(gamePath(game.id)) }, t('daily.freePlay')))
+      : el('label', { class: 'field' }, el('span', { class: 'field__label' }, t('game.level')), levelSelect),
     variantSelect && el('label', { class: 'field' }, el('span', { class: 'field__label' }, t(`games.${game.id}.variant`)), variantSelect),
     el('div', { class: 'game__numbers' }, info, timed && clock)),
   board,
@@ -82,7 +89,8 @@ function newRound() {
   live.textContent = '';
   info.textContent = '';
   round = module.start({
-    root: board, age, level, variant, random: Math.random, finish,
+    root: board, age, level, variant, finish,
+    random: daily ? dailyRandom(game.id, age, day) : Math.random, // a restart of the daily gives the same puzzle
     setInfo: (text) => (info.textContent = text), // short text above the board, e.g. "5 moves"
     announce: (text) => (live.textContent = text), // read by screen readers
     seconds: () => (timed ? seconds() : null),
@@ -148,13 +156,24 @@ function finish(end) {
   const record = store.game(game.id);
   const before = best && record.best[best.key];
   const isBest = Boolean(player && best && best.value > 0 && (before === undefined || (best.higher ? best.value > before : best.value < before)));
-  const { wins, losses, suggest } = applyResult({ ...record, level }, result);
-  store.updateGame(game.id, { level, wins, losses, best: isBest ? { ...record.best, [best.key]: best.value } : record.best });
+  const { wins, losses, suggest } = daily ? { ...record, suggest: null } : applyResult({ ...record, level }, result);
+  store.updateGame(game.id, {
+    ...(daily ? {} : { level, wins, losses }),
+    played: record.played + 1,
+    won: record.won + (result === 'win' ? 1 : 0),
+    best: isBest ? { ...record.best, [best.key]: best.value } : record.best,
+  });
+  if (daily && player) store.finishDaily(game.id, day);
 
   const body = [el('p', {}, text, isBest ? ` ${t('game.best')}` : ''), ...extra];
   if (timed) body.push(el('p', {}, `${t('game.time')}: ${clockText(time)}`));
   const home = { label: t(player ? 'game.toGames' : 'game.setUp'), run: () => location.assign(localPath('/')) };
   let actions = [{ label: t('game.again'), primary: true, run: newRound }, home];
+  if (daily) {
+    const days = store.player()?.days ?? {};
+    body.push(el('p', {}, t('daily.doneText')), player ? el('p', { class: 'daily-streak' }, t('daily.streak', { n: streak(days, day).current })) : null);
+    actions = [{ label: t('daily.freePlay'), primary: true, run: () => location.assign(localPath(gamePath(game.id))) }, home];
+  }
   if (player && suggest) {
     const harder = LEVELS.indexOf(suggest) > LEVELS.indexOf(level);
     body.push(el('p', {}, t(harder ? 'game.nudgeUp' : 'game.nudgeDown', { level: t(`levels.${suggest}`) })));
@@ -172,7 +191,16 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden && timed && round.inProgress()) pause();
 });
 
-newRound();
+// A daily already finished today is not played twice.
+if (daily && doneToday()) {
+  board.replaceChildren(el('div', { class: 'card daily-done' },
+    el('p', {}, t('daily.already')),
+    el('p', { class: 'daily-streak' }, t('daily.streak', { n: streak(store.player().days, day).current })),
+    el('a', { class: 'btn btn--primary', href: localPath(gamePath(game.id)) }, t('daily.freePlay'))));
+  document.querySelector('.game__controls').hidden = true;
+  document.querySelector('.game__numbers').hidden = true;
+  round = { inProgress: () => false, destroy() {} };
+} else newRound();
 refreshPage();
 
 // Help opens by itself the first time a player meets a game.

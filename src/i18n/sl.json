@@ -93,6 +93,13 @@
     "fullStar": "Polna zvezda, {n} {n|krak|kraka|kraki|krakov}",
     "openStar": "Prazna zvezda, {n} {n|krak|kraka|kraki|krakov}"
   },
+  "daily": {
+    "title": "Uganka dneva",
+    "freePlay": "Prosta igra",
+    "doneText": "To je bila današnja uganka. Nova bo jutri.",
+    "already": "Današnjo uganko ste že rešili. Nova bo jutri.",
+    "streak": "{n} {n|dan|dneva|dnevi|dni} zapored"
+  },
   "games": {
     "memory-pairs": {
       "name": "Spomin",

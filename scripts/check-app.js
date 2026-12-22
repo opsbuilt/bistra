@@ -12,6 +12,7 @@ import { languages } from '../src/i18n/languages.js';
 import { AGES } from '../src/core/store.js';
 import { LEVELS } from '../src/core/adapt.js';
 import { readyGames, gamesFor } from '../src/core/registry.js';
+import { dayKey, dailyLevel } from '../src/core/daily.js';
 
 const option = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null);
 const only = option('--only')?.split(',');
@@ -135,9 +136,9 @@ async function gameRounds(openTab, base, lang, age, id) {
     await tab.run("document.querySelector('dialog .btn--primary').click()");
     const noDialog = () => tab.until("!document.querySelector('dialog')", 'dialog to close');
     const choose = (index, value) => tab.run(`(() => { const s = document.querySelectorAll('.game__bar select')[${index}]; s.value = '${value}'; s.dispatchEvent(new Event('change')); })()`);
-    const round = async (level, middle = async () => {}) => {
+    const round = async (level, middle = async () => {}, daily = null) => {
       await tab.until("document.querySelector('.game__board').childElementCount && !document.querySelector('.game__board [aria-busy=true]')", 'board');
-      await play({ tab, level, age, lang, middle, note });
+      await play({ tab, level, age, lang, middle, note, daily });
       await tab.until("document.querySelector('dialog[open]')", `result ${level}`);
       gamesPlayed++;
     };
@@ -178,6 +179,19 @@ async function gameRounds(openTab, base, lang, age, id) {
     await noDialog();
     await tab.run("document.querySelectorAll('.game__controls button')[1].click()");
     if (await tab.run("Boolean(document.querySelector('dialog'))")) note('restart', ['asked although nothing was played']);
+    // Daily puzzle: fixed level, played once; the result offers free play; a second visit shows "done".
+    const day = dayKey();
+    await tab.send('Page.navigate', { url: `${base}${prefix}/games/${id}/?daily` });
+    await tab.until("document.querySelector('.daily-tag')", 'daily page');
+    await check('daily start');
+    if (await tab.run("document.querySelectorAll('.game__bar select').length") !== 0) note('daily', ['level or variant can be changed']);
+    await round(dailyLevel(age), () => check('daily middle'), day);
+    await check('daily result');
+    const daily = await tab.run(`({ done: JSON.parse(localStorage.getItem('bistra')).players[0].days['${day}'] ?? [], streak: Boolean(document.querySelector('dialog .daily-streak')) })`);
+    if (!daily.done.includes(id) || !daily.streak) note('daily', [`not recorded: ${JSON.stringify(daily)}`]);
+    await tab.send('Page.navigate', { url: `${base}${prefix}/games/${id}/?daily` });
+    await tab.until("document.querySelector('.daily-done')", 'daily done card');
+    await check('daily done');
   });
 }
 

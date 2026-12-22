@@ -93,6 +93,13 @@
     "fullStar": "Pełna gwiazda, {n} {n|ramię|ramiona|ramion}",
     "openStar": "Pusta gwiazda, {n} {n|ramię|ramiona|ramion}"
   },
+  "daily": {
+    "title": "Zagadka dnia",
+    "freePlay": "Wolna gra",
+    "doneText": "To była dzisiejsza zagadka. Nowa będzie jutro.",
+    "already": "Dzisiejsza zagadka jest już za tobą. Nowa będzie jutro.",
+    "streak": "{n} {n|dzień|dni|dni} z rzędu"
+  },
   "games": {
     "memory-pairs": {
       "name": "Znajdź pary",
