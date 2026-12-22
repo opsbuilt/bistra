@@ -14,7 +14,9 @@ export async function withBrowser(port, work) {
   const path = process.env.EDGE_PATH ?? process.env.CHROME_PATH ?? 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
   if (!existsSync(path)) throw new Error(`Browser not found at ${path}. Set EDGE_PATH or CHROME_PATH.`);
   if (!existsSync(join(root, 'dist', 'index.html'))) throw new Error('No build found. Run "npm run build" first.');
-  const server = await preview({ root, preview: { port, strictPort: true, open: false }, logLevel: 'silent' });
+  // BISTRA_CHECK_URL checks the published site instead of the local build (the local build still lists the pages).
+  const live = process.env.BISTRA_CHECK_URL?.replace(/\/$/, '');
+  const server = live ? null : await preview({ root, preview: { port, strictPort: true, open: false }, logLevel: 'silent' });
   const profile = mkdtempSync(join(tmpdir(), 'bistra-check-'));
   const browser = spawn(path, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--lang=en', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', 'about:blank'], { stdio: 'ignore' });
   let socket;
@@ -68,7 +70,7 @@ export async function withBrowser(port, work) {
       };
       return { send, run, until, events, close: () => command('Target.disposeBrowserContext', { browserContextId }) };
     }
-    return await work({ base: `http://localhost:${port}`, openTab });
+    return await work({ base: live ?? `http://localhost:${port}`, openTab });
   } finally {
     // Ask the browser to close: killing the launcher alone can leave Edge running on Windows.
     try {
@@ -77,7 +79,7 @@ export async function withBrowser(port, work) {
       await Promise.race([closed, sleep(5000)]);
     } catch { /* never started */ }
     browser.kill();
-    await server.close();
+    await server?.close();
     await sleep(300);
     try {
       rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); // our own temporary folder

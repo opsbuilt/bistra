@@ -1,5 +1,6 @@
 // Privacy and safety check of the built site: every page, with the real security headers.
 // Fails on any request to another website, blocked or failed requests, page errors or missing headers.
+// Published site: `node scripts/check-site.js --url https://bistra.opsbuilt.workers.dev` (run after building the same version).
 import { readdirSync, readFileSync } from 'node:fs';
 import { SITE_URL, LIVE } from '../config/site.js';
 import { languages } from '../src/i18n/languages.js';
@@ -12,11 +13,18 @@ const pages = readdirSync(join(root, 'dist'), { recursive: true })
   .filter((file) => /\/(index|404)\.html$/.test(file))
   .map((file) => file.replace(/index\.html$/, ''));
 const problems = [];
+const urlAt = process.argv.indexOf('--url');
+if (urlAt > 0) process.env.BISTRA_CHECK_URL = process.argv[urlAt + 1];
 
 await withBrowser(4179, async ({ base, openTab }) => {
   for (const path of pages) {
     const { headers } = await fetch(base + path);
     for (const [name, value] of Object.entries(HEADERS)) if (headers.get(name) !== value) problems.push(`${path}: header ${name} missing or different`);
+  }
+  // Only the built site is served: source, settings and repository files are not.
+  for (const path of ['/package.json', '/CLAUDE.md', '/wrangler.jsonc', '/src/core/store.js', '/.git/config', '/scripts/build-pages.js', '/no-such-page/']) {
+    const response = await fetch(base + path);
+    if (response.status !== 404) problems.push(`${path}: status ${response.status}, expected 404`);
   }
   const queue = [...pages];
   await Promise.all(Array.from({ length: 4 }, async () => {

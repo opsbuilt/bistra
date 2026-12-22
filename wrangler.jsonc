@@ -1,0 +1,13 @@
+// Cloudflare Workers settings: a Worker that serves the built site (dist/), no code of its own.
+// Cloudflare runs `npm run build`, then `npx wrangler deploy`, on every push to main.
+{
+  "name": "bistra",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown addresses get dist/404.html with a real 404 status.
+    "not_found_handling": "404-page",
+    // /games/sudoku and /games/sudoku/ both work; the canonical form has the slash.
+    "html_handling": "auto-trailing-slash"
+  }
+}

@@ -610,6 +610,7 @@ async function offline(openTab) {
 }
 
 const started = Date.now();
+if (option('--url')) process.env.BISTRA_CHECK_URL = option('--url');
 await withBrowser(Number(option('--port') ?? 4180), async ({ base, openTab }) => {
   const queue = [];
   if (wanted('extras')) queue.push(() => extras(openTab, base));

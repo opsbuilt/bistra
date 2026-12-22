@@ -7,10 +7,10 @@ import { games, readyGames, gamePath } from '../src/core/registry.js';
 import { ICONS } from '../src/core/pictures.js';
 import { symbol } from '../src/brand/symbol.js';
 import { headersFile } from '../config/security-headers.js';
-import { SITE_URL, LIVE, OPERATOR, CONTACT_EMAIL, LEGAL_UPDATED, launchProblems } from '../config/site.js';
+import { SITE_URL, LIVE, IS_RELEASE, OPERATOR, CONTACT_EMAIL, LEGAL_UPDATED, launchProblems } from '../config/site.js';
 
-// A live site needs everything the legal pages promise (a real contact).
-if (LIVE && launchProblems().length) throw new Error(`Not ready to go live:\n  ${launchProblems().join('\n  ')}`);
+// A published site needs everything the legal pages promise (a real contact).
+if ((LIVE || IS_RELEASE) && launchProblems().length) throw new Error(`Not ready to go live:\n  ${launchProblems().join('\n  ')}`);
 
 const root = resolve(import.meta.dirname, '..');
 const codes = languages.map((lang) => lang.code);
