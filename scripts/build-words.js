@@ -113,9 +113,15 @@ if (!isMainThread) {
   // With sjp.pl's forms file (odm.txt: base form first on each line) only base forms become answers.
   const pl = new Set(lines(join(source, 'pl', 'slowa.txt')).map((w) => w.normalize('NFC')));
   const odm = join(source, 'pl', 'odm.txt');
-  const plBase = existsSync(odm) ? new Set(lines(odm).map((line) => line.split(',')[0].trim().normalize('NFC'))) : pl;
+  let plBase = pl;
+  if (existsSync(odm)) {
+    const entries = lines(odm).map((line) => line.split(',').map((w) => w.trim().normalize('NFC')));
+    const formOfOther = new Set(entries.flatMap(([base, ...forms]) => forms.filter((form) => form !== base))); // chwilę is listed alone, but is also a form of chwila
+    plBase = new Set(entries.map(([base]) => base).filter((base) => !formOfOther.has(base)));
+  }
   if (plBase === pl) console.log('pl: no odm.txt, so answers may be inflected forms');
-  save('pl', pl, answers('pl', frequency('pl'), (w) => pl.has(w) && plBase.has(w)));
+  const english = /sh|ck|ee|oo|th|ay/; // letter pairs of loanwords such as shake or okay, not of Polish words
+  save('pl', pl, answers('pl', frequency('pl'), (w) => pl.has(w) && plBase.has(w) && !english.test(w)));
 
   // Romanian: FrequencyWords, kept only if rospell knows the word. Nothing from rospell is shipped.
   const ro = hunspell(join(source, 'ro', 'ro_RO.dic'), join(source, 'ro', 'ro_RO.aff'));

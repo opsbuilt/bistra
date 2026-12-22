@@ -11,7 +11,7 @@ function words or the words in `scripts/words/blocked.json` and `scripts/words/s
 | `en.json` | the files above, ordered by FrequencyWords (Hermit Dave, https://github.com/hermitdave/FrequencyWords) | CC BY-SA 4.0 |
 | `sl-*.txt`, `sl.json` | Sloleks 3.1, Čibej et al., CLARIN.SI, http://hdl.handle.net/11356/2080 (forms, base forms and Gigafida frequencies) | CC BY-SA 4.0 |
 | `pl-*.txt` | sjp.pl word-game list (Słownik do gier), 2026-12-04, https://sjp.pl | CC BY 4.0 |
-| `pl.json` | the files above, ordered by FrequencyWords | CC BY-SA 4.0 |
+| `pl.json` | the files above, base forms only (sjp.pl forms dictionary, Słownik odmian, 2026-12-04, CC BY 4.0), ordered by FrequencyWords | CC BY-SA 4.0 |
 | `ro-*.txt`, `ro.json` | FrequencyWords (Romanian), Hermit Dave; kept only if the rospell spell checker knows the word. Nothing from rospell is included | CC BY-SA 4.0 |
 
 Licenses: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
