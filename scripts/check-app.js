@@ -370,7 +370,7 @@ async function extras(openTab, base) {
   await tab.close();
 }
 
-/** Hard conditions: damaged saved data, blocked or full storage, midnight during a daily, a slow phone. */
+/** Hard conditions: damaged saved data, blocked or full storage, midnight during a daily. */
 async function robust(openTab, base) {
   const fail = (what, text) => problems.push(`robust ${what}: ${text}`);
   const memoryRound = async (tab) => {
@@ -391,7 +391,7 @@ async function robust(openTab, base) {
   for (const value of ['{not json', 'null', '"text"', '[]', '{"players":"x","active":5}', '{"players":[{"id":"p1","age":"adult","games":{"sudoku":"x"},"days":"x"}],"active":"p1"}', '{"players":[{"id":"p1","age":"robot"}]}']) {
     const tab = await openTab();
     try {
-      await tab.send('Page.navigate', { url: `${base}/robots.txt` });
+      await tab.send('Page.navigate', { url: `${base}/settings/` });
       await tab.run(`localStorage.setItem('bistra', ${JSON.stringify(value)}); 1`);
       await pagesOk(tab, `saved data ${value.slice(0, 30)}`);
     } catch (error) {
@@ -435,7 +435,7 @@ async function robust(openTab, base) {
         class Fake extends Real { constructor(...args) { super(...(args.length ? args : [Real.now() + shift()])); } static now() { return Real.now() + shift(); } }
         window.Date = Fake;
       })();` });
-      await tab.send('Page.navigate', { url: `${base}/robots.txt` });
+      await tab.send('Page.navigate', { url: `${base}/settings/` });
       await tab.run(`localStorage.setItem('bistra', '${JSON.stringify({ v: 1, active: 'p1', players: [{ id: 'p1', name: 'Ana', avatar: 'star', age: 'adult', games: { 'memory-pairs': {} } }] })}'); 1`);
       await tab.send('Page.navigate', { url: `${base}/games/memory-pairs/?daily` });
       await tab.until("document.querySelector('.memory-card')", 'daily');
@@ -455,13 +455,18 @@ async function robust(openTab, base) {
     await tab.close();
   }
 
-  // 4. A slow phone (processor 6 times slower): every game is ready within 3 seconds, at its hardest level.
+}
+
+/** A slow phone (processor 6 times slower): every game is ready within 3 seconds at its hardest level.
+ * Runs before everything else, alone, so the timing is not slowed by the other checks. */
+async function slowPhone(openTab, base) {
+  const fail = (what, text) => problems.push(`robust ${what}: ${text}`);
   {
     const tab = await openTab();
     try {
       await tab.send('Emulation.setCPUThrottlingRate', { rate: 6 });
       await tab.send('Emulation.setDeviceMetricsOverride', { width: 375, height: 740, deviceScaleFactor: 1, mobile: true });
-      await tab.send('Page.navigate', { url: `${base}/robots.txt` });
+      await tab.send('Page.navigate', { url: `${base}/settings/` });
       await tab.run(`localStorage.setItem('bistra', '${JSON.stringify({ v: 1, active: 'p1', players: [{ id: 'p1', name: 'Ana', avatar: 'star', age: 'adult', games: Object.fromEntries(readyGames.map((g) => [g.id, { level: 'expert' }])) }] })}'); 1`);
       for (const game of readyGames) {
         const begin = Date.now();
@@ -594,7 +599,10 @@ await withBrowser(Number(option('--port') ?? 4180), async ({ base, openTab }) =>
   if (wanted('extras')) queue.push(() => extras(openTab, base));
   if (wanted('offline')) queue.push(() => offline(openTab));
   if (wanted('keyboard')) queue.push(() => keyboard(openTab, base));
-  if (wanted('robust')) queue.push(() => robust(openTab, base));
+  if (wanted('robust')) {
+    await slowPhone(openTab, base);
+    queue.push(() => robust(openTab, base));
+  }
   for (const { code } of languages) for (const age of AGES) {
     if (wanted('pages')) queue.push(() => pages(openTab, base, code, age));
     for (const { id, ages } of readyGames) {

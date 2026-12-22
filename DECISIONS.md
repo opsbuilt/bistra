@@ -20,6 +20,7 @@
 | 16 | 2026-12-21 | The name is "Bistra", final. The owner did the trademark search and reported no match | Clears the way for the logo. A screening, not legal clearance |
 | 17 | 2026-12-22 | PLAN-v1 gap rules confirmed: daily puzzle the same per age group at a fixed difficulty; day changes at midnight on the device; any finished daily puzzle keeps the streak; win/loss rules per game; giving up is a loss, leaving is neither; kids 5-8 get the difficulty nudge without mention of losses | Basis for Phase 4 |
 | 18 | 2026-12-22 | Phase 4 approved as proposed: daily level Easy for ages 5-12, Medium for adults and 65+ | Fixed level keeps the daily the same for the whole age group |
+| 19 | 2026-12-22 | Phase 5 approved; Dependabot alerts on, monthly grouped update proposals. GitHub secret scanning waits until the repository is public (paid for private ones); a local history scan covers it until then | Free options only |
 
 ## Working assumptions
 Phase 2 choices by Claude, open to change:
@@ -40,3 +41,8 @@ Phase 4 choices by Claude, open to change:
 - Give up asks first; Sudoku, Sliding puzzle and Memory pairs show the solved board for a moment, Word guess names the word. Result heading stays neutral ("Here's the answer"), also for kids.
 - Offline: shared files and English pages are saved on the first visit (about 256 KB); another language when used (about 64 KB); a language's Word guess lists when the game is first opened (up to about 730 KB for Polish).
 - Share image: logo and the six skill icons, no words, one image for all languages.
+Phase 5 choices by Claude, open to change:
+- Player names: 16 visible characters (an emoji counts as one), control and direction characters removed, shown inside invisible direction marks so a right-to-left name does not reorder the sentence. Long names may wrap anywhere.
+- Accessibility rules are our own, in the browser check (no axe-core: its license is MPL, a copyleft one). A by-hand screen reader pass is still to do with real users.
+- Dark theme: the selected Sudoku cell is a paler yellow (22%) so its number stays readable.
+- A slow phone means a processor 6 times slower than this computer; every game must be ready within 3 seconds at its hardest level.
