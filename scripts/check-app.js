@@ -125,6 +125,7 @@ async function gameRounds(openTab, base, lang, age, id) {
     await tab.send('Page.navigate', { url: `${base}/robots.txt` });
     await tab.until("location.pathname === '/robots.txt' && document.readyState === 'complete'");
     await tab.run(`localStorage.setItem('bistra', '${JSON.stringify({ v: 1, active: 'p1', players: [{ id: 'p1', name: 'Žiga', avatar: 'star', age, games: {} }] })}')`);
+    await new Promise((done) => setTimeout(done, 300)); // the browser's own favicon request for robots.txt
     tab.events.length = 0; // only the game page counts from here
     await tab.send('Page.navigate', { url: `${base}${prefix}/games/${id}/` });
     await tab.until("document.querySelector('dialog[open] .how')", 'help on first play');

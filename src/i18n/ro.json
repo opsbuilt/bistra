@@ -121,7 +121,18 @@
       "how": ["Găsește numărul 1 și atinge-l.", "Apoi găsește 2, 3 și așa mai departe, în ordine.", "Numărul următor este arătat mereu sus."],
       "howYoung": ["Uită-te la imaginea de sus.", "Găsește mai jos aceeași imagine și atinge-o.", "Apoi apare o imagine nouă. Găsește-le pe toate."]
     },
-    "sliding-puzzle": { "name": "Puzzle glisant" },
+    "sliding-puzzle": {
+      "name": "Puzzle glisant",
+      "title": "Puzzle glisant: pune piesele în ordine",
+      "description": "Pune în ordine piesele cu numere sau cu o imagine, de la 3 × 3 la 5 × 5. Se poate rezolva mereu. Gratuit, fără reclame și fără cont.",
+      "board": "Piese",
+      "variant": "Piese",
+      "variants": { "numbers": "Numere", "picture": "Imagine" },
+      "goal": "Țintă:",
+      "tile": "Piesa {n}, rândul {row}, coloana {col}",
+      "stuck": "Piesa {n} nu se poate muta acum.",
+      "how": ["Atinge o piesă de lângă locul gol ca să o muți.", "Pune piesele în ordine, cu locul gol la sfârșit.", "Poți muta și un rând sau o coloană întreagă deodată."]
+    },
     "mental-maths": { "name": "Calcul mental" },
     "sudoku": { "name": "Sudoku" },
     "word-guess": { "name": "Ghicește cuvântul" }

@@ -6,7 +6,7 @@ const ALL = ['kids-young', 'kids-older', 'adult', 'senior'];
 export const games = [
   { id: 'memory-pairs', skill: 'memory', ages: ALL, load: () => import('../games/memory-pairs/index.js') },
   { id: 'schulte-table', skill: 'attention', ages: ALL, load: () => import('../games/schulte-table/index.js') },
-  { id: 'sliding-puzzle', skill: 'spatial', ages: ALL },
+  { id: 'sliding-puzzle', skill: 'spatial', ages: ALL, load: () => import('../games/sliding-puzzle/index.js') },
   { id: 'mental-maths', skill: 'maths', ages: ALL },
   { id: 'sudoku', skill: 'logic', ages: ALL },
   { id: 'word-guess', skill: 'words', ages: ['kids-older', 'adult', 'senior'] },

@@ -121,7 +121,18 @@
       "how": ["Znajdź liczbę 1 i jej dotknij.", "Potem znajdź po kolei 2, 3 i tak dalej.", "Następna liczba jest zawsze pokazana na górze."],
       "howYoung": ["Spójrz na obrazek na górze.", "Znajdź na dole taki sam obrazek i go dotknij.", "Potem pojawi się nowy obrazek. Znajdź wszystkie."]
     },
-    "sliding-puzzle": { "name": "Układanka przesuwana" },
+    "sliding-puzzle": {
+      "name": "Układanka przesuwana",
+      "title": "Układanka przesuwana: ułóż płytki po kolei",
+      "description": "Ułóż płytki z liczbami lub obrazkiem, od 3 × 3 do 5 × 5. Zawsze da się rozwiązać. Za darmo, bez reklam i bez konta.",
+      "board": "Płytki",
+      "variant": "Płytki",
+      "variants": { "numbers": "Liczby", "picture": "Obrazek" },
+      "goal": "Cel:",
+      "tile": "Płytka {n}, wiersz {row}, kolumna {col}",
+      "stuck": "Płytki {n} nie można teraz przesunąć.",
+      "how": ["Dotknij płytki obok pustego miejsca, aby ją przesunąć.", "Ułóż płytki po kolei, z pustym miejscem na końcu.", "Można też przesunąć naraz cały wiersz lub kolumnę."]
+    },
     "mental-maths": { "name": "Liczenie w pamięci" },
     "sudoku": { "name": "Sudoku" },
     "word-guess": { "name": "Odgadnij słowo" }

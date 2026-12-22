@@ -1,0 +1,13 @@
+.sliding { --rest: 19rem; gap: 6px; padding: 8px; border-radius: 18px; background: var(--line); }
+/* Small phones: thinner frame and the full width, so 5 × 5 tiles stay big enough to tap. */
+@media (max-width: 22rem) { .sliding { gap: 3px; padding: 4px; width: auto; margin-inline: -10px; border-radius: 12px; } }
+.sliding button { position: relative; container-type: size; display: grid; place-items: center; min-width: 0; aspect-ratio: 1; padding: 0; overflow: hidden; border: 2px solid var(--control-line); border-radius: 12px; background: var(--card); }
+.sliding button > span { font: 800 44cqi/1 var(--head); }
+.sliding .is-gap { visibility: hidden; }
+.sliding svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sliding--picture button > span { position: absolute; left: 4%; top: 4%; display: grid; place-items: center; min-width: 30cqi; height: 30cqi; padding: 0 5cqi; border-radius: 8cqi; background: #FFFFFF; color: #1E2A5A; font-size: 22cqi; }
+.goal { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin: 0.75rem 0 0; }
+.goal svg { width: 5rem; height: 5rem; border-radius: 10px; border: 2px solid var(--control-line); }
+.sliding-art { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; width: 4.2rem; padding: 4px; border-radius: 8px; background: var(--line); }
+.sliding-art span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 5px; background: var(--card); border: 1px solid var(--control-line); font: 800 1rem/1 var(--head); }
+.sliding-art .is-gap { visibility: hidden; }

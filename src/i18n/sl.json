@@ -121,7 +121,18 @@
       "how": ["Poiščite število 1 in se ga dotaknite.", "Nato po vrsti poiščite 2, 3 in tako naprej.", "Naslednje število je vedno prikazano na vrhu."],
       "howYoung": ["Poglej sličico na vrhu.", "Spodaj poišči enako sličico in se je dotakni.", "Potem se pokaže nova sličica. Poišči vse."]
     },
-    "sliding-puzzle": { "name": "Drsna sestavljanka" },
+    "sliding-puzzle": {
+      "name": "Drsna sestavljanka",
+      "title": "Drsna sestavljanka: razvrstite ploščice",
+      "description": "Razvrstite ploščice s števili ali sličico, od 3 × 3 do 5 × 5. Vedno rešljivo. Brezplačno, brez oglasov in računa.",
+      "board": "Ploščice",
+      "variant": "Ploščice",
+      "variants": { "numbers": "Števila", "picture": "Slika" },
+      "goal": "Cilj:",
+      "tile": "Ploščica {n}, vrstica {row}, stolpec {col}",
+      "stuck": "Ploščice {n} zdaj ni mogoče premakniti.",
+      "how": ["Dotaknite se ploščice ob praznem mestu, da zdrsne vanj.", "Razvrstite ploščice po vrsti, prazno mesto je na koncu.", "Premaknete lahko tudi celo vrstico ali stolpec naenkrat."]
+    },
     "mental-maths": { "name": "Računanje na pamet" },
     "sudoku": { "name": "Sudoku" },
     "word-guess": { "name": "Ugani besedo" }

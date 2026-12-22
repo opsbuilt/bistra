@@ -121,7 +121,18 @@
       "how": ["Find number 1 and tap it.", "Then find 2, 3 and so on, in order.", "The number to find next is always shown at the top."],
       "howYoung": ["Look at the picture at the top.", "Find the same picture below and tap it.", "Then a new picture appears. Find them all."]
     },
-    "sliding-puzzle": { "name": "Sliding puzzle" },
+    "sliding-puzzle": {
+      "name": "Sliding puzzle",
+      "title": "Sliding puzzle: put the tiles in order",
+      "description": "Slide the tiles into order, with numbers or a picture, from 3 × 3 to 5 × 5. Always solvable. Free, no ads, no account.",
+      "board": "Tiles",
+      "variant": "Tiles",
+      "variants": { "numbers": "Numbers", "picture": "Picture" },
+      "goal": "Goal:",
+      "tile": "Tile {n}, row {row}, column {col}",
+      "stuck": "Tile {n} can't move now.",
+      "how": ["Tap a tile next to the empty space to slide it.", "Put the tiles in order, with the empty space last.", "You can also slide a whole row or column at once."]
+    },
     "mental-maths": { "name": "Mental maths" },
     "sudoku": { "name": "Sudoku" },
     "word-guess": { "name": "Word guess" }
