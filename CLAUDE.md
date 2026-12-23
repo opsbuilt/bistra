@@ -62,7 +62,7 @@ Repo: https://github.com/opsbuilt/bistra (public, MIT; secret scanning and push 
 - [x] Phase 4: Engagement (2026-12-22)
 - [x] Phase 5: Quality and security (2026-12-22)
 - [x] Phase 6: Legal (2026-12-22)
-- [ ] Phase 7: Publish ← in progress. Hidden launch done 2026-12-23 (live checks: 48 pages, 896 games, offline). Left: owner phone check; then `LIVE = true` once testers and native reviewers are done
+- [ ] Phase 7: Publish ← in progress. Hidden launch done 2026-12-23 (live checks: 48 pages, 896 games, offline). Owner phone check passed. Left: `LIVE = true` once testers and native reviewers are done
 - [ ] Phase 8: v2 backlog
 
 Waiting on the owner:
