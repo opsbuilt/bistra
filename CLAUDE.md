@@ -26,11 +26,12 @@ Full product brief: `docs/BRIEF.md` (read it before planning a phase). Brand: `B
 - Every string in translation files. No innerHTML with user content (profile names).
 
 ## Tech
-Static site, no backend. Vite + plain JavaScript. Node 26. Planned hosting: Cloudflare Worker with static assets, same setup as the owner's Tiho project (`~\Projects\tiho`), which is also the reference for reusable patterns (registry, i18n, site check, license check, headers).
+Static site, no backend. Vite + plain JavaScript. Node 26. Hosting: Cloudflare Worker `bistra` with static assets (`wrangler.jsonc`), built by Cloudflare on every push to `main`; same setup as the owner's Tiho project (`~\Projects\tiho`), which is also the reference for reusable patterns (registry, i18n, site check, license check, headers).
 
 - `npm run dev`: run locally at http://localhost:5174
 - `npm test`: rules, texts, contrast, font letters, safety (no HTML from text, no inline styles, no other websites), saved-data robustness, daily puzzles (fingerprints of one day: a failure means a change altered how dailies are made)
 - `npm run check`: licenses, secret scan, build, then headless Edge: privacy, headers and search-engine tags on every page; every game played on every level and as the daily, in every language × age group on 3 screen sizes, with accessibility rules on every screen (names, contrast, headings, keyboard reach, reduced motion); keyboard and 200% text pass; offline use; hard conditions (damaged data, blocked storage, midnight, slow phone). About 6 minutes; `--only <game>,pages,extras,keyboard,offline,robust` for parts
+- Live checks: `node scripts/check-site.js --url https://bistra.opsbuilt.workers.dev` and `node scripts/check-app.js --url <same> --only <parts>` (build the same version locally first; offline and robust parts use a local copy)
 - `npm run secrets`: scans the whole git history for keys, tokens, passwords and email addresses (about 1 second)
 - `npm run icons`: remakes logo, app icons and the share image `public/og-image.png` (committed)
 - `npm run sudoku-bank`: remakes the bank of hard Sudoku puzzles (`src/games/sudoku/bank.json`, a few minutes); only needed if the solving rules change
@@ -53,7 +54,7 @@ Where things are:
 
 
 ## Status
-Repo: https://github.com/opsbuilt/bistra (private until Phase 7)
+Repo: https://github.com/opsbuilt/bistra (public, MIT; secret scanning and push protection on). Site: https://bistra.opsbuilt.workers.dev (hidden: noindex until `LIVE = true`)
 - [x] Phase 0: Setup (2026-12-21)
 - [x] Phase 1: Plan (2026-12-21; NAME-CHECK, WIREFRAMES, PLAN-v1, WORD-LISTS in `docs/`)
 - [x] Phase 2: Skeleton and brand (+ Memory pairs) (2026-12-21)
@@ -61,10 +62,10 @@ Repo: https://github.com/opsbuilt/bistra (private until Phase 7)
 - [x] Phase 4: Engagement (2026-12-22)
 - [x] Phase 5: Quality and security (2026-12-22)
 - [x] Phase 6: Legal (2026-12-22)
-- [ ] Phase 7: Publish ← next
+- [ ] Phase 7: Publish ← in progress. Hidden launch done 2026-12-23 (live checks: 48 pages, 896 games, offline). Left: owner phone check; then `LIVE = true` once testers and native reviewers are done
 - [ ] Phase 8: v2 backlog
 
 Waiting on the owner:
 - Before Phase 3: at least one child and one 65+ tester
-- After Phase 2: go-ahead for the hidden test link (ask first, it is reachable by anyone with the link)
+- Hidden test link is live: https://bistra.opsbuilt.workers.dev; share it with testers and reviewers
 - Before Phase 7: native reviewers for SL, PL and RO (games and legal texts); owner reads the English legal texts

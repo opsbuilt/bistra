@@ -22,6 +22,7 @@
 | 18 | 2026-12-22 | Phase 4 approved as proposed: daily level Easy for ages 5-12, Medium for adults and 65+ | Fixed level keeps the daily the same for the whole age group |
 | 19 | 2026-12-22 | Phase 5 approved; Dependabot alerts on, monthly grouped update proposals. GitHub secret scanning waits until the repository is public (paid for private ones); a local history scan covers it until then | Free options only |
 | 20 | 2026-12-22 | Phase 6 approved. Public contact for Bistra and other opsbuilt projects: opsbuilt26@gmail.com. Own code under MIT as opsbuilt | Owner's choice |
+| 21 | 2026-12-23 | Phase 7 approved: hidden launch on the free bistra.opsbuilt.workers.dev (search engines kept away until testers and native reviewers are done); repo public under MIT with secret scanning and push protection | Owner's choice |
 
 ## Working assumptions
 Phase 2 choices by Claude, open to change:

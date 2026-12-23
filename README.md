@@ -6,7 +6,7 @@ A free web app of daily puzzles and brain-teaser games for every age. No ads, no
 
 Languages: English, Slovene, Polish, Romanian.
 
-**Status:** in development, not published. Six games: Memory pairs, Schulte table, Sliding puzzle, Mental maths, Sudoku, Word guess.
+**Status:** test version online at https://bistra.opsbuilt.workers.dev (not yet listed in search engines). Six games: Memory pairs, Schulte table, Sliding puzzle, Mental maths, Sudoku, Word guess.
 
 Run it: `npm install`, then `npm run dev` and open http://localhost:5174.
 
