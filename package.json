@@ -24,10 +24,10 @@
   },
   "devDependencies": {
     "opentype.js": "^2.0.2",
-    "vite": "^8.4.5"
+    "vite": "^8.4.6"
   },
   "dependencies": {
-    "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
-    "@fontsource/nunito": "^5.3.1"
+    "@fontsource/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource/nunito": "^6.0.1"
   }
 }
